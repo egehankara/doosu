@@ -94,9 +94,9 @@ namespace osu.Game.Rulesets.Doosu.Engine
             cmd.SideMove += (sbyte)side;
         }
 
+        // Doom calls this at the start of every level. Keys still held stay held: osu! tells when they are let go.
         public void Reset()
         {
-            held.Clear();
             turnHeld = 0;
             mouseX = 0;
         }

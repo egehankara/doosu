@@ -8,6 +8,7 @@ using ManagedDoom;
 using Sprite = osu.Framework.Graphics.Sprites.Sprite;
 using Texture = osu.Framework.Graphics.Textures.Texture;
 using osu.Framework.Allocation;
+using osu.Framework.Audio;
 using osu.Framework.Bindables;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
@@ -49,6 +50,9 @@ namespace osu.Game.Rulesets.Doosu.UI
         private ManagedDoom.Doom? doom;
         private GameContent? content;
         private DoomVideo? video;
+        private DoomSound? sound;
+
+        private readonly IBindable<bool> paused = new Bindable<bool>();
 
         private Texture? texture;
 
@@ -82,7 +86,7 @@ namespace osu.Game.Rulesets.Doosu.UI
         private Vector2? lastMousePosition;
 
         [BackgroundDependencyLoader]
-        private void load(IRenderer renderer, Storage storage)
+        private void load(IRenderer renderer, Storage storage, AudioManager audio)
         {
             string? wad = WadLocator.Find(storage);
 
@@ -94,13 +98,16 @@ namespace osu.Game.Rulesets.Doosu.UI
 
             try
             {
-                // Straight into the first level on "Hurt me plenty", the default skill. No sound yet.
-                var args = new CommandLineArgs(new[] { "-iwad", wad, "-warp", "1", "1", "-skill", "3", "-nosound" });
+                // Straight into the first level on "Hurt me plenty", the default skill.
+                var args = new CommandLineArgs(new[] { "-iwad", wad, "-warp", "1", "1", "-skill", "3" });
                 var doomConfig = new Config();
 
                 content = new GameContent(args);
                 video = new DoomVideo(doomConfig, content);
-                doom = new ManagedDoom.Doom(args, doomConfig, content, video, null, null, input);
+                sound = new DoomSound(content, audio);
+
+                // Sound effects only: the music is the beatmap's song.
+                doom = new ManagedDoom.Doom(args, doomConfig, content, video, sound, null, input);
             }
             catch (Exception e)
             {
@@ -133,6 +140,17 @@ namespace osu.Game.Rulesets.Doosu.UI
 
             userInputManager = this.FindClosestParent<UserInputManager>();
             mouseHandler = host.AvailableInputHandlers.OfType<MouseHandler>().FirstOrDefault();
+
+            // Doom only moves on while the song plays, so its sounds stop with it.
+            if (gameplayClock != null)
+            {
+                paused.BindTo(gameplayClock.IsPaused);
+                paused.BindValueChanged(p =>
+                {
+                    if (p.NewValue)
+                        sound?.StopAll();
+                });
+            }
 
             config?.BindWith(DoosuRulesetSetting.MouseSensitivity, mouseSensitivity);
             mouseSensitivity.BindValueChanged(s => input.Sensitivity = s.NewValue, true);
@@ -302,6 +320,7 @@ namespace osu.Game.Rulesets.Doosu.UI
             base.Dispose(isDisposing);
 
             restoreRelativeMode();
+            sound?.Dispose();
             texture?.Dispose();
             content?.Dispose();
         }
