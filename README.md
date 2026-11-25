@@ -1,0 +1,49 @@
+# doosu!
+
+A ruleset for [osu!lazer](https://github.com/ppy/osu) that runs Doom.
+
+Pick any beatmap, switch to doosu! and play. The song plays while you fight through the first level, and the map lasts as long as the song does. Your health bar is your Doom health: die in Doom and you fail the map.
+
+The Doom engine is [ManagedDoom](https://github.com/sinshu/managed-doom), a C# port of the original, compiled into the ruleset.
+
+## Game data
+
+doosu! does not come with any Doom data. Put an IWAD in the `doosu` folder inside osu!'s data folder (`~/.local/share/osu/doosu` on Linux):
+
+- `freedoom1.wad` or `freedoom2.wad` from [Freedoom](https://freedoom.github.io), free to download, or
+- your own `doom1.wad`, `doom.wad`, `doom2.wad`, `plutonia.wad` or `tnt.wad`.
+
+## Controls
+
+| Action | Keys |
+| --- | --- |
+| Move | W / S or Up / Down |
+| Strafe | A / D |
+| Turn | Left / Right |
+| Fire | Ctrl or left mouse button |
+| Use / open | E or Space |
+| Walk (you always run) | Shift |
+| Weapons | 1 to 7 |
+| Automap | Tab |
+
+They can all be changed in osu!'s settings, under the doosu! key bindings.
+
+## Install
+
+```sh
+git clone --recursive https://github.com/egehankara/doosu.git
+cd doosu
+./install.sh
+```
+
+Then restart osu!lazer. Requires the .NET 10 SDK.
+
+## Not there yet
+
+- Sound and music
+- Mouse look
+- Picking the level and skill
+
+## Licence
+
+GNU General Public License, version 2 or later (see [LICENCE](LICENCE)), the same as ManagedDoom. Doom is a trademark of id Software; doosu! is not affiliated with id Software or with osu!.

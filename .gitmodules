@@ -1,0 +1,3 @@
+[submodule "external/managed-doom"]
+	path = external/managed-doom
+	url = https://github.com/sinshu/managed-doom.git

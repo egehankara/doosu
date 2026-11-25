@@ -1,0 +1,41 @@
+// Copyright (c) 2026 Egehan Kara. Licensed under the GNU General Public License, version 2 or later.
+// See the LICENCE file in the repository root for full licence text.
+
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using osu.Game.Beatmaps;
+using osu.Game.Rulesets.Doosu.Objects;
+using osu.Game.Rulesets.Objects;
+
+namespace osu.Game.Rulesets.Doosu.Beatmaps
+{
+    /// <summary>
+    /// Any beatmap becomes one <see cref="DoomRun"/> lasting from its first object to the end of its last: Doom is played for
+    /// as long as the song's map lasts.
+    /// </summary>
+    public class DoosuBeatmapConverter : BeatmapConverter<DoomRun>
+    {
+        public DoosuBeatmapConverter(IBeatmap beatmap, Ruleset ruleset)
+            : base(beatmap, ruleset)
+        {
+        }
+
+        public override bool CanConvert() => Beatmap.HitObjects.Any();
+
+        protected override IEnumerable<DoomRun> ConvertHitObject(HitObject original, IBeatmap beatmap, CancellationToken cancellationToken)
+        {
+            if (original != beatmap.HitObjects[0])
+                yield break;
+
+            double end = beatmap.HitObjects.Max(h => h.GetEndTime());
+
+            yield return new DoomRun
+            {
+                StartTime = original.StartTime,
+                Duration = end - original.StartTime,
+                Samples = original.Samples,
+            };
+        }
+    }
+}

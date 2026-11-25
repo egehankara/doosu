@@ -1,0 +1,10 @@
+root = true
+
+[*.cs]
+indent_style = space
+indent_size = 4
+charset = utf-8
+
+# ManagedDoom is third-party code, built as it is: no nullable warnings or style analysis for it.
+[external/**.cs]
+generated_code = true
