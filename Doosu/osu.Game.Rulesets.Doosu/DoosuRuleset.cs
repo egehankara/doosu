@@ -7,7 +7,11 @@ using osu.Framework.Graphics;
 using osu.Framework.Graphics.Sprites;
 using osu.Framework.Input.Bindings;
 using osu.Game.Beatmaps;
+using osu.Game.Configuration;
+using osu.Game.Overlays.Settings;
+using osu.Game.Rulesets.Configuration;
 using osu.Game.Rulesets.Difficulty;
+using osu.Game.Rulesets.Doosu.Configuration;
 using osu.Game.Rulesets.Doosu.Beatmaps;
 using osu.Game.Rulesets.Doosu.Scoring;
 using osu.Game.Rulesets.Doosu.UI;
@@ -66,6 +70,10 @@ namespace osu.Game.Rulesets.Doosu
             new KeyBinding(InputKey.Number7, DoosuAction.Weapon7),
             new KeyBinding(InputKey.Tab, DoosuAction.Automap),
         };
+
+        public override IRulesetConfigManager CreateConfig(SettingsStore? settings) => new DoosuRulesetConfigManager(settings, RulesetInfo);
+
+        public override RulesetSettingsSubsection CreateSettings() => new DoosuSettingsSubsection(this);
 
         public override Drawable CreateIcon() => new SpriteIcon { Icon = FontAwesome.Solid.Skull };
 

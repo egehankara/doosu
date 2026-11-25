@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Egehan Kara. Licensed under the GNU General Public License, version 2 or later.
 // See the LICENCE file in the repository root for full licence text.
 
+using System;
 using System.Collections.Generic;
 using ManagedDoom;
 using ManagedDoom.UserInput;
@@ -16,7 +17,18 @@ namespace osu.Game.Rulesets.Doosu.Engine
 
         private int turnHeld;
 
+        /// <summary>
+        /// Mouse speed: 1 is Doom's default, 32 angle units (about 0.18 degrees) of turning per pixel.
+        /// </summary>
+        public double Sensitivity { get; set; } = 1;
+
+        /// <summary>Horizontal mouse movement in pixels not yet turned into a tic command.</summary>
+        private float mouseX;
+
         public void Press(DoosuAction action) => held.Add(action);
+
+        /// <summary>Adds horizontal mouse movement, in screen pixels (positive is right).</summary>
+        public void AddMouseMovement(float x) => mouseX += x;
 
         public void Release(DoosuAction action) => held.Remove(action);
 
@@ -64,6 +76,20 @@ namespace osu.Game.Rulesets.Doosu.Engine
                 break;
             }
 
+            // As ManagedDoom does it: turn with the mouse, or strafe while Strafe is held. Whatever is under one
+            // step is kept for the next tic, so slow movements are not lost.
+            float stepsPerPixel = 4 * (float)Sensitivity;
+            int mx = (int)(stepsPerPixel * mouseX);
+            mouseX -= mx / stepsPerPixel;
+
+            if (held.Contains(DoosuAction.Strafe))
+                side += mx * 2;
+            else
+                cmd.AngleTurn = (short)Math.Clamp(cmd.AngleTurn - mx * 0x8, short.MinValue, short.MaxValue);
+
+            forward = Math.Clamp(forward, -PlayerBehavior.MaxMove, PlayerBehavior.MaxMove);
+            side = Math.Clamp(side, -PlayerBehavior.MaxMove, PlayerBehavior.MaxMove);
+
             cmd.ForwardMove += (sbyte)forward;
             cmd.SideMove += (sbyte)side;
         }
@@ -72,6 +98,7 @@ namespace osu.Game.Rulesets.Doosu.Engine
         {
             held.Clear();
             turnHeld = 0;
+            mouseX = 0;
         }
 
         // The mouse is osu!'s: Doom never grabs it.

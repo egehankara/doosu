@@ -2,25 +2,33 @@
 // See the LICENCE file in the repository root for full licence text.
 
 using System;
+using System.Linq;
 using System.Runtime.InteropServices;
 using ManagedDoom;
 using Sprite = osu.Framework.Graphics.Sprites.Sprite;
 using Texture = osu.Framework.Graphics.Textures.Texture;
 using osu.Framework.Allocation;
+using osu.Framework.Bindables;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
 using osu.Framework.Graphics.Rendering;
 using osu.Framework.Graphics.Sprites;
 using osu.Framework.Graphics.Textures;
+using osu.Framework.Input;
 using osu.Framework.Input.Bindings;
 using osu.Framework.Input.Events;
+using osu.Framework.Input.Handlers.Mouse;
+using osu.Framework.Input.StateChanges;
 using osu.Framework.Logging;
 using osu.Framework.Platform;
 using osu.Game.Graphics;
 using osu.Game.Graphics.Sprites;
+using osu.Game.Rulesets.Doosu.Configuration;
 using osu.Game.Rulesets.Doosu.Engine;
 using osu.Game.Rulesets.Doosu.Scoring;
 using osu.Game.Rulesets.Scoring;
+using osu.Game.Screens.Play;
+using osuTK;
 using SixLabors.ImageSharp.PixelFormats;
 
 namespace osu.Game.Rulesets.Doosu.UI
@@ -49,6 +57,30 @@ namespace osu.Game.Rulesets.Doosu.UI
         [Resolved]
         private HealthProcessor? healthProcessor { get; set; }
 
+        [Resolved]
+        private IGameplayClock? gameplayClock { get; set; }
+
+        [Resolved]
+        private GameHost host { get; set; } = null!;
+
+        // osu! makes it available under its own type, not as IRulesetConfigManager.
+        [Resolved]
+        private DoosuRulesetConfigManager? config { get; set; }
+
+        private readonly BindableDouble mouseSensitivity = new BindableDouble(1);
+
+        /// <summary>The input manager at the top of the game, which holds the real mouse position.</summary>
+        private UserInputManager? userInputManager;
+
+        /// <summary>osu!'s mouse input, whose "High precision mouse" setting decides how mouse look can work.</summary>
+        private MouseHandler? mouseHandler;
+
+        /// <summary>Whether "High precision mouse" was off and doosu switched it on for playing.</summary>
+        private bool switchedOnRelativeMode;
+
+        /// <summary>Where the mouse was last frame while playing, or null when not playing.</summary>
+        private Vector2? lastMousePosition;
+
         [BackgroundDependencyLoader]
         private void load(IRenderer renderer, Storage storage)
         {
@@ -64,11 +96,11 @@ namespace osu.Game.Rulesets.Doosu.UI
             {
                 // Straight into the first level on "Hurt me plenty", the default skill. No sound yet.
                 var args = new CommandLineArgs(new[] { "-iwad", wad, "-warp", "1", "1", "-skill", "3", "-nosound" });
-                var config = new Config();
+                var doomConfig = new Config();
 
                 content = new GameContent(args);
-                video = new DoomVideo(config, content);
-                doom = new ManagedDoom.Doom(args, config, content, video, null, null, input);
+                video = new DoomVideo(doomConfig, content);
+                doom = new ManagedDoom.Doom(args, doomConfig, content, video, null, null, input);
             }
             catch (Exception e)
             {
@@ -95,12 +127,25 @@ namespace osu.Game.Rulesets.Doosu.UI
             Font = OsuFont.Default.With(size: 24),
         };
 
+        protected override void LoadComplete()
+        {
+            base.LoadComplete();
+
+            userInputManager = this.FindClosestParent<UserInputManager>();
+            mouseHandler = host.AvailableInputHandlers.OfType<MouseHandler>().FirstOrDefault();
+
+            config?.BindWith(DoosuRulesetSetting.MouseSensitivity, mouseSensitivity);
+            mouseSensitivity.BindValueChanged(s => input.Sensitivity = s.NewValue, true);
+        }
+
         protected override void Update()
         {
             base.Update();
 
             if (doom == null || video == null || texture == null)
                 return;
+
+            updateMouse();
 
             // Paused, or rewound (in a replay): Doom cannot go back, so it only waits.
             double elapsed = Clock.ElapsedFrameTime;
@@ -139,6 +184,64 @@ namespace osu.Game.Rulesets.Doosu.UI
             }
 
             upload();
+        }
+
+        /// <summary>
+        /// Mouse look: turns by how far the mouse moved since the last frame.
+        /// <para>
+        /// osu! keeps its cursor inside the window, so at an edge the mouse would stop turning. To prevent that, while
+        /// playing osu!'s "High precision mouse" (relative mode) is switched on, which makes the cursor position osu!'s own,
+        /// and the cursor is put back at the centre of the screen every frame. (Without relative mode the position comes
+        /// from the system, which cannot be moved on Wayland.) The player's own setting is restored when paused or done.
+        /// </para>
+        /// When paused (or in another window) the mouse is left alone, so the pause menu can be used.
+        /// </summary>
+        private void updateMouse()
+        {
+            bool playing = userInputManager != null
+                           && gameplayClock?.IsPaused.Value == false
+                           && host.Window?.IsActive.Value != false;
+
+            if (!playing)
+            {
+                lastMousePosition = null;
+                restoreRelativeMode();
+                return;
+            }
+
+            if (mouseHandler != null && !mouseHandler.UseRelativeMode.Value)
+            {
+                mouseHandler.UseRelativeMode.Value = true;
+                switchedOnRelativeMode = true;
+            }
+
+            var position = userInputManager!.CurrentState.Mouse.Position;
+
+            // The first frame: nothing to compare with yet.
+            // In relative mode osu! multiplies movement by its own cursor sensitivity: take that back out, so only the doosu
+            // setting decides how fast Doom turns.
+            if (lastMousePosition != null)
+                input.AddMouseMovement((position.X - lastMousePosition.Value.X) / (float)Math.Max(0.1, mouseHandler?.Sensitivity.Value ?? 1));
+
+            lastMousePosition = position;
+
+            var centre = userInputManager.ScreenSpaceDrawQuad.Centre;
+
+            if (position != centre)
+            {
+                new MousePositionAbsoluteInput { Position = centre }.Apply(userInputManager.CurrentState, userInputManager);
+                lastMousePosition = centre;
+            }
+        }
+
+        /// <summary>Gives the player's "High precision mouse" setting back, if doosu switched it on.</summary>
+        private void restoreRelativeMode()
+        {
+            if (!switchedOnRelativeMode || mouseHandler == null)
+                return;
+
+            mouseHandler.UseRelativeMode.Value = false;
+            switchedOnRelativeMode = false;
         }
 
         private void reportHealth()
@@ -198,6 +301,7 @@ namespace osu.Game.Rulesets.Doosu.UI
         {
             base.Dispose(isDisposing);
 
+            restoreRelativeMode();
             texture?.Dispose();
             content?.Dispose();
         }

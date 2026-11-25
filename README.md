@@ -19,14 +19,14 @@ doosu! does not come with any Doom data. Put an IWAD in the `doosu` folder insid
 | --- | --- |
 | Move | W / S or Up / Down |
 | Strafe | A / D |
-| Turn | Left / Right |
+| Turn | Mouse or Left / Right |
 | Fire | Ctrl or left mouse button |
 | Use / open | E or Space |
 | Walk (you always run) | Shift |
 | Weapons | 1 to 7 |
 | Automap | Tab |
 
-They can all be changed in osu!'s settings, under the doosu! key bindings.
+They can all be changed in osu!'s settings, under the doosu! key bindings. Mouse speed is set under Settings > doosu!. While playing, osu!'s High precision mouse is switched on (and back off afterwards if it was off), so turning never stops at the edge of the window. Holding Alt makes the mouse strafe instead of turn.
 
 ## Install
 
@@ -41,7 +41,6 @@ Then restart osu!lazer. Requires the .NET 10 SDK.
 ## Not there yet
 
 - Sound and music
-- Mouse look
 - Picking the level and skill
 
 ## Licence
