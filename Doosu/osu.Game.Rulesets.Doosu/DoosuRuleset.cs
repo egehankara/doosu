@@ -25,6 +25,9 @@ namespace osu.Game.Rulesets.Doosu
     {
         public const string SHORT_NAME = "doosu";
 
+        /// <summary>Where "Learn more" leads.</summary>
+        public const string PROJECT_URL = "https://github.com/egehankara/doosu";
+
         public override string Description => "doosu!";
 
         // osu! stores settings, key bindings and scores under this name: never change it.

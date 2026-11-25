@@ -2,6 +2,7 @@
 // See the LICENCE file in the repository root for full licence text.
 
 using System;
+using System.Threading;
 using System.Threading.Tasks;
 using osu.Framework.Logging;
 using osu.Framework.Platform;
@@ -19,6 +20,9 @@ namespace osu.Game.Rulesets.Doosu.Engine
         private static readonly object lock_object = new object();
 
         private static Task? running;
+
+        /// <summary>What does the downloading: <see cref="FreedoomDownloader.InstallAsync"/>, or a stand-in in tests.</summary>
+        public static Func<string, IProgress<double>?, CancellationToken, Task> Downloader { get; set; } = FreedoomDownloader.InstallAsync;
 
         public static bool IsDownloading
         {
@@ -47,7 +51,7 @@ namespace osu.Game.Rulesets.Doosu.Engine
 
                 var progress = new Progress<double>(p => notification.Progress = (float)p);
 
-                running = FreedoomDownloader.InstallAsync(WadLocator.GetFolder(storage), progress, notification.CancellationToken)
+                running = Downloader(WadLocator.GetFolder(storage), progress, notification.CancellationToken)
                                             .ContinueWith(task =>
                                             {
                                                 if (task.IsCompletedSuccessfully)

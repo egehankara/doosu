@@ -13,9 +13,9 @@ using osu.Game.Rulesets.Doosu.Engine;
 namespace osu.Game.Rulesets.Doosu.UI
 {
     /// <summary>
-    /// The ruleset's icon. It also asks for game data: osu! tells a ruleset nothing when it is picked, but the toolbar
-    /// always shows this icon, so it sees doosu! being picked (or already picked when osu! starts), and if there is no
-    /// WAD it shows <see cref="FreedoomDialog"/>.
+    /// The ruleset's icon. It also gets game data: osu! tells a ruleset nothing when it is picked, but the toolbar always
+    /// shows this icon, so it sees doosu! being picked (or already picked when osu! starts). If there is no WAD, it starts
+    /// downloading Freedoom and shows <see cref="FreedoomDialog"/> to say so.
     /// </summary>
     public partial class DoosuIcon : CompositeDrawable
     {
@@ -36,6 +36,9 @@ namespace osu.Game.Rulesets.Doosu.UI
 
         [Resolved]
         private Storage storage { get; set; } = null!;
+
+        [Resolved]
+        private GameHost host { get; set; } = null!;
 
         public DoosuIcon()
         {
@@ -59,10 +62,11 @@ namespace osu.Game.Rulesets.Doosu.UI
             bool newlyPicked = shortName == DoosuRuleset.SHORT_NAME && lastSeenRuleset != DoosuRuleset.SHORT_NAME;
             lastSeenRuleset = shortName;
 
-            if (!newlyPicked || dialogs == null || FreedoomInstall.IsDownloading || WadLocator.Find(storage) != null)
+            if (!newlyPicked || FreedoomInstall.IsDownloading || WadLocator.Find(storage) != null)
                 return;
 
-            dialogs.Push(new FreedoomDialog(storage, notifications));
+            FreedoomInstall.Start(storage, notifications);
+            dialogs?.Push(new FreedoomDialog(host, storage));
         }
     }
 }

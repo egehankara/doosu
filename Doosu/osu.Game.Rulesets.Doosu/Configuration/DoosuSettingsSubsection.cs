@@ -57,7 +57,7 @@ namespace osu.Game.Rulesets.Doosu.Configuration
                 },
                 new SettingsButtonV2
                 {
-                    Text = "Open the doosu folder (put your own doom.wad or doom2.wad here)",
+                    Text = "Open the doosu folder (for the doom.wad or doom2.wad of your own Doom, from Steam or GOG)",
                     Action = () => storage.GetStorageForDirectory(WadLocator.FOLDER_NAME).PresentExternally(),
                 },
                 new SettingsItemV2(new FormEnumDropdown<DoosuMusic>
@@ -89,7 +89,7 @@ namespace osu.Game.Rulesets.Doosu.Configuration
             if (FreedoomInstall.IsDownloading)
                 note = new SettingsNote.Data("Downloading Freedoom (see the notifications)...", SettingsNote.Type.Informational);
             else if (wad == null)
-                note = new SettingsNote.Data("doosu! needs Doom game data to play. Download Freedoom below, or put your own IWAD in the doosu folder.",
+                note = new SettingsNote.Data("doosu! needs Doom game data to play. Download Freedoom below, or put the doom.wad or doom2.wad of your own Doom (Steam, GOG) in the doosu folder.",
                     SettingsNote.Type.Warning);
             else
                 note = new SettingsNote.Data($"Playing with {Path.GetFileName(wad)}.", SettingsNote.Type.Informational);

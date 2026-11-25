@@ -10,12 +10,9 @@ The Doom engine is [ManagedDoom](https://github.com/sinshu/managed-doom), a C# p
 
 ## Game data
 
-doosu! does not come with any Doom data. When you pick doosu! without any, it explains this and offers to download [Freedoom](https://freedoom.github.io), free Doom game data (about 24 MB, from its official release, checked against its published checksum). The download shows in osu!'s notifications. It can also be started (again, if you deleted it) under Settings > doosu!.
+To be played, Doom needs a game data file (a .wad) with its levels, monsters and sounds. doosu! uses [Freedoom](https://freedoom.github.io): free, open-source game data made by the Doom community. The first time you pick doosu!, it downloads Freedoom (about 24 MB, from its official release, checked against its published checksum) and tells you so; the download shows in osu!'s notifications. If you delete it, it is downloaded again the next time, or from Settings > doosu!.
 
-Or put an IWAD in the `doosu` folder inside osu!'s data folder (`~/.local/share/osu/doosu` on Linux; the settings have a button that opens it):
-
-- `freedoom1.wad` or `freedoom2.wad`, or
-- your own `doom1.wad`, `doom.wad`, `doom2.wad`, `plutonia.wad` or `tnt.wad`.
+If you own Doom (on Steam or GOG, for example), you can put the `doom.wad` or `doom2.wad` from its game folder in the `doosu` folder inside osu!'s data folder (`~/.local/share/osu/doosu` on Linux; the settings have a button that opens it), and doosu! will use it instead of Freedoom.
 
 ## Controls
 
