@@ -10,7 +10,7 @@ The Doom engine is [ManagedDoom](https://github.com/sinshu/managed-doom), a C# p
 
 ## Game data
 
-doosu! does not come with any Doom data. The easiest way to get some: in osu!, open Settings > doosu! and press "Download Freedoom". [Freedoom](https://freedoom.github.io) is free Doom game data; it is downloaded from its official release and checked against its published checksum.
+doosu! does not come with any Doom data. When you pick doosu! without any, it explains this and offers to download [Freedoom](https://freedoom.github.io), free Doom game data (about 24 MB, from its official release, checked against its published checksum). The download shows in osu!'s notifications. It can also be started (again, if you deleted it) under Settings > doosu!.
 
 Or put an IWAD in the `doosu` folder inside osu!'s data folder (`~/.local/share/osu/doosu` on Linux; the settings have a button that opens it):
 

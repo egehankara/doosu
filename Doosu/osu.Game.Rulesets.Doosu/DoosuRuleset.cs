@@ -75,7 +75,7 @@ namespace osu.Game.Rulesets.Doosu
 
         public override RulesetSettingsSubsection CreateSettings() => new DoosuSettingsSubsection(this);
 
-        public override Drawable CreateIcon() => new SpriteIcon { Icon = FontAwesome.Solid.Skull };
+        public override Drawable CreateIcon() => new DoosuIcon();
 
         // Leave this line intact. It will bake the correct version into the ruleset on each build/release.
         public override string RulesetAPIVersionSupported => CURRENT_RULESET_API_VERSION;

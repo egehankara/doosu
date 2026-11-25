@@ -1,14 +1,11 @@
 // Copyright (c) 2026 Egehan Kara. Licensed under the GNU General Public License, version 2 or later.
 // See the LICENCE file in the repository root for full licence text.
 
-using System;
 using System.IO;
-using System.Threading;
 using osu.Framework.Allocation;
 using osu.Framework.Bindables;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
-using osu.Framework.Logging;
 using osu.Framework.Platform;
 using osu.Game.Graphics.UserInterfaceV2;
 using osu.Game.Overlays;
@@ -27,7 +24,8 @@ namespace osu.Game.Rulesets.Doosu.Configuration
         [Resolved]
         private Storage storage { get; set; } = null!;
 
-        private CancellationTokenSource? downloading;
+        [Resolved]
+        private INotificationOverlay? notifications { get; set; }
 
         public DoosuSettingsSubsection(DoosuRuleset ruleset)
             : base(ruleset)
@@ -55,7 +53,7 @@ namespace osu.Game.Rulesets.Doosu.Configuration
                 downloadButton = new SettingsButtonV2
                 {
                     Text = $"Download Freedoom (free Doom game data, {FreedoomDownloader.VERSION})",
-                    Action = download,
+                    Action = () => FreedoomInstall.Start(storage, notifications),
                 },
                 new SettingsButtonV2
                 {
@@ -77,6 +75,8 @@ namespace osu.Game.Rulesets.Doosu.Configuration
                 }),
             };
 
+            // Keeps up with WADs added or deleted while osu! runs (so a deleted one can be downloaded again).
+            Scheduler.AddDelayed(showGameData, 1000, true);
             showGameData();
         }
 
@@ -84,51 +84,21 @@ namespace osu.Game.Rulesets.Doosu.Configuration
         {
             string? wad = WadLocator.Find(storage);
 
-            if (wad == null)
-            {
-                gameDataNote.Value = new SettingsNote.Data("doosu needs Doom game data to play. Download Freedoom below, or put your own IWAD in the doosu folder.",
+            SettingsNote.Data note;
+
+            if (FreedoomInstall.IsDownloading)
+                note = new SettingsNote.Data("Downloading Freedoom (see the notifications)...", SettingsNote.Type.Informational);
+            else if (wad == null)
+                note = new SettingsNote.Data("doosu! needs Doom game data to play. Download Freedoom below, or put your own IWAD in the doosu folder.",
                     SettingsNote.Type.Warning);
-                downloadButton.Show();
-            }
             else
-            {
-                gameDataNote.Value = new SettingsNote.Data($"Playing with {Path.GetFileName(wad)}.", SettingsNote.Type.Informational);
-                downloadButton.Hide();
-            }
-        }
+                note = new SettingsNote.Data($"Playing with {Path.GetFileName(wad)}.", SettingsNote.Type.Informational);
 
-        private void download()
-        {
-            if (downloading != null)
-                return;
+            if (gameDataNote.Value != note)
+                gameDataNote.Value = note;
 
-            downloading = new CancellationTokenSource();
-            downloadButton.Enabled.Value = false;
-
-            var progress = new Progress<double>(p => Schedule(() =>
-                gameDataNote.Value = new SettingsNote.Data($"Downloading Freedoom... {p:0%}", SettingsNote.Type.Informational)));
-
-            FreedoomDownloader.InstallAsync(WadLocator.GetFolder(storage), progress, downloading.Token).ContinueWith(task => Schedule(() =>
-            {
-                downloading = null;
-                downloadButton.Enabled.Value = true;
-
-                if (task.Exception != null)
-                {
-                    Logger.Error(task.Exception.GetBaseException(), "doosu could not download Freedoom");
-                    gameDataNote.Value = new SettingsNote.Data($"Freedoom could not be downloaded: {task.Exception.GetBaseException().Message}",
-                        SettingsNote.Type.Critical);
-                    return;
-                }
-
-                showGameData();
-            }));
-        }
-
-        protected override void Dispose(bool isDisposing)
-        {
-            base.Dispose(isDisposing);
-            downloading?.Cancel();
+            downloadButton.Alpha = wad == null ? 1 : 0;
+            downloadButton.Enabled.Value = !FreedoomInstall.IsDownloading;
         }
     }
 }

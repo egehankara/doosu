@@ -100,7 +100,9 @@ namespace osu.Game.Rulesets.Doosu.UI
 
             if (wad == null)
             {
-                showMessage($"No Doom game data found.\nDownload Freedoom under Settings > doosu!,\nor put your own doom.wad or doom2.wad in\n{WadLocator.GetFolder(storage)}");
+                showMessage(FreedoomInstall.IsDownloading
+                    ? "Freedoom is downloading (see the notifications).\nPlay again once it is done."
+                    : $"No Doom game data found.\nDownload Freedoom under Settings > doosu!,\nor put your own doom.wad or doom2.wad in\n{WadLocator.GetFolder(storage)}");
                 return;
             }
 
