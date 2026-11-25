@@ -14,5 +14,5 @@ cp bin/Release/net10.0/osu.Game.Rulesets.Doosu.dll "$DEST/.doosu-new"
 mv -f "$DEST/.doosu-new" "$DEST/osu.Game.Rulesets.Doosu.dll"
 echo "Installed to $DEST - restart osu!lazer."
 if ! ls "$DATA/doosu" | grep -qi '\.wad$'; then
-    echo "Now put an IWAD (freedoom1.wad from https://freedoom.github.io, or your own doom1.wad/doom.wad/doom2.wad) in $DATA/doosu"
+    echo "No Doom game data yet: in osu!, open Settings > doosu! and press Download Freedoom (or put your own IWAD in $DATA/doosu)."
 fi

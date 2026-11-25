@@ -10,9 +10,11 @@ The Doom engine is [ManagedDoom](https://github.com/sinshu/managed-doom), a C# p
 
 ## Game data
 
-doosu! does not come with any Doom data. Put an IWAD in the `doosu` folder inside osu!'s data folder (`~/.local/share/osu/doosu` on Linux):
+doosu! does not come with any Doom data. The easiest way to get some: in osu!, open Settings > doosu! and press "Download Freedoom". [Freedoom](https://freedoom.github.io) is free Doom game data; it is downloaded from its official release and checked against its published checksum.
 
-- `freedoom1.wad` or `freedoom2.wad` from [Freedoom](https://freedoom.github.io), free to download, or
+Or put an IWAD in the `doosu` folder inside osu!'s data folder (`~/.local/share/osu/doosu` on Linux; the settings have a button that opens it):
+
+- `freedoom1.wad` or `freedoom2.wad`, or
 - your own `doom1.wad`, `doom.wad`, `doom2.wad`, `plutonia.wad` or `tnt.wad`.
 
 ## Controls
