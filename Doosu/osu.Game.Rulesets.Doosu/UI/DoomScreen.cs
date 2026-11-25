@@ -9,6 +9,7 @@ using Sprite = osu.Framework.Graphics.Sprites.Sprite;
 using Texture = osu.Framework.Graphics.Textures.Texture;
 using osu.Framework.Allocation;
 using osu.Framework.Audio;
+using osu.Game.Beatmaps;
 using osu.Framework.Bindables;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
@@ -51,6 +52,13 @@ namespace osu.Game.Rulesets.Doosu.UI
         private GameContent? content;
         private DoomVideo? video;
         private DoomSound? sound;
+        private DoomMusic? music;
+
+        /// <summary>Silences the beatmap's song while Doom's music plays.</summary>
+        private readonly BindableDouble songMuted = new BindableDouble(0);
+
+        [Resolved]
+        private IBindable<WorkingBeatmap> beatmap { get; set; } = null!;
 
         private readonly IBindable<bool> paused = new Bindable<bool>();
 
@@ -106,8 +114,14 @@ namespace osu.Game.Rulesets.Doosu.UI
                 video = new DoomVideo(doomConfig, content);
                 sound = new DoomSound(content, audio);
 
-                // Sound effects only: the music is the beatmap's song.
-                doom = new ManagedDoom.Doom(args, doomConfig, content, video, sound, null, input);
+                if (config?.Get<DoosuMusic>(DoosuRulesetSetting.Music) == DoosuMusic.DoomMusic)
+                {
+                    music = new DoomMusic(content, audio);
+                    beatmap.Value.Track.AddAdjustment(AdjustableProperty.Volume, songMuted);
+                }
+
+                // Without Doom's music (null), the music is the beatmap's song.
+                doom = new ManagedDoom.Doom(args, doomConfig, content, video, sound, music, input);
             }
             catch (Exception e)
             {
@@ -164,6 +178,7 @@ namespace osu.Game.Rulesets.Doosu.UI
                 return;
 
             updateMouse();
+            music?.Update(gameplayClock?.IsPaused.Value == true);
 
             // Paused, or rewound (in a replay): Doom cannot go back, so it only waits.
             double elapsed = Clock.ElapsedFrameTime;
@@ -321,6 +336,13 @@ namespace osu.Game.Rulesets.Doosu.UI
 
             restoreRelativeMode();
             sound?.Dispose();
+
+            if (music != null)
+            {
+                music.Dispose();
+                beatmap.Value.Track.RemoveAdjustment(AdjustableProperty.Volume, songMuted);
+            }
+
             texture?.Dispose();
             content?.Dispose();
         }

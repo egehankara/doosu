@@ -4,7 +4,7 @@ A ruleset for [osu!lazer](https://github.com/ppy/osu) that runs Doom.
 
 Pick any beatmap, switch to doosu! and play. The song plays while you fight through the first level, and the map lasts as long as the song does. Your health bar is your Doom health: die in Doom and you fail the map.
 
-You hear Doom's sound effects (at osu!'s effect volume) over the beatmap's song, which takes the place of Doom's music.
+You hear Doom's sound effects (at osu!'s effect volume) over the beatmap's song, which takes the place of Doom's music. If you would rather hear Doom's own music, pick it under Settings > doosu! > Music: the song is then silent, and the map still lasts as long as it does.
 
 The Doom engine is [ManagedDoom](https://github.com/sinshu/managed-doom), a C# port of the original, compiled into the ruleset.
 
@@ -42,9 +42,8 @@ Then restart osu!lazer. Requires the .NET 10 SDK.
 
 ## Not there yet
 
-- Doom's own music, as an option instead of the song
 - Picking the level and skill
 
 ## Licence
 
-GNU General Public License, version 2 or later (see [LICENCE](LICENCE)), the same as ManagedDoom. Doom is a trademark of id Software; doosu! is not affiliated with id Software or with osu!.
+GNU General Public License, version 2 or later (see [LICENCE](LICENCE)), the same as ManagedDoom. Doom's music is played with [MeltySynth](https://github.com/sinshu/meltysynth) (MIT) and the TimGM6mb sound font (GPL 2); their licences are in [licenses](licenses). Doom is a trademark of id Software; doosu! is not affiliated with id Software or with osu!.

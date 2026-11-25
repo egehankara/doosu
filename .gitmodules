@@ -1,3 +1,6 @@
 [submodule "external/managed-doom"]
 	path = external/managed-doom
 	url = https://github.com/sinshu/managed-doom.git
+[submodule "external/meltysynth"]
+	path = external/meltysynth
+	url = https://github.com/sinshu/meltysynth.git

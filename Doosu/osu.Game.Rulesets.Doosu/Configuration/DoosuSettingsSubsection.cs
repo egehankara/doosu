@@ -23,6 +23,12 @@ namespace osu.Game.Rulesets.Doosu.Configuration
 
             Children = new Drawable[]
             {
+                new SettingsItemV2(new FormEnumDropdown<DoosuMusic>
+                {
+                    Caption = "Music",
+                    HintText = "The beatmap's song, or Doom's own music with the song silent (the map still lasts as long as the song).",
+                    Current = config.GetBindable<DoosuMusic>(DoosuRulesetSetting.Music),
+                }),
                 new SettingsItemV2(new FormSliderBar<double>
                 {
                     Caption = "Mouse sensitivity",

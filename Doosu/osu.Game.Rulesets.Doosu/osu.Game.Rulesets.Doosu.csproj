@@ -9,6 +9,8 @@
     <Nullable>enable</Nullable>
     <!-- The Doom engine draws into raw buffers. -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- MeltySynth was written before C# 14, whose span conversions make two of its lines pick the wrong overload. -->
+    <LangVersion>13</LangVersion>
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="Resources\**" />
@@ -24,5 +26,8 @@
     <Compile Include="..\..\external\managed-doom\ManagedDoom\src\**\*.cs"
              Exclude="..\..\external\managed-doom\ManagedDoom\src\Silk\**"
              Link="ManagedDoom\%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- MeltySynth plays Doom's music (MIDI) with the TimGM6mb sound font in Resources. -->
+    <Compile Include="..\..\external\meltysynth\MeltySynth\src\**\*.cs"
+             Link="MeltySynth\%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>
