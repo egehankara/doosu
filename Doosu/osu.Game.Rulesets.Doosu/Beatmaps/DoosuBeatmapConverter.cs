@@ -11,8 +11,8 @@ using osu.Game.Rulesets.Objects;
 namespace osu.Game.Rulesets.Doosu.Beatmaps
 {
     /// <summary>
-    /// Any beatmap becomes one <see cref="DoomRun"/> lasting from its first object to the end of its last: Doom is played for
-    /// as long as the song's map lasts.
+    /// Any beatmap becomes one <see cref="DoomRun"/>, from its first object to the end of its last, which stands for a Doom
+    /// level: the map is over when the level's exit is reached, not when the song ends (more songs follow).
     /// </summary>
     public class DoosuBeatmapConverter : BeatmapConverter<DoomRun>
     {

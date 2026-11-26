@@ -30,8 +30,8 @@ namespace osu.Game.Rulesets.Doosu.Tests
         {
             foreach (string key in DoosuStrings.Keys)
             {
-                string english = DoosuStrings.Translate(key, "en", "x");
-                string turkish = DoosuStrings.Translate(key, "tr", "x");
+                string english = DoosuStrings.Translate(key, "en", "x", "y");
+                string turkish = DoosuStrings.Translate(key, "tr", "x", "y");
 
                 Assert.That(english, Is.Not.Empty, key);
                 Assert.That(turkish, Is.Not.EqualTo(english), $"{key} is not translated");

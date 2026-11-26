@@ -9,7 +9,7 @@ using osu.Game.Rulesets.Scoring;
 namespace osu.Game.Rulesets.Doosu.Objects
 {
     /// <summary>
-    /// The whole map as one object: staying alive in Doom until it ends counts as a hit.
+    /// The whole map as one object, standing for one Doom level: reaching its exit counts as a hit.
     /// </summary>
     public class DoomRun : HitObject, IHasDuration
     {

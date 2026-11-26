@@ -2,7 +2,9 @@
 
 A ruleset for [osu!lazer](https://github.com/ppy/osu) that runs Doom.
 
-Pick any beatmap, switch to doosu! and play. The song plays while you fight through the first level, and the map lasts as long as the song does. Your health bar is your Doom health: die in Doom and you fail the map.
+Pick any beatmap, switch to doosu! and play. A map is one Doom level: the song plays, starting again whenever it ends, until you reach the level's exit. Doom never stops for the song's breaks. Then the map is complete, and the game is saved: the next map goes on from the next level, with the weapons, ammo, health and armour you had, as Doom carries them over. Your health bar is your Doom health: die and you fail the map, and trying again starts the level over as you entered it. The save is per game data file, shown under Settings > doosu!, where it can also be deleted.
+
+The song's hitsounds play as if the map were played perfectly, whatever you do in Doom (this can be switched off).
 
 You hear Doom's sound effects (at osu!'s effect volume) over the beatmap's song, which takes the place of Doom's music. If you would rather hear Doom's own music, pick it under Settings > doosu! > Music: the song is then silent, and the map still lasts as long as it does.
 

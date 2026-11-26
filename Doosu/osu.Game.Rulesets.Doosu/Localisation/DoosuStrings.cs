@@ -49,6 +49,13 @@ namespace osu.Game.Rulesets.Doosu.Localisation
         public static LocalisableString NoteDownloading => get(nameof(NoteDownloading));
         public static LocalisableString NoteNoGameData => get(nameof(NoteNoGameData));
         public static LocalisableString NotePlayingWith(string wad) => get(nameof(NotePlayingWith), wad);
+        public static LocalisableString Hitsounds => get(nameof(Hitsounds));
+        public static LocalisableString HitsoundsHint => get(nameof(HitsoundsHint));
+        public static LocalisableString SaveAt(string level, string wad) => get(nameof(SaveAt), level, wad);
+        public static LocalisableString NoSave(string level, string wad) => get(nameof(NoSave), level, wad);
+        public static LocalisableString DeleteSave => get(nameof(DeleteSave));
+        public static LocalisableString DeleteSaveHeader => get(nameof(DeleteSaveHeader));
+        public static LocalisableString DeleteSaveBody(string wad) => get(nameof(DeleteSaveBody), wad);
 
         // The dialog when doosu! is picked without game data
         public static LocalisableString DialogHeader => get(nameof(DialogHeader));
@@ -85,8 +92,8 @@ namespace osu.Game.Rulesets.Doosu.Localisation
             [nameof(Automap)] = ("Automap", "Harita"),
 
             [nameof(Music)] = ("Music", "Müzik"),
-            [nameof(MusicHint)] = ("The beatmap's song, or Doom's own music with the song silent (the map still lasts as long as the song).",
-                "Beatmap'in şarkısı ya da Doom'un kendi müziği. Doom'un müziğinde şarkı sessiz çalar, map yine şarkı kadar sürer."),
+            [nameof(MusicHint)] = ("The beatmap's song, starting again whenever it ends, or Doom's own music.",
+                "Beatmap'in şarkısı (bitince baştan başlar) ya da Doom'un kendi müziği."),
             [nameof(MusicBeatmapSong)] = ("The beatmap's song", "Beatmap'in şarkısı"),
             [nameof(MusicDoom)] = ("Doom's music", "Doom'un müziği"),
             [nameof(MouseSensitivity)] = ("Mouse sensitivity", "Mouse hassasiyeti"),
@@ -101,6 +108,15 @@ namespace osu.Game.Rulesets.Doosu.Localisation
                 "doosu! needs Doom game data to play. Download Freedoom below, or put the doom.wad or doom2.wad of your own Doom (Steam, GOG) in the doosu folder.",
                 "doosu! oynamak için Doom oyun dosyası gerekiyor. Aşağıdan Freedoom'u indir ya da sahip olduğun Doom'un (Steam, GOG) doom.wad veya doom2.wad dosyasını doosu klasörüne koy."),
             [nameof(NotePlayingWith)] = ("Playing with {0}.", "Oyun dosyası: {0}"),
+            [nameof(Hitsounds)] = ("Hitsounds", "Hitsound'lar"),
+            [nameof(HitsoundsHint)] = ("Plays the song's hitsounds, as if the map were played perfectly, whatever you do in Doom. Only with the beatmap's song as the music.",
+                "Doom'da ne yaparsan yap, şarkının hitsound'larını map kusursuz oynanıyormuş gibi çalar. Sadece müzik beatmap'in şarkısıyken."),
+            [nameof(SaveAt)] = ("Saved game ({1}): next level {0}.", "Kayıtlı oyun ({1}): sıradaki bölüm {0}."),
+            [nameof(NoSave)] = ("No saved game ({1}): the next map starts a new game at {0}.", "Kayıtlı oyun yok ({1}): bir sonraki map {0} bölümünden yeni oyunla başlar."),
+            [nameof(DeleteSave)] = ("Delete saved game", "Kaydı sil"),
+            [nameof(DeleteSaveHeader)] = ("Delete the saved game?", "Kayıt silinsin mi?"),
+            [nameof(DeleteSaveBody)] = ("The saved game for {0} will be deleted, and the next map will start a new game. This cannot be undone.",
+                "{0} için kayıtlı oyun silinecek ve bir sonraki map yeni bir oyunla başlayacak. Bu işlem geri alınamaz."),
 
             [nameof(DialogHeader)] = ("doosu! comes with Freedoom", "doosu! Freedoom ile gelir"),
             [nameof(DialogBody)] = (

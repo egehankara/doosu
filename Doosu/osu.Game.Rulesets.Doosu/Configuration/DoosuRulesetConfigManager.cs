@@ -12,6 +12,7 @@ namespace osu.Game.Rulesets.Doosu.Configuration
     {
         MouseSensitivity,
         Music,
+        Hitsounds,
     }
 
     public enum DoosuMusic
@@ -37,6 +38,7 @@ namespace osu.Game.Rulesets.Doosu.Configuration
             // 1 is Doom's own default, which is far too fast for an osu! player's mouse settings.
             SetDefault(DoosuRulesetSetting.MouseSensitivity, 0.3, 0.05, 2, 0.05);
             SetDefault(DoosuRulesetSetting.Music, DoosuMusic.BeatmapSong);
+            SetDefault(DoosuRulesetSetting.Hitsounds, true);
         }
     }
 }

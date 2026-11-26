@@ -32,6 +32,13 @@ namespace osu.Game.Rulesets.Doosu.Engine
 
         public void Release(DoosuAction action) => held.Remove(action);
 
+        /// <summary>Lets go of every key and the mouse, as if the player let go of everything.</summary>
+        public void ReleaseAll()
+        {
+            held.Clear();
+            mouseX = 0;
+        }
+
         public void BuildTicCmd(TicCmd cmd)
         {
             cmd.Clear();

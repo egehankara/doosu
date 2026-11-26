@@ -2,6 +2,7 @@
 // See the LICENCE file in the repository root for full licence text.
 
 using System;
+using System.Diagnostics;
 using System.Linq;
 using System.Runtime.InteropServices;
 using ManagedDoom;
@@ -38,7 +39,9 @@ using SixLabors.ImageSharp.PixelFormats;
 namespace osu.Game.Rulesets.Doosu.UI
 {
     /// <summary>
-    /// Runs Doom on the gameplay clock (so pausing osu! pauses Doom) and shows its picture.
+    /// Runs Doom and shows its picture. A map is one Doom level, started from the save (<see cref="DoomSave"/>): reaching
+    /// its exit saves the next level and what the player carries, and completes the map. Doom runs in real time while
+    /// osu! is not paused, so it goes on after the beatmap's song ends (see <see cref="SongPlayer"/>).
     /// </summary>
     public partial class DoomScreen : CompositeDrawable, IKeyBindingHandler<DoosuAction>
     {
@@ -68,6 +71,31 @@ namespace osu.Game.Rulesets.Doosu.UI
 
         private double untilNextTic;
 
+        /// <summary>Real time, which unlike the gameplay clock goes on after the beatmap's song ends.</summary>
+        private readonly Stopwatch realTime = Stopwatch.StartNew();
+
+        private double lastRealTime;
+
+        /// <summary>The IWAD being played, whose save this map starts from and writes.</summary>
+        private string? iwadPath;
+
+        private bool isDoom2;
+
+        /// <summary>What the player carries into the level, given once the level has loaded.</summary>
+        private DoomInventory? inventoryToGive;
+
+        /// <summary>Whether the level's exit has been reached (and the save written). Doom then waits on its tally screen.</summary>
+        public bool LevelFinished { get; private set; }
+
+        /// <summary>The level this map plays, such as "E1M2", once Doom has started.</summary>
+        public string? LevelName { get; private set; }
+
+        /// <summary>The running Doom, for tests.</summary>
+        internal ManagedDoom.Doom? Engine => doom;
+
+        [Resolved]
+        private Storage storage { get; set; } = null!;
+
         [Resolved]
         private HealthProcessor? healthProcessor { get; set; }
 
@@ -96,11 +124,11 @@ namespace osu.Game.Rulesets.Doosu.UI
         private Vector2? lastMousePosition;
 
         [BackgroundDependencyLoader]
-        private void load(IRenderer renderer, Storage storage, AudioManager audio)
+        private void load(IRenderer renderer, AudioManager audio)
         {
-            string? wad = WadLocator.Find(storage);
+            iwadPath = WadLocator.Find(storage);
 
-            if (wad == null)
+            if (iwadPath == null)
             {
                 showMessage(FreedoomInstall.IsDownloading
                     ? DoosuStrings.StillDownloading
@@ -110,8 +138,23 @@ namespace osu.Game.Rulesets.Doosu.UI
 
             try
             {
-                // Straight into the first level on "Hurt me plenty", the default skill.
-                var args = new CommandLineArgs(new[] { "-iwad", wad, "-warp", "1", "1", "-skill", "3" });
+                using (var probe = new Wad(iwadPath))
+                    isDoom2 = probe.GameMode == GameMode.Commercial;
+
+                // The level the save says comes next, or a new game's first. On "Hurt me plenty", the default skill.
+                var save = DoomSave.Load(storage, iwadPath);
+
+                using (var probe = new Wad(iwadPath))
+                {
+                    if (save != null && probe.GetLumpNumber(save.LevelName(isDoom2)) == -1)
+                        save = null;
+                }
+
+                save ??= new DoomSave();
+                inventoryToGive = save.Inventory;
+                LevelName = save.LevelName(isDoom2);
+
+                var args = new CommandLineArgs(new[] { "-iwad", iwadPath, "-skill", "3" }.Concat(save.WarpArguments(isDoom2)).ToArray());
                 var doomConfig = new Config();
 
                 content = new GameContent(args);
@@ -184,11 +227,7 @@ namespace osu.Game.Rulesets.Doosu.UI
             updateMouse();
             music?.Update(gameplayClock?.IsPaused.Value == true);
 
-            // Paused, or rewound (in a replay): Doom cannot go back, so it only waits.
-            double elapsed = Clock.ElapsedFrameTime;
-
-            if (elapsed > 0)
-                untilNextTic += elapsed;
+            untilNextTic += elapsedWhilePlaying();
 
             try
             {
@@ -207,7 +246,9 @@ namespace osu.Game.Rulesets.Doosu.UI
                     doom.Update();
                 }
 
+                giveInventory();
                 reportHealth();
+                checkLevelFinished();
 
                 // Draw between the last two tics, so movement stays smooth at any frame rate.
                 video.Render(doom, Fixed.FromDouble(Math.Clamp(untilNextTic / tic_length, 0, 1)));
@@ -281,6 +322,91 @@ namespace osu.Game.Rulesets.Doosu.UI
             switchedOnRelativeMode = false;
         }
 
+        /// <summary>
+        /// Time to run Doom for this frame: real time while osu! is playing (not paused, failed or before the start). Without
+        /// osu!'s player (in tests), the drawable's own clock.
+        /// </summary>
+        private double elapsedWhilePlaying()
+        {
+            double now = realTime.Elapsed.TotalMilliseconds;
+            double elapsed = now - lastRealTime;
+            lastRealTime = now;
+
+            if (gameplayClock == null)
+                return Math.Max(0, Clock.ElapsedFrameTime);
+
+            return gameplayClock.IsPaused.Value ? 0 : elapsed;
+        }
+
+        /// <summary>Gives the player what the save says they carry, once the level has loaded and they are in it.</summary>
+        private void giveInventory()
+        {
+            if (inventoryToGive == null || doom!.State != DoomState.Game || doom.Game.State != GameState.Level)
+                return;
+
+            inventoryToGive.ApplyTo(doom.Game.World.ConsolePlayer);
+            inventoryToGive = null;
+        }
+
+        /// <summary>
+        /// When Doom leaves the level (for its tally screen, or an episode's ending), saves where the game goes next and
+        /// what the player carries there, as Doom itself would carry it on.
+        /// </summary>
+        private void checkLevelFinished()
+        {
+            if (LevelFinished || doom!.State != DoomState.Game || doom.Game.State == GameState.Level)
+                return;
+
+            LevelFinished = true;
+
+            // Nothing more reaches Doom, so its tally screen is never pressed past into the next level.
+            input.ReleaseAll();
+
+            try
+            {
+                var next = nextSave();
+
+                if (next == null)
+                    DoomSave.Delete(storage, iwadPath!);
+                else
+                    next.Write(storage, iwadPath!);
+            }
+            catch (Exception e)
+            {
+                Logger.Error(e, "doosu could not save the game");
+            }
+        }
+
+        /// <summary>Where the game goes after the level just finished, or null if the whole game is done (start again).</summary>
+        private DoomSave? nextSave()
+        {
+            var options = doom!.Options;
+            var player = doom.Game.World.ConsolePlayer;
+
+            if (doom.Game.State == GameState.Intermission)
+            {
+                // Doom II ends after MAP30 (unless its secret exit is taken, which it has none of).
+                if (isDoom2 && options.Map == 30)
+                    return null;
+
+                // Doom has worked out the next level (secret exits included), 0-based.
+                return new DoomSave
+                {
+                    Episode = options.Episode,
+                    Map = options.IntermissionInfo.NextLevel + 1,
+                    Inventory = DoomInventory.From(player),
+                };
+            }
+
+            // An episode's ending: the next episode starts with the pistol, as choosing it in Doom's menu does.
+            int nextEpisode = options.Episode + 1;
+
+            if (isDoom2 || doom.Options.GameMode == GameMode.Commercial || content!.Wad.GetLumpNumber($"E{nextEpisode}M1") == -1)
+                return null;
+
+            return new DoomSave { Episode = nextEpisode, Map = 1 };
+        }
+
         private void reportHealth()
         {
             if (doom!.State != DoomState.Game || doom.Game.State != GameState.Level)
@@ -319,7 +445,8 @@ namespace osu.Game.Rulesets.Doosu.UI
                 return true;
             }
 
-            input.Press(e.Action);
+            if (!LevelFinished)
+                input.Press(e.Action);
             return true;
         }
 
