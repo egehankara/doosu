@@ -5,6 +5,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using osu.Game.Beatmaps;
+using osu.Game.Beatmaps.Timing;
+using osu.Framework.Lists;
 using osu.Game.Rulesets.Doosu.Objects;
 using osu.Game.Rulesets.Objects;
 
@@ -22,6 +24,17 @@ namespace osu.Game.Rulesets.Doosu.Beatmaps
         }
 
         public override bool CanConvert() => Beatmap.HitObjects.Any();
+
+        protected override Beatmap<DoomRun> ConvertBeatmap(IBeatmap original, CancellationToken cancellationToken)
+        {
+            var beatmap = base.ConvertBeatmap(original, cancellationToken);
+
+            // Doom never stops for the song's breaks: osu! shows no break overlay and no letterbox.
+            beatmap.Breaks = new SortedList<BreakPeriod>(Comparer<BreakPeriod>.Default);
+            beatmap.LetterboxInBreaks = false;
+
+            return beatmap;
+        }
 
         protected override IEnumerable<DoomRun> ConvertHitObject(HitObject original, IBeatmap beatmap, CancellationToken cancellationToken)
         {
