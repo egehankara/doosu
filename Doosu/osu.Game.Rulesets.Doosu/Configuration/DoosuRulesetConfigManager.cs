@@ -1,9 +1,10 @@
 // Copyright (c) 2026 Egehan Kara. Licensed under the GNU General Public License, version 2 or later.
 // See the LICENCE file in the repository root for full licence text.
 
-using System.ComponentModel;
+using osu.Framework.Localisation;
 using osu.Game.Configuration;
 using osu.Game.Rulesets.Configuration;
+using osu.Game.Rulesets.Doosu.Localisation;
 
 namespace osu.Game.Rulesets.Doosu.Configuration
 {
@@ -15,10 +16,10 @@ namespace osu.Game.Rulesets.Doosu.Configuration
 
     public enum DoosuMusic
     {
-        [Description("The beatmap's song")]
+        [LocalisableDescription(typeof(DoosuStrings), nameof(DoosuStrings.MusicBeatmapSong))]
         BeatmapSong,
 
-        [Description("Doom's music")]
+        [LocalisableDescription(typeof(DoosuStrings), nameof(DoosuStrings.MusicDoom))]
         DoomMusic,
     }
 

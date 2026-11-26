@@ -21,12 +21,14 @@ using osu.Framework.Input.Bindings;
 using osu.Framework.Input.Events;
 using osu.Framework.Input.Handlers.Mouse;
 using osu.Framework.Input.StateChanges;
+using osu.Framework.Localisation;
 using osu.Framework.Logging;
 using osu.Framework.Platform;
 using osu.Game.Graphics;
 using osu.Game.Graphics.Sprites;
 using osu.Game.Rulesets.Doosu.Configuration;
 using osu.Game.Rulesets.Doosu.Engine;
+using osu.Game.Rulesets.Doosu.Localisation;
 using osu.Game.Rulesets.Doosu.Scoring;
 using osu.Game.Rulesets.Scoring;
 using osu.Game.Screens.Play;
@@ -101,8 +103,8 @@ namespace osu.Game.Rulesets.Doosu.UI
             if (wad == null)
             {
                 showMessage(FreedoomInstall.IsDownloading
-                    ? "Freedoom is downloading (see the notifications).\nPlay again once it is done."
-                    : $"No Doom game data found.\nDownload Freedoom under Settings > doosu!,\nor put the doom.wad or doom2.wad of your own Doom (Steam, GOG) in\n{WadLocator.GetFolder(storage)}");
+                    ? DoosuStrings.StillDownloading
+                    : DoosuStrings.NoGameData(WadLocator.GetFolder(storage)));
                 return;
             }
 
@@ -128,7 +130,7 @@ namespace osu.Game.Rulesets.Doosu.UI
             catch (Exception e)
             {
                 Logger.Error(e, "doosu could not start Doom");
-                showMessage($"Doom could not start:\n{e.Message}");
+                showMessage(DoosuStrings.DoomCouldNotStart(e.Message));
                 doom = null;
                 return;
             }
@@ -142,7 +144,7 @@ namespace osu.Game.Rulesets.Doosu.UI
             };
         }
 
-        private void showMessage(string text) => InternalChild = new OsuSpriteText
+        private void showMessage(LocalisableString text) => InternalChild = new OsuSpriteText
         {
             Anchor = Anchor.Centre,
             Origin = Anchor.Centre,
@@ -213,7 +215,7 @@ namespace osu.Game.Rulesets.Doosu.UI
             catch (Exception e)
             {
                 Logger.Error(e, "Doom stopped");
-                showMessage($"Doom stopped:\n{e.Message}");
+                showMessage(DoosuStrings.DoomStopped(e.Message));
                 doom = null;
                 return;
             }

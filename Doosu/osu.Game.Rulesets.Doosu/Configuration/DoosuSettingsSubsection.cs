@@ -11,6 +11,7 @@ using osu.Game.Graphics.UserInterfaceV2;
 using osu.Game.Overlays;
 using osu.Game.Overlays.Settings;
 using osu.Game.Rulesets.Doosu.Engine;
+using osu.Game.Rulesets.Doosu.Localisation;
 
 namespace osu.Game.Rulesets.Doosu.Configuration
 {
@@ -52,24 +53,26 @@ namespace osu.Game.Rulesets.Doosu.Configuration
                 },
                 downloadButton = new SettingsButtonV2
                 {
-                    Text = $"Download Freedoom (free Doom game data, {FreedoomDownloader.VERSION})",
+                    Text = DoosuStrings.DownloadFreedoom,
+                    TooltipText = DoosuStrings.DownloadFreedoomTooltip(FreedoomDownloader.VERSION),
                     Action = () => FreedoomInstall.Start(storage, notifications),
                 },
                 new SettingsButtonV2
                 {
-                    Text = "Open the doosu folder (for the doom.wad or doom2.wad of your own Doom, from Steam or GOG)",
+                    Text = DoosuStrings.OpenFolder,
+                    TooltipText = DoosuStrings.OpenFolderTooltip,
                     Action = () => storage.GetStorageForDirectory(WadLocator.FOLDER_NAME).PresentExternally(),
                 },
                 new SettingsItemV2(new FormEnumDropdown<DoosuMusic>
                 {
-                    Caption = "Music",
-                    HintText = "The beatmap's song, or Doom's own music with the song silent (the map still lasts as long as the song).",
+                    Caption = DoosuStrings.Music,
+                    HintText = DoosuStrings.MusicHint,
                     Current = config.GetBindable<DoosuMusic>(DoosuRulesetSetting.Music),
                 }),
                 new SettingsItemV2(new FormSliderBar<double>
                 {
-                    Caption = "Mouse sensitivity",
-                    HintText = "How fast the mouse turns in Doom. 1 is Doom's own speed.",
+                    Caption = DoosuStrings.MouseSensitivity,
+                    HintText = DoosuStrings.MouseSensitivityHint,
                     Current = config.GetBindable<double>(DoosuRulesetSetting.MouseSensitivity),
                     KeyboardStep = 0.05f,
                 }),
@@ -87,12 +90,11 @@ namespace osu.Game.Rulesets.Doosu.Configuration
             SettingsNote.Data note;
 
             if (FreedoomInstall.IsDownloading)
-                note = new SettingsNote.Data("Downloading Freedoom (see the notifications)...", SettingsNote.Type.Informational);
+                note = new SettingsNote.Data(DoosuStrings.NoteDownloading, SettingsNote.Type.Informational);
             else if (wad == null)
-                note = new SettingsNote.Data("doosu! needs Doom game data to play. Download Freedoom below, or put the doom.wad or doom2.wad of your own Doom (Steam, GOG) in the doosu folder.",
-                    SettingsNote.Type.Warning);
+                note = new SettingsNote.Data(DoosuStrings.NoteNoGameData, SettingsNote.Type.Warning);
             else
-                note = new SettingsNote.Data($"Playing with {Path.GetFileName(wad)}.", SettingsNote.Type.Informational);
+                note = new SettingsNote.Data(DoosuStrings.NotePlayingWith(Path.GetFileName(wad)), SettingsNote.Type.Informational);
 
             if (gameDataNote.Value != note)
                 gameDataNote.Value = note;

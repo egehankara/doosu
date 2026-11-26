@@ -8,6 +8,7 @@ using osu.Framework.Logging;
 using osu.Framework.Platform;
 using osu.Game.Overlays;
 using osu.Game.Overlays.Notifications;
+using osu.Game.Rulesets.Doosu.Localisation;
 
 namespace osu.Game.Rulesets.Doosu.Engine
 {
@@ -42,8 +43,8 @@ namespace osu.Game.Rulesets.Doosu.Engine
 
                 var notification = new ProgressNotification
                 {
-                    Text = "Downloading Freedoom for doosu!...",
-                    CompletionText = "Freedoom is ready. Pick a map and play doosu!",
+                    Text = DoosuStrings.Downloading,
+                    CompletionText = DoosuStrings.DownloadDone,
                     State = ProgressNotificationState.Active,
                 };
 
@@ -70,7 +71,7 @@ namespace osu.Game.Rulesets.Doosu.Engine
                                                 Logger.Error(error, "doosu could not download Freedoom");
                                                 notifications?.Post(new SimpleErrorNotification
                                                 {
-                                                    Text = $"Freedoom could not be downloaded: {error.Message}",
+                                                    Text = DoosuStrings.DownloadFailed(error.Message),
                                                 });
                                             });
             }

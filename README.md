@@ -29,6 +29,10 @@ If you own Doom (on Steam or GOG, for example), you can put the `doom.wad` or `d
 
 They can all be changed in osu!'s settings, under the doosu! key bindings. Mouse speed is set under Settings > doosu!. While playing, osu!'s High precision mouse is switched on (and back off afterwards if it was off), so turning never stops at the edge of the window. Holding Alt makes the mouse strafe instead of turn.
 
+## Languages
+
+doosu! is in Turkish when osu! is set to Turkish, and in English otherwise. (Doom's own messages and menus come from the game data and are in English.)
+
 ## Install
 
 ```sh

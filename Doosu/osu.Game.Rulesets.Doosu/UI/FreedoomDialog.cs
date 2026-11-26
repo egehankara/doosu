@@ -5,6 +5,7 @@ using osu.Framework.Graphics.Sprites;
 using osu.Framework.Platform;
 using osu.Game.Overlays.Dialog;
 using osu.Game.Rulesets.Doosu.Engine;
+using osu.Game.Rulesets.Doosu.Localisation;
 
 namespace osu.Game.Rulesets.Doosu.UI
 {
@@ -17,27 +18,23 @@ namespace osu.Game.Rulesets.Doosu.UI
         public FreedoomDialog(GameHost host, Storage storage)
         {
             Icon = FontAwesome.Solid.Skull;
-            HeaderText = "doosu! comes with Freedoom";
-            BodyText = "To be played, Doom needs a game data file (a .wad) with its levels, monsters and sounds. "
-                       + "doosu! uses Freedoom by default: free, open-source game data made by the Doom community. "
-                       + "It is downloading now (about 24 MB, see the notifications), and you can play once it is done.\n\n"
-                       + "If you own Doom on Steam or GOG, you can put the doom.wad or doom2.wad from its game folder in the "
-                       + "doosu folder instead, and doosu! will use it.";
+            HeaderText = DoosuStrings.DialogHeader;
+            BodyText = DoosuStrings.DialogBody;
 
             Buttons = new PopupDialogButton[]
             {
                 new PopupDialogOkButton
                 {
-                    Text = "Got it",
+                    Text = DoosuStrings.GotIt,
                 },
                 new PopupDialogCancelButton
                 {
-                    Text = "Learn more",
+                    Text = DoosuStrings.LearnMore,
                     Action = () => host.OpenUrlExternally(DoosuRuleset.PROJECT_URL),
                 },
                 new PopupDialogCancelButton
                 {
-                    Text = "Open the doosu folder",
+                    Text = DoosuStrings.OpenFolder,
                     Action = () => storage.GetStorageForDirectory(WadLocator.FOLDER_NAME).PresentExternally(),
                 },
             };
