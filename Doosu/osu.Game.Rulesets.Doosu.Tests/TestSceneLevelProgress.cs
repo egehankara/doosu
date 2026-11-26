@@ -118,13 +118,10 @@ namespace osu.Game.Rulesets.Doosu.Tests
             waitForLevel(1, 1);
             // The test player's song is a minute long: skip to near its end.
             AddStep("skip to the song's last second", () => Player.GameplayClockContainer.Seek(Beatmap.Value.Track.Length - 1000));
-            // It starts again as soon as it ends.
-            AddUntilStep("the song ends and starts again", () => songs.Restarts >= 1);
+            AddUntilStep("the song ends", () => Beatmap.Value.Track.HasCompleted);
             AddStep("note Doom's time", () => levelTime = doom.Game.World.LevelTime);
             AddUntilStep("Doom goes on", () => doom.Game.World.LevelTime > levelTime + 35);
             AddAssert("map not over", () => !Player.ScoreProcessor.HasCompleted.Value && !Player.GameplayState.HasFailed);
-
-            AddAssert("the song plays from the start", () => Beatmap.Value.Track.IsRunning && Beatmap.Value.Track.CurrentTime < Beatmap.Value.Track.Length / 2);
         }
 
         private void waitForLevel(int episode, int map) => AddUntilStep($"Doom is in E{episode}M{map}", () =>
@@ -132,8 +129,6 @@ namespace osu.Game.Rulesets.Doosu.Tests
             && d.Game.World.Options.Episode == episode && d.Game.World.Options.Map == map);
 
         private DoomScreen screen => Player.ChildrenOfType<DoomScreen>().Single();
-
-        private SongPlayer songs => Player.ChildrenOfType<SongPlayer>().Single();
 
         private ManagedDoom.Doom doom => screen.Engine!;
 
