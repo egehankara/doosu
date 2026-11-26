@@ -28,6 +28,9 @@ namespace osu.Game.Rulesets.Doosu.Configuration
         [Resolved]
         private INotificationOverlay? notifications { get; set; }
 
+        [Resolved]
+        private GameHost host { get; set; } = null!;
+
         public DoosuSettingsSubsection(DoosuRuleset ruleset)
             : base(ruleset)
         {
@@ -61,7 +64,7 @@ namespace osu.Game.Rulesets.Doosu.Configuration
                 {
                     Text = DoosuStrings.OpenFolder,
                     TooltipText = DoosuStrings.OpenFolderTooltip,
-                    Action = () => storage.GetStorageForDirectory(WadLocator.FOLDER_NAME).PresentExternally(),
+                    Action = () => ExternalOpener.OpenFolder(host, storage.GetStorageForDirectory(WadLocator.FOLDER_NAME)),
                 },
                 new SettingsItemV2(new FormEnumDropdown<DoosuMusic>
                 {

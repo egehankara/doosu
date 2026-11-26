@@ -30,12 +30,12 @@ namespace osu.Game.Rulesets.Doosu.UI
                 new PopupDialogCancelButton
                 {
                     Text = DoosuStrings.LearnMore,
-                    Action = () => host.OpenUrlExternally(DoosuRuleset.PROJECT_URL),
+                    Action = () => ExternalOpener.OpenUrl(host, DoosuRuleset.PROJECT_URL),
                 },
                 new PopupDialogCancelButton
                 {
                     Text = DoosuStrings.OpenFolder,
-                    Action = () => storage.GetStorageForDirectory(WadLocator.FOLDER_NAME).PresentExternally(),
+                    Action = () => ExternalOpener.OpenFolder(host, storage.GetStorageForDirectory(WadLocator.FOLDER_NAME)),
                 },
             };
         }
