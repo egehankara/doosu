@@ -291,6 +291,7 @@ namespace osu.Game.Rulesets.Doosu.UI
             {
                 mouseHandler.UseRelativeMode.Value = true;
                 switchedOnRelativeMode = true;
+                RelativeModeGuard.SwitchedOn(storage);
             }
 
             var position = userInputManager!.CurrentState.Mouse.Position;
@@ -320,6 +321,7 @@ namespace osu.Game.Rulesets.Doosu.UI
 
             mouseHandler.UseRelativeMode.Value = false;
             switchedOnRelativeMode = false;
+            RelativeModeGuard.SwitchedBack(storage);
         }
 
         /// <summary>

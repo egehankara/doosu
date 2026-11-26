@@ -50,9 +50,19 @@ namespace osu.Game.Rulesets.Doosu.UI
             };
         }
 
+        /// <summary>Whether this run of osu! has been checked for a mouse setting doosu! left on last time.</summary>
+        private static bool checkedMouse;
+
         protected override void LoadComplete()
         {
             base.LoadComplete();
+
+            // The toolbar's icon loads as osu! starts.
+            if (!checkedMouse)
+            {
+                checkedMouse = true;
+                RelativeModeGuard.RestoreIfLeftOn(storage, host);
+            }
 
             ruleset?.BindValueChanged(r => picked(r.NewValue?.ShortName), true);
         }
