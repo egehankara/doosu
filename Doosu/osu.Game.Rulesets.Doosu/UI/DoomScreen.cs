@@ -12,6 +12,7 @@ using OsuPlayer = osu.Game.Screens.Play.Player;
 using osu.Framework.Allocation;
 using osu.Framework.Audio;
 using osu.Game.Beatmaps;
+using osu.Game.Beatmaps.Timing;
 using osu.Framework.Bindables;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
@@ -27,6 +28,7 @@ using osu.Framework.Localisation;
 using osu.Framework.Logging;
 using osu.Framework.Platform;
 using osu.Framework.Screens;
+using osu.Framework.Testing;
 using osu.Game.Graphics;
 using osu.Game.Graphics.Sprites;
 using osu.Game.Rulesets.Doosu.Configuration;
@@ -35,6 +37,7 @@ using osu.Game.Rulesets.Doosu.Localisation;
 using osu.Game.Rulesets.Doosu.Scoring;
 using osu.Game.Rulesets.Scoring;
 using osu.Game.Screens.Play;
+using osu.Game.Screens.Play.HUD;
 using osuTK;
 using SixLabors.ImageSharp.PixelFormats;
 
@@ -244,11 +247,38 @@ namespace osu.Game.Rulesets.Doosu.UI
             osuPlayer = this.FindClosestParent<OsuPlayer>();
             screenStack = osuPlayer?.FindClosestParent<ScreenStack>();
 
+            // Doom's status bar shows its health: osu!'s health bar (which follows it) is hidden. So is the song's progress,
+            // which says nothing here: the song plays again on doosu!'s own track, and the map ends at the level's exit.
+            // Skins can bring their HUD back (the skin editor, changing skin), so they are hidden again now and then.
+            hideHud();
+            Scheduler.AddDelayed(hideHud, 250, true);
+
+            // Doom never stops for the song's breaks. osu! takes them from the beatmap as it was (not as doosu! converted
+            // it, without breaks), so its break overlay would count down over Doom: it is given none.
+            if (osuPlayer?.BreakOverlay.BreakTracker is BreakTracker breakTracker)
+                breakTracker.Breaks = Array.Empty<BreakPeriod>();
+
             if (screenStack != null)
             {
                 screenStack.ScreenExited += onScreenExited;
                 screenStack.ScreenPushed += onScreenPushed;
             }
+        }
+
+        private void hideHud()
+        {
+            if (osuPlayer == null)
+                return;
+
+            foreach (var healthBar in osuPlayer.ChildrenOfType<HealthDisplay>())
+            {
+                healthBar.AlwaysPresent = false;
+                healthBar.Alpha = 0;
+            }
+
+            // It fades itself in and out with osu!'s HUD: see-through, it stays hidden whatever it does.
+            foreach (var progress in osuPlayer.ChildrenOfType<SongProgress>())
+                progress.Colour = Colour4.Transparent;
         }
 
         /// <summary>Called when the map is over for good: osu! went on to the results, or left the map.</summary>
