@@ -48,7 +48,6 @@ namespace osu.Game.Rulesets.Doosu.Localisation
         public static LocalisableString OpenFolderTooltip => get(nameof(OpenFolderTooltip));
         public static LocalisableString NoteDownloading => get(nameof(NoteDownloading));
         public static LocalisableString NoteNoGameData => get(nameof(NoteNoGameData));
-        public static LocalisableString NotePlayingWith(string wad) => get(nameof(NotePlayingWith), wad);
         public static LocalisableString Hitsounds => get(nameof(Hitsounds));
         public static LocalisableString HitsoundsHint => get(nameof(HitsoundsHint));
         public static LocalisableString SavedGames(string wad) => get(nameof(SavedGames), wad);
@@ -59,8 +58,10 @@ namespace osu.Game.Rulesets.Doosu.Localisation
         public static LocalisableString ChosenSlot => get(nameof(ChosenSlot));
         public static LocalisableString PlayTime(double seconds) => new LocalisableString(new DoosuPlayTime(seconds));
         public static LocalisableString Date(DateTimeOffset date) => new LocalisableString(new DoosuDate(date));
-        public static LocalisableString SlotName => get(nameof(SlotName));
-        public static LocalisableString SlotNameHint => get(nameof(SlotNameHint));
+        public static LocalisableString Rename => get(nameof(Rename));
+        public static LocalisableString GameData => get(nameof(GameData));
+        public static LocalisableString GameDataHint => get(nameof(GameDataHint));
+        public static LocalisableString NoteOnlyOneGameData(string wad) => get(nameof(NoteOnlyOneGameData), wad);
         public static LocalisableString DeleteSave => get(nameof(DeleteSave));
         public static LocalisableString DeleteSaveHeader => get(nameof(DeleteSaveHeader));
         public static LocalisableString DeleteSaveBody(int slot, string title, string wad) => get(nameof(DeleteSaveBody), slot, title, wad);
@@ -115,13 +116,12 @@ namespace osu.Game.Rulesets.Doosu.Localisation
             [nameof(NoteNoGameData)] = (
                 "doosu! needs Doom game data to play. Download Freedoom below, or put the doom.wad or doom2.wad of your own Doom (Steam, GOG) in the doosu folder.",
                 "doosu! oynamak için Doom oyun dosyası gerekiyor. Aşağıdan Freedoom'u indir ya da sahip olduğun Doom'un (Steam, GOG) doom.wad veya doom2.wad dosyasını doosu klasörüne koy."),
-            [nameof(NotePlayingWith)] = ("Playing with {0}.", "Oyun dosyası: {0}"),
             [nameof(Hitsounds)] = ("Hitsounds", "Hitsound'lar"),
             [nameof(HitsoundsHint)] = ("Plays the song's hitsounds, as if the map were played perfectly, whatever you do in Doom. Only with the beatmap's song as the music.",
                 "Doom'da ne yaparsan yap, şarkının hitsound'larını map kusursuz oynanıyormuş gibi çalar. Sadece müzik beatmap'in şarkısıyken."),
             [nameof(SavedGames)] = ("Saved games ({0})", "Kayıtlı oyunlar ({0})"),
-            [nameof(SavedGamesHint)] = ("Maps play in the chosen slot, from the start of its level. Finishing a level saves the next one; dying or leaving the map does not.",
-                "Map'ler seçili slotta, bölümün başından oynanır. Bölümü bitirince sıradaki bölüm kaydedilir; ölünce ya da map'ten çıkınca kaydedilmez."),
+            [nameof(SavedGamesHint)] = ("Click a slot to play in it, the pen to name it. Maps start its level from the start; finishing the level saves the next one, dying or leaving the map does not.",
+                "Oynamak için bir slota, ad vermek için kaleme tıkla. Map'ler slotun bölümünü baştan başlatır; bölümü bitirince sıradaki bölüm kaydedilir, ölünce ya da map'ten çıkınca kaydedilmez."),
             [nameof(EmptySlot)] = ("Empty slot", "Boş slot"),
             [nameof(EmptySlotDetail)] = ("A new game at {0}", "{0} bölümünden yeni oyun"),
             [nameof(ChooseSlot)] = ("Play in this slot", "Bu slotta oyna"),
@@ -129,9 +129,12 @@ namespace osu.Game.Rulesets.Doosu.Localisation
             ["Hours"] = ("{0}h {1}m", "{0} sa {1} dk"),
             ["Minutes"] = ("{0}m", "{0} dk"),
             ["UnderAMinute"] = ("under 1m", "1 dk'dan az"),
-            [nameof(SlotName)] = ("Name of the chosen slot", "Seçili slotun adı"),
-            [nameof(SlotNameHint)] = ("Shown on the slot, up to 24 characters. Leave it empty to show the level.",
-                "Slotta görünür, en fazla 24 karakter. Boş bırakırsan bölüm görünür."),
+            [nameof(Rename)] = ("Rename", "Yeniden adlandır"),
+            [nameof(GameData)] = ("Game data", "Oyun dosyası"),
+            [nameof(GameDataHint)] = ("Which Doom game data (.wad) in the doosu folder to play. Each has its own saved games.",
+                "doosu klasöründeki hangi Doom oyun dosyasıyla (.wad) oynanacağı. Her birinin kendi kayıtlı oyunları var."),
+            [nameof(NoteOnlyOneGameData)] = ("{0} is the only game data in the doosu folder. Put another one there (such as the doom2.wad of your own Doom) to choose between them.",
+                "doosu klasöründe tek oyun dosyası var: {0}. Başka birini de oraya koyarsan (ör. sahip olduğun Doom'un doom2.wad dosyası) aralarından seçebilirsin."),
             [nameof(DeleteSave)] = ("Delete this saved game", "Bu kaydı sil"),
             [nameof(DeleteSaveHeader)] = ("Delete the saved game?", "Kayıt silinsin mi?"),
             [nameof(DeleteSaveBody)] = ("Slot {0} ({1}) of {2} will be deleted, and it will start a new game. This cannot be undone.",

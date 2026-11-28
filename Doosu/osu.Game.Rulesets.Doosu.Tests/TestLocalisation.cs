@@ -42,7 +42,7 @@ namespace osu.Game.Rulesets.Doosu.Tests
         public void TestArgumentsAreFilledIn()
         {
             Assert.That(DoosuStrings.Translate("Weapon", "tr", 3), Is.EqualTo("Silah 3"));
-            Assert.That(DoosuStrings.Translate("NotePlayingWith", "en", "doom2.wad"), Is.EqualTo("Playing with doom2.wad."));
+            Assert.That(DoosuStrings.Translate("SavedGames", "en", "doom2.wad"), Is.EqualTo("Saved games (doom2.wad)"));
         }
 
         [Test]

@@ -24,7 +24,7 @@ namespace osu.Game.Rulesets.Doosu.UI
 {
     /// <summary>
     /// One save slot in doosu!'s settings: its number, name or level, when it was saved and how long it has been played.
-    /// Clicking it makes it the slot maps play in; a filled slot has a button to delete it.
+    /// Clicking it makes it the slot maps play in; a filled slot can be named (the pen beside its name) and deleted.
     /// </summary>
     public partial class SaveSlotCard : OsuClickableContainer
     {
@@ -44,6 +44,16 @@ namespace osu.Game.Rulesets.Doosu.UI
         public string Title { get; private set; } = string.Empty;
 
         public Action<SaveSlotCard>? DeleteRequested;
+
+        /// <summary>The name typed on the card, once typing is done (Enter, or clicking elsewhere).</summary>
+        public Action<SaveSlotCard, string>? Renamed;
+
+        /// <summary>Whether the name is being typed.</summary>
+        public bool Renaming => nameBox.Alpha > 0;
+
+        private OsuTextBox nameBox = null!;
+        private FillFlowContainer titleRow = null!;
+        private IconButton renameButton = null!;
 
         private Container card = null!;
         private Box background = null!;
@@ -111,10 +121,53 @@ namespace osu.Game.Rulesets.Doosu.UI
                         Spacing = new Vector2(0, 2),
                         Children = new Drawable[]
                         {
-                            title = new TruncatingSpriteText
+                            new Container
                             {
                                 RelativeSizeAxes = Axes.X,
-                                Font = OsuFont.Torus.With(size: 17, weight: FontWeight.SemiBold),
+                                Height = 21,
+                                Children = new Drawable[]
+                                {
+                                    titleRow = new FillFlowContainer
+                                    {
+                                        AutoSizeAxes = Axes.Both,
+                                        Direction = FillDirection.Horizontal,
+                                        Spacing = new Vector2(4, 0),
+                                        Children = new Drawable[]
+                                        {
+                                            title = new OsuSpriteText
+                                            {
+                                                Anchor = Anchor.CentreLeft,
+                                                Origin = Anchor.CentreLeft,
+                                                Font = OsuFont.Torus.With(size: 17, weight: FontWeight.SemiBold),
+                                            },
+                                            renameButton = new IconButton
+                                            {
+                                                Anchor = Anchor.CentreLeft,
+                                                Origin = Anchor.CentreLeft,
+                                                Size = new Vector2(22),
+                                                Icon = FontAwesome.Solid.Pen,
+                                                IconScale = new Vector2(0.6f),
+                                                IconColour = colourProvider.Content2,
+                                                IconHoverColour = colourProvider.Highlight1,
+                                                TooltipText = DoosuStrings.Rename,
+                                                Action = BeginRename,
+                                            },
+                                        },
+                                    },
+                                    nameBox = new OsuTextBox
+                                    {
+                                        Anchor = Anchor.CentreLeft,
+                                        Origin = Anchor.CentreLeft,
+                                        RelativeSizeAxes = Axes.X,
+                                        Width = 0.8f,
+                                        Height = 26,
+                                        X = -6,
+                                        FontSize = 17,
+                                        LengthLimit = DoomSave.MAX_NAME_LENGTH,
+                                        CommitOnFocusLost = true,
+                                        Alpha = 0,
+                                    },
+                                },
                             },
                             detail = new TruncatingSpriteText
                             {
@@ -181,6 +234,7 @@ namespace osu.Game.Rulesets.Doosu.UI
             base.LoadComplete();
 
             Chosen.BindValueChanged(_ => updateState());
+            nameBox.OnCommit += (_, _) => endRename();
             showSave();
             FinishTransforms(true);
         }
@@ -231,7 +285,33 @@ namespace osu.Game.Rulesets.Doosu.UI
             // An old save, from before the time played was kept, shows none.
             playTime.Alpha = Filled && save!.PlayTimeSeconds > 0 ? 1 : 0;
             deleteButton.Alpha = Filled ? 1 : 0;
+            renameButton.Alpha = Filled ? 1 : 0;
             updateState();
+        }
+
+        /// <summary>Lets the slot's name be typed straight on the card.</summary>
+        public void BeginRename()
+        {
+            if (!Filled || Renaming)
+                return;
+
+            nameBox.Text = save?.Name ?? string.Empty;
+            nameBox.PlaceholderText = (save ?? new DoomSave()).LevelName(isDoom2);
+            nameBox.Alpha = 1;
+            titleRow.Alpha = 0;
+
+            Schedule(() => GetContainingFocusManager()?.ChangeFocus(nameBox));
+        }
+
+        private void endRename()
+        {
+            if (!Renaming)
+                return;
+
+            nameBox.Alpha = 0;
+            titleRow.Alpha = 1;
+            updateState();
+            Renamed?.Invoke(this, nameBox.Text);
         }
 
         protected override bool OnHover(HoverEvent e)
@@ -257,9 +337,11 @@ namespace osu.Game.Rulesets.Doosu.UI
 
             // An empty slot is dimmed, as there is nothing in it yet.
             title.FadeColour(Filled ? colourProvider.Content1 : colourProvider.Foreground1, 200, Easing.OutQuint);
-            title.Alpha = detail.Alpha = Filled || chosen || IsHovered ? 1 : 0.6f;
+            detail.Alpha = Filled || chosen || IsHovered ? 1 : 0.6f;
+            title.Alpha = detail.Alpha;
 
             TooltipText = chosen ? DoosuStrings.ChosenSlot : DoosuStrings.ChooseSlot;
         }
+
     }
 }

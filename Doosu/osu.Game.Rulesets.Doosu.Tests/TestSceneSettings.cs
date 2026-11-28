@@ -8,8 +8,12 @@ using NUnit.Framework;
 using osu.Framework.Allocation;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
+using osu.Framework.Graphics.Sprites;
 using osu.Framework.Platform;
 using osu.Framework.Testing;
+using osu.Game.Graphics.Sprites;
+using osu.Game.Graphics.UserInterface;
+using osu.Game.Graphics.UserInterfaceV2;
 using osu.Game.Overlays;
 using osu.Game.Overlays.Settings;
 using osu.Game.Rulesets.Configuration;
@@ -48,7 +52,7 @@ namespace osu.Game.Rulesets.Doosu.Tests
 
             // The test storage is empty, so there is no WAD.
             AddUntilStep("download button shown", () => this.ChildrenOfType<SettingsButtonV2>().First().IsPresent);
-            AddAssert("warning shown", () => this.ChildrenOfType<SettingsNote>().First().Current.Value?.Type, () => Is.EqualTo(SettingsNote.Type.Warning));
+            AddAssert("warning shown", () => gameDataNote.Current.Value?.Type, () => Is.EqualTo(SettingsNote.Type.Warning));
         }
     
         /// <summary>Needs DOOSU_TEST_WAD set to freedoom1.wad.</summary>
@@ -90,6 +94,35 @@ namespace osu.Game.Rulesets.Doosu.Tests
             // (The settings' config is the one of the test's game, which is not always the test scene's own.)
             AddUntilStep("slot 3 chosen", () => cards.Single(c => c.Chosen.Value).Slot, () => Is.EqualTo(3));
 
+            AddStep("click slot 1 (named)", () =>
+            {
+                InputManager.MoveMouseTo(cards[0]);
+                InputManager.Click(MouseButton.Left);
+            });
+            AddUntilStep("slot 1 chosen, not renamed", () => cards.Single(c => c.Chosen.Value).Slot == 1 && !cards[0].Renaming);
+            AddStep("click the pen beside its name", () =>
+            {
+                InputManager.MoveMouseTo(cards[0].ChildrenOfType<IconButton>().Single(b => b.Icon.Equals(FontAwesome.Solid.Pen)));
+                InputManager.Click(MouseButton.Left);
+            });
+            AddUntilStep("its name can be typed", () => cards[0].Renaming && nameBox(cards[0]).HasFocus);
+            AddAssert("with its name in it", () => nameBox(cards[0]).Text, () => Is.EqualTo("Mavi kapı önü"));
+            AddStep("type a new name and press Enter", () =>
+            {
+                nameBox(cards[0]).Text = "Kırmızı anahtar";
+                InputManager.Key(Key.Enter);
+            });
+            AddUntilStep("slot 1 renamed", () => DoomSave.Load(storage, wadPath, 1)!.Name, () => Is.EqualTo("Kırmızı anahtar"));
+            AddUntilStep("card shows it", () => !cards[0].Renaming && cards[0].Title == "Kırmızı anahtar");
+
+            AddStep("click slot 2 (empty)", () =>
+            {
+                InputManager.MoveMouseTo(cards[1]);
+                InputManager.Click(MouseButton.Left);
+            });
+            AddUntilStep("slot 2 chosen", () => cards.Single(c => c.Chosen.Value).Slot, () => Is.EqualTo(2));
+            AddAssert("no pen: nothing to name", () => !cards[1].ChildrenOfType<IconButton>().Single(b => b.Icon.Equals(FontAwesome.Solid.Pen)).IsPresent);
+
             AddStep("slot 3 deleted elsewhere", () => DoomSave.Delete(storage, wadPath, 3));
             AddUntilStep("slot 3 empty", () => !cards[2].Filled);
 
@@ -102,6 +135,63 @@ namespace osu.Game.Rulesets.Doosu.Tests
         }
 
         private DoosuRulesetConfigManager config => (DoosuRulesetConfigManager)configs.GetConfigFor(new DoosuRuleset())!;
+
+        private static OsuTextBox nameBox(SaveSlotCard card) => card.ChildrenOfType<OsuTextBox>().Single();
+
+        /// <summary>Needs DOOSU_TEST_WAD set to freedoom1.wad.</summary>
+        [Test]
+        public void TestChoosingGameData()
+        {
+            string? wad = Environment.GetEnvironmentVariable("DOOSU_TEST_WAD");
+
+            if (string.IsNullOrEmpty(wad) || !File.Exists(wad))
+                Assert.Ignore("Set DOOSU_TEST_WAD to freedoom1.wad to run this test.");
+
+            string folder = string.Empty;
+
+            AddStep("only freedoom1.wad", () =>
+            {
+                folder = WadLocator.GetFolder(storage);
+                File.Copy(wad!, Path.Combine(folder, "freedoom1.wad"), true);
+                config.SetValue(DoosuRulesetSetting.GameData, string.Empty);
+            });
+            AddStep("show settings", () => Child = new BasicScrollContainer
+            {
+                RelativeSizeAxes = Axes.Both,
+                Child = new DoosuSettingsSubsection(new DoosuRuleset()),
+            });
+
+            AddUntilStep("game data shown, even only one", () => dropdown.IsPresent && dropdown.Items.SequenceEqual(new[] { "freedoom1.wad" }));
+            AddAssert("at its default: no reset button", () => dropdown.IsDefault);
+            AddAssert("says it is the only one", () => gameDataNote.Current.Value?.Text.ToString(), () => Does.Contain("only game data"));
+
+            AddStep("a second one, as doom.wad", () => File.Copy(wad!, Path.Combine(folder, "doom.wad"), true));
+            AddUntilStep("both listed, doom.wad played", () => dropdown.Items.SequenceEqual(new[] { "doom.wad", "freedoom1.wad" }) && dropdown.Current.Value == "doom.wad");
+            AddUntilStep("no note", () => gameDataNote.Current.Value, () => Is.Null);
+
+            AddStep("choose freedoom1.wad", () => dropdown.Current.Value = "freedoom1.wad");
+            AddUntilStep("its saved games shown", () => this.ChildrenOfType<OsuSpriteText>().Any(t => t.Text.ToString() == "Saved games (freedoom1.wad)"));
+            AddAssert("not the default", () => !dropdown.IsDefault);
+
+            AddStep("reset to default", () => dropdown.SetDefault());
+            AddUntilStep("doom.wad again", () => this.ChildrenOfType<OsuSpriteText>().Any(t => t.Text.ToString() == "Saved games (doom.wad)"));
+            AddAssert("at its default", () => dropdown.IsDefault);
+            AddStep("choose freedoom1.wad again", () => dropdown.Current.Value = "freedoom1.wad");
+
+            AddStep("freedoom1.wad deleted", () => File.Delete(Path.Combine(folder, "freedoom1.wad")));
+            AddUntilStep("doom.wad played again", () => dropdown.Current.Value, () => Is.EqualTo("doom.wad"));
+
+            AddStep("no WAD again", () =>
+            {
+                File.Delete(Path.Combine(folder, "doom.wad"));
+                config.SetValue(DoosuRulesetSetting.GameData, string.Empty);
+            });
+        }
+
+        /// <summary>doosu!'s own note about the game data (each settings item has a note of its own too).</summary>
+        private SettingsNote gameDataNote => this.ChildrenOfType<SettingsNote>().Single(n => n.FindClosestParent<SettingsItemV2>() == null);
+
+        private FormDropdown<string> dropdown => this.ChildrenOfType<FormDropdown<string>>().Single();
 
         private SaveSlotCard[] cards => this.ChildrenOfType<SaveSlotCard>().OrderBy(c => c.Slot).ToArray();
     }

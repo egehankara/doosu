@@ -16,6 +16,9 @@ namespace osu.Game.Rulesets.Doosu.Configuration
 
         /// <summary>The save slot (1 to 6) maps start from and save to.</summary>
         SaveSlot,
+
+        /// <summary>The file name of the IWAD to play (such as "doom2.wad"), or empty for the first in order of preference.</summary>
+        GameData,
     }
 
     public enum DoosuMusic
@@ -43,6 +46,7 @@ namespace osu.Game.Rulesets.Doosu.Configuration
             SetDefault(DoosuRulesetSetting.Music, DoosuMusic.BeatmapSong);
             SetDefault(DoosuRulesetSetting.Hitsounds, true);
             SetDefault(DoosuRulesetSetting.SaveSlot, 1, 1, Engine.DoomSave.SLOT_COUNT);
+            SetDefault(DoosuRulesetSetting.GameData, string.Empty);
         }
     }
 }

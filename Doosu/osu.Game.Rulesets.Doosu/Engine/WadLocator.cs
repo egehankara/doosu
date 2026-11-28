@@ -2,6 +2,7 @@
 // See the LICENCE file in the repository root for full licence text.
 
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using osu.Framework.Platform;
@@ -29,8 +30,27 @@ namespace osu.Game.Rulesets.Doosu.Engine
             return folder;
         }
 
-        /// <summary>The IWAD to play, or null when there is none.</summary>
-        public static string? Find(Storage storage)
+        /// <summary>
+        /// The IWAD to play, or null when there is none: the one chosen in the settings (<paramref name="chosen"/>, a file
+        /// name such as "doom2.wad") if it is there, otherwise the first there in order of preference.
+        /// </summary>
+        public static string? Find(Storage storage, string? chosen = null)
+        {
+            var all = FindAll(storage);
+
+            if (!string.IsNullOrEmpty(chosen))
+            {
+                string? match = all.FirstOrDefault(f => Path.GetFileName(f).Equals(chosen, StringComparison.OrdinalIgnoreCase));
+
+                if (match != null)
+                    return match;
+            }
+
+            return all.FirstOrDefault();
+        }
+
+        /// <summary>Every IWAD in the folder, in order of preference. Other .wad files (such as community maps) are left out.</summary>
+        public static IReadOnlyList<string> FindAll(Storage storage)
         {
             string folder = GetFolder(storage);
 
@@ -38,15 +58,17 @@ namespace osu.Game.Rulesets.Doosu.Engine
                                 .Where(f => Path.GetExtension(f).Equals(".wad", StringComparison.OrdinalIgnoreCase))
                                 .ToArray();
 
+            var found = new List<string>();
+
             foreach (string name in known_iwads)
             {
                 string? match = wads.FirstOrDefault(f => Path.GetFileName(f).Equals(name, StringComparison.OrdinalIgnoreCase));
 
                 if (match != null)
-                    return match;
+                    found.Add(match);
             }
 
-            return null;
+            return found;
         }
     }
 }

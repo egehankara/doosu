@@ -3,7 +3,6 @@
 
 using System;
 using System.Diagnostics;
-using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using ManagedDoom;
@@ -148,7 +147,7 @@ namespace osu.Game.Rulesets.Doosu.UI
         [BackgroundDependencyLoader]
         private void load(IRenderer renderer, AudioManager audio)
         {
-            iwadPath = WadLocator.Find(storage);
+            iwadPath = WadLocator.Find(storage, config?.Get<string>(DoosuRulesetSetting.GameData));
 
             if (iwadPath == null)
             {
@@ -160,15 +159,14 @@ namespace osu.Game.Rulesets.Doosu.UI
 
             try
             {
-                using (var probe = new Wad(iwadPath))
-                    isDoom2 = probe.GameMode == GameMode.Commercial;
-
                 // The level the chosen slot is in, or a new game's first. On "Hurt me plenty", the default skill.
                 slot = Math.Clamp(config?.Get<int>(DoosuRulesetSetting.SaveSlot) ?? 1, 1, DoomSave.SLOT_COUNT);
                 var save = DoomSave.Load(storage, iwadPath, slot);
 
                 using (var probe = new Wad(iwadPath))
                 {
+                    isDoom2 = probe.GameMode == GameMode.Commercial;
+
                     // A level this IWAD does not have (a save from another version of it): start a new game, keeping the name.
                     if (save != null && probe.GetLumpNumber(save.LevelName(isDoom2)) == -1)
                         save = new DoomSave { Name = save.Name, PlayTimeSeconds = save.PlayTimeSeconds };
