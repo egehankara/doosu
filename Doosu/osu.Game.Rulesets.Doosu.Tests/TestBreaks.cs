@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Egehan Kara. Licensed under the GNU General Public License, version 2 or later.
 // See the LICENCE file in the repository root for full licence text.
 
+using System.Linq;
 using NUnit.Framework;
 using osu.Game.Beatmaps;
 using osu.Game.Beatmaps.Timing;
@@ -28,6 +29,22 @@ namespace osu.Game.Rulesets.Doosu.Tests
             Assert.That(playable.Breaks, Is.Empty);
             Assert.That(playable.LetterboxInBreaks, Is.False);
             Assert.That(beatmap.Breaks, Has.Count.EqualTo(1), "The beatmap itself keeps its break.");
+        }
+
+        [Test]
+        public void TestTheLevelStartsWithTheSong()
+        {
+            var beatmap = new Beatmap
+            {
+                BeatmapInfo = { Ruleset = new DoosuRuleset().RulesetInfo },
+                HitObjects = { new HitObject { StartTime = 15000 }, new HitObject { StartTime = 40000 } },
+            };
+
+            var run = (Objects.DoomRun)new TestWorkingBeatmap(beatmap).GetPlayableBeatmap(new DoosuRuleset().RulesetInfo).HitObjects.Single();
+
+            // Not at the first note: osu! would count down to it and let it be skipped.
+            Assert.That(run.StartTime, Is.Zero);
+            Assert.That(run.EndTime, Is.EqualTo(40000));
         }
     }
 }
