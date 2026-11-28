@@ -1,0 +1,61 @@
+// Copyright (c) 2026 Egehan Kara. Licensed under the GNU General Public License, version 2 or later.
+// See the LICENCE file in the repository root for full licence text.
+
+using System.Collections.Generic;
+using osu.Game.Rulesets.Doosu.Engine;
+using osu.Game.Rulesets.Scoring;
+using osu.Game.Scoring;
+
+namespace osu.Game.Rulesets.Doosu.Scoring
+{
+    /// <summary>
+    /// The score is Doom's tally (<see cref="DoomTally"/>): kills, items and secrets, live while playing and kept in the
+    /// score when the level is finished. The one judgement of the map (reaching the exit) does not count.
+    /// </summary>
+    public partial class DoosuScoreProcessor : ScoreProcessor
+    {
+        public DoomTally? Tally { get; private set; }
+
+        public DoosuScoreProcessor(Ruleset ruleset)
+            : base(ruleset)
+        {
+        }
+
+        /// <summary>Called by the Doom screen as the level goes on.</summary>
+        public void SetTally(DoomTally tally)
+        {
+            if (Tally == tally)
+                return;
+
+            Tally = tally;
+            show();
+        }
+
+        private void show()
+        {
+            if (Tally is not DoomTally tally)
+                return;
+
+            Accuracy.Value = tally.Accuracy;
+            TotalScore.Value = TotalScoreWithoutMods.Value = tally.TotalScore;
+        }
+
+        protected override double ComputeTotalScore(double comboProgress, double accuracyProgress, double bonusPortion) => Tally?.TotalScore ?? 0;
+
+        protected override void ApplyScoreChange(Judgements.JudgementResult result)
+        {
+            base.ApplyScoreChange(result);
+            show();
+        }
+
+        public override ScoreRank RankFromScore(double accuracy, IReadOnlyDictionary<HitResult, int> results) => DoomTally.RankFor(Tally?.Accuracy ?? accuracy);
+
+        public override double AccuracyCutoffFromRank(ScoreRank rank) => DoomTally.AccuracyFor(rank);
+
+        public override void PopulateScore(ScoreInfo score)
+        {
+            base.PopulateScore(score);
+            Tally?.WriteTo(score);
+        }
+    }
+}

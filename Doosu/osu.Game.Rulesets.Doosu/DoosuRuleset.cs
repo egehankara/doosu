@@ -13,11 +13,16 @@ using osu.Game.Rulesets.Configuration;
 using osu.Game.Rulesets.Difficulty;
 using osu.Game.Rulesets.Doosu.Configuration;
 using osu.Game.Rulesets.Doosu.Beatmaps;
+using osu.Game.Rulesets.Doosu.Engine;
+using osu.Game.Rulesets.Doosu.Localisation;
 using osu.Game.Rulesets.Doosu.Scoring;
 using osu.Game.Rulesets.Doosu.UI;
 using osu.Game.Rulesets.Mods;
 using osu.Game.Rulesets.Scoring;
 using osu.Game.Rulesets.UI;
+using osu.Game.Scoring;
+using osu.Game.Screens.Ranking.Statistics;
+using osu.Framework.Localisation;
 
 namespace osu.Game.Rulesets.Doosu
 {
@@ -46,7 +51,29 @@ namespace osu.Game.Rulesets.Doosu
 
         public override IEnumerable<Mod> GetModsFor(ModType type) => Array.Empty<Mod>();
 
-        public override IEnumerable<HitResult> GetValidHitResults() => new[] { HitResult.Great };
+        public override ScoreProcessor CreateScoreProcessor() => new DoosuScoreProcessor(this);
+
+        // Kills, items and secrets: Doom's tally, which takes the place of osu!'s hit results (see DoomTally).
+        public override IEnumerable<HitResult> GetValidHitResults() => DoomTally.SHOWN_RESULTS;
+
+        public override LocalisableString GetDisplayNameForHitResult(HitResult result)
+        {
+            if (result == DoomTally.KillsResult)
+                return DoosuStrings.Kills;
+
+            if (result == DoomTally.ItemsResult)
+                return DoosuStrings.Items;
+
+            if (result == DoomTally.SecretsResult)
+                return DoosuStrings.Secrets;
+
+            return base.GetDisplayNameForHitResult(result);
+        }
+
+        public override StatisticItem[] CreateStatisticsForScore(ScoreInfo score, IBeatmap playableBeatmap) =>
+            DoomTally.ReadFrom(score) is DoomTally tally
+                ? new[] { new StatisticItem(DoosuStrings.LevelTally, () => DoomTallyStatistics.Create(tally)) }
+                : Array.Empty<StatisticItem>();
 
         // Only gameplay has key bindings: doosu! has no editor, and osu! would list the gameplay ones under Editor too.
         public override IEnumerable<KeyBinding> GetDefaultKeyBindings(int variant = 0) => variant == 0 ? gameplay_bindings : Array.Empty<KeyBinding>();

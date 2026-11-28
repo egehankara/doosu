@@ -66,6 +66,15 @@ namespace osu.Game.Rulesets.Doosu.Localisation
         public static LocalisableString DeleteSaveHeader => get(nameof(DeleteSaveHeader));
         public static LocalisableString DeleteSaveBody(int slot, string title, string wad) => get(nameof(DeleteSaveBody), slot, title, wad);
 
+        // Results
+        public static LocalisableString Kills => get(nameof(Kills));
+        public static LocalisableString Items => get(nameof(Items));
+        public static LocalisableString Secrets => get(nameof(Secrets));
+        public static LocalisableString LevelTally => get(nameof(LevelTally));
+        public static LocalisableString Level => get(nameof(Level));
+        public static LocalisableString Time => get(nameof(Time));
+        public static LocalisableString Par => get(nameof(Par));
+
         // The dialog when doosu! is picked without game data
         public static LocalisableString DialogHeader => get(nameof(DialogHeader));
         public static LocalisableString DialogBody => get(nameof(DialogBody));
@@ -139,6 +148,14 @@ namespace osu.Game.Rulesets.Doosu.Localisation
             [nameof(DeleteSaveHeader)] = ("Delete the saved game?", "Kayıt silinsin mi?"),
             [nameof(DeleteSaveBody)] = ("Slot {0} ({1}) of {2} will be deleted, and it will start a new game. This cannot be undone.",
                 "{2} için {0}. slot ({1}) silinecek ve yeni bir oyunla başlayacak. Bu işlem geri alınamaz."),
+
+            [nameof(Kills)] = ("Kills", "Öldürülen"),
+            [nameof(Items)] = ("Items", "Eşya"),
+            [nameof(Secrets)] = ("Secrets", "Gizli bölge"),
+            [nameof(LevelTally)] = ("Level tally", "Bölüm sonucu"),
+            [nameof(Level)] = ("Level", "Bölüm"),
+            [nameof(Time)] = ("Time", "Süre"),
+            [nameof(Par)] = ("Par", "Par süresi"),
 
             [nameof(DialogHeader)] = ("doosu! comes with Freedoom", "doosu! Freedoom ile gelir"),
             [nameof(DialogBody)] = (

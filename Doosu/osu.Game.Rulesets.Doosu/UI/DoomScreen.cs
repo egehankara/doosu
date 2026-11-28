@@ -124,6 +124,9 @@ namespace osu.Game.Rulesets.Doosu.UI
         private HealthProcessor? healthProcessor { get; set; }
 
         [Resolved]
+        private ScoreProcessor? scoreProcessor { get; set; }
+
+        [Resolved]
         private IGameplayClock? gameplayClock { get; set; }
 
         [Resolved]
@@ -308,6 +311,14 @@ namespace osu.Game.Rulesets.Doosu.UI
             if (doom == null || video == null || texture == null)
                 return;
 
+            // The level is over: Doom's tally screen is not shown (osu!'s results take its place), so Doom stops on the
+            // level's last picture.
+            if (LevelFinished)
+            {
+                updateMouse();
+                return;
+            }
+
             updateMouse();
             // After failing, Doom's music stops as osu!'s own song does.
             music?.Update(gameplayClock?.IsPaused.Value == true || osuPlayer?.GameplayState?.HasFailed == true);
@@ -333,11 +344,15 @@ namespace osu.Game.Rulesets.Doosu.UI
                     }
 
                     doom.Update();
+                    checkLevelFinished();
+
+                    if (LevelFinished)
+                        return;
                 }
 
                 giveInventory();
                 reportHealth();
-                checkLevelFinished();
+                reportTally();
 
                 // Draw between the last two tics, so movement stays smooth at any frame rate.
                 video.Render(doom, Fixed.FromDouble(Math.Clamp(untilNextTic / tic_length, 0, 1)));
@@ -495,6 +510,12 @@ namespace osu.Game.Rulesets.Doosu.UI
             // Nothing more reaches Doom, so its tally screen is never pressed past into the next level.
             input.ReleaseAll();
 
+            // The level's tally, for osu!'s results; Doom's own tally screen and its music are left out.
+            reportTally();
+            music?.Silence();
+            sound?.StopAll();
+            InternalChild?.FadeColour(osuTK.Graphics.Color4.Gray, 1000, Easing.OutQuint);
+
             try
             {
                 // The whole game done: the slot starts a new game, keeping its name and time played.
@@ -538,6 +559,15 @@ namespace osu.Game.Rulesets.Doosu.UI
                 return null;
 
             return new DoomSave { Episode = nextEpisode, Map = 1 };
+        }
+
+        /// <summary>Doom's tally so far (kills, items, secrets, time) is the score osu! shows.</summary>
+        private void reportTally()
+        {
+            if (doom?.State != DoomState.Game || doom.Game.World == null)
+                return;
+
+            (scoreProcessor as DoosuScoreProcessor)?.SetTally(DoomTally.From(doom, isDoom2));
         }
 
         private void reportHealth()

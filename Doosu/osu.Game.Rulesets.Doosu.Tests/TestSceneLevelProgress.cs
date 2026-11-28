@@ -105,6 +105,36 @@ namespace osu.Game.Rulesets.Doosu.Tests
         }
 
         [Test]
+        public void TestTheScoreIsDoomsTally()
+        {
+            waitForLevel(1, 1);
+            AddAssert("nothing found yet: low accuracy", () => Player.ScoreProcessor.Accuracy.Value, () => Is.LessThan(0.7));
+
+            AddStep("kill every monster, take every item, find every secret", () =>
+            {
+                var world = doom.Game.World;
+                player.KillCount = world.TotalKills;
+                player.ItemCount = world.TotalItems;
+                player.SecretCount = world.TotalSecrets;
+            });
+            AddUntilStep("100% live", () => Player.ScoreProcessor.Accuracy.Value, () => Is.EqualTo(1));
+            AddAssert("a million", () => Player.ScoreProcessor.TotalScore.Value, () => Is.EqualTo(1_000_000));
+
+            AddStep("reach the exit", () => doom.Game.World.ExitLevel());
+            AddUntilStep("map completed", () => Player.ScoreProcessor.HasCompleted.Value);
+
+            AddAssert("the score keeps the tally: SS", () =>
+            {
+                var score = new osu.Game.Scoring.ScoreInfo { Ruleset = new DoosuRuleset().RulesetInfo };
+                Player.ScoreProcessor.PopulateScore(score);
+                return score.Rank == osu.Game.Scoring.ScoreRank.X && score.TotalScore == 1_000_000
+                       && DoomTally.ReadFrom(score) is { Episode: 1, Map: 1 } tally && tally.Kills == tally.TotalKills;
+            });
+            AddWaitStep("let Doom's tally screen run, were it shown", 20);
+            AddAssert("still 100%", () => Player.ScoreProcessor.Accuracy.Value, () => Is.EqualTo(1));
+        }
+
+        [Test]
         public void TestDyingFailsAndKeepsTheSave()
         {
             waitForLevel(1, 1);
