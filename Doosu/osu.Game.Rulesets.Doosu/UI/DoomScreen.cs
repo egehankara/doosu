@@ -3,11 +3,13 @@
 
 using System;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using ManagedDoom;
 using Sprite = osu.Framework.Graphics.Sprites.Sprite;
 using Texture = osu.Framework.Graphics.Textures.Texture;
+using OsuPlayer = osu.Game.Screens.Play.Player;
 using osu.Framework.Allocation;
 using osu.Framework.Audio;
 using osu.Game.Beatmaps;
@@ -25,6 +27,7 @@ using osu.Framework.Input.StateChanges;
 using osu.Framework.Localisation;
 using osu.Framework.Logging;
 using osu.Framework.Platform;
+using osu.Framework.Screens;
 using osu.Game.Graphics;
 using osu.Game.Graphics.Sprites;
 using osu.Game.Rulesets.Doosu.Configuration;
@@ -39,9 +42,10 @@ using SixLabors.ImageSharp.PixelFormats;
 namespace osu.Game.Rulesets.Doosu.UI
 {
     /// <summary>
-    /// Runs Doom and shows its picture. A map is one Doom level, started from the save (<see cref="DoomSave"/>): reaching
-    /// its exit saves the next level and what the player carries, and completes the map. Doom runs in real time while
-    /// osu! is not paused, so it goes on after the beatmap's song ends (see <see cref="SongPlayer"/>).
+    /// Runs Doom and shows its picture. A map is one Doom level, played from its start as the chosen save slot
+    /// (<see cref="DoomSave"/>) has it: reaching its exit saves the next level and what the player carries, and completes
+    /// the map. Dying or leaving the map saves nothing, so trying again starts the level again. Doom runs in real time while osu! is not paused, so
+    /// it goes on after the beatmap's song ends (see <see cref="SongPlayer"/>).
     /// </summary>
     public partial class DoomScreen : CompositeDrawable, IKeyBindingHandler<DoosuAction>
     {
@@ -84,6 +88,21 @@ namespace osu.Game.Rulesets.Doosu.UI
         /// <summary>What the player carries into the level, given once the level has loaded.</summary>
         private DoomInventory? inventoryToGive;
 
+        /// <summary>The save slot this map plays in (1 to 6), and what is in it.</summary>
+        private int slot = 1;
+
+        private DoomSave slotSave = new DoomSave();
+
+        /// <summary>The slot's play time before this map, and how long Doom has run since.</summary>
+        private double playTimeBefore;
+
+        private double playedMilliseconds;
+
+        /// <summary>osu!'s player around this map, and the screen stack it is in, to know when the map is over.</summary>
+        private OsuPlayer? osuPlayer;
+
+        private ScreenStack? screenStack;
+
         /// <summary>Whether the level's exit has been reached (and the save written). Doom then waits on its tally screen.</summary>
         public bool LevelFinished { get; private set; }
 
@@ -92,6 +111,9 @@ namespace osu.Game.Rulesets.Doosu.UI
 
         /// <summary>The running Doom, for tests.</summary>
         internal ManagedDoom.Doom? Engine => doom;
+
+        /// <summary>doosu!'s settings as this map has them, for tests.</summary>
+        internal DoosuRulesetConfigManager? Config => config;
 
         [Resolved]
         private Storage storage { get; set; } = null!;
@@ -141,16 +163,21 @@ namespace osu.Game.Rulesets.Doosu.UI
                 using (var probe = new Wad(iwadPath))
                     isDoom2 = probe.GameMode == GameMode.Commercial;
 
-                // The level the save says comes next, or a new game's first. On "Hurt me plenty", the default skill.
-                var save = DoomSave.Load(storage, iwadPath);
+                // The level the chosen slot is in, or a new game's first. On "Hurt me plenty", the default skill.
+                slot = Math.Clamp(config?.Get<int>(DoosuRulesetSetting.SaveSlot) ?? 1, 1, DoomSave.SLOT_COUNT);
+                var save = DoomSave.Load(storage, iwadPath, slot);
 
                 using (var probe = new Wad(iwadPath))
                 {
+                    // A level this IWAD does not have (a save from another version of it): start a new game, keeping the name.
                     if (save != null && probe.GetLumpNumber(save.LevelName(isDoom2)) == -1)
-                        save = null;
+                        save = new DoomSave { Name = save.Name, PlayTimeSeconds = save.PlayTimeSeconds };
                 }
 
                 save ??= new DoomSave();
+                Logger.Log($"doosu plays in save slot {slot} ({save.LevelName(isDoom2)})");
+                slotSave = save;
+                playTimeBefore = save.PlayTimeSeconds;
                 inventoryToGive = save.Inventory;
                 LevelName = save.LevelName(isDoom2);
 
@@ -215,6 +242,35 @@ namespace osu.Game.Rulesets.Doosu.UI
 
             config?.BindWith(DoosuRulesetSetting.MouseSensitivity, mouseSensitivity);
             mouseSensitivity.BindValueChanged(s => input.Sensitivity = s.NewValue, true);
+
+            osuPlayer = this.FindClosestParent<OsuPlayer>();
+            screenStack = osuPlayer?.FindClosestParent<ScreenStack>();
+
+            if (screenStack != null)
+            {
+                screenStack.ScreenExited += onScreenExited;
+                screenStack.ScreenPushed += onScreenPushed;
+            }
+        }
+
+        /// <summary>Called when the map is over for good: osu! went on to the results, or left the map.</summary>
+        public event Action? MapLeft;
+
+        /// <summary>
+        /// When osu! goes on to the results screen, it hides the map and stops updating it: the music is stopped now,
+        /// or it would go on playing.
+        /// </summary>
+        private void onScreenPushed(IScreen lastScreen, IScreen newScreen)
+        {
+            if (ReferenceEquals(lastScreen, osuPlayer))
+                leaveMap();
+        }
+
+        private void leaveMap()
+        {
+            music?.Silence();
+            sound?.StopAll();
+            MapLeft?.Invoke();
         }
 
         protected override void Update()
@@ -225,9 +281,14 @@ namespace osu.Game.Rulesets.Doosu.UI
                 return;
 
             updateMouse();
-            music?.Update(gameplayClock?.IsPaused.Value == true);
+            // After failing, Doom's music stops as osu!'s own song does.
+            music?.Update(gameplayClock?.IsPaused.Value == true || osuPlayer?.GameplayState?.HasFailed == true);
 
-            untilNextTic += elapsedWhilePlaying();
+            double elapsed = elapsedWhilePlaying();
+            untilNextTic += elapsed;
+
+            if (!LevelFinished)
+                playedMilliseconds += elapsed;
 
             try
             {
@@ -340,6 +401,48 @@ namespace osu.Game.Rulesets.Doosu.UI
             return gameplayClock.IsPaused.Value ? 0 : elapsed;
         }
 
+        private double playTimeSeconds => playTimeBefore + playedMilliseconds / 1000;
+
+        private void writeSlot()
+        {
+            slotSave.SavedAt = DateTimeOffset.Now;
+            slotSave.PlayTimeSeconds = playTimeSeconds;
+            slotSave.Write(storage, iwadPath!, slot);
+        }
+
+        /// <summary>
+        /// When the map is left (quit, or tried again), the level is not saved: the next map starts it again from its start.
+        /// Only the time played is kept, in a slot that holds a game.
+        /// </summary>
+        private void onScreenExited(IScreen lastScreen, IScreen newScreen)
+        {
+            if (!ReferenceEquals(lastScreen, osuPlayer))
+                return;
+
+            screenStack!.ScreenExited -= onScreenExited;
+            screenStack.ScreenPushed -= onScreenPushed;
+            leaveMap();
+
+            if (LevelFinished || iwadPath == null)
+                return;
+
+            try
+            {
+                // A new game that never finished a level stays an empty slot.
+                var save = DoomSave.Load(storage, iwadPath, slot);
+
+                if (save != null && save.Episode == slotSave.Episode && save.Map == slotSave.Map)
+                {
+                    slotSave = save;
+                    writeSlot();
+                }
+            }
+            catch (Exception e)
+            {
+                Logger.Error(e, "doosu could not save the time played");
+            }
+        }
+
         /// <summary>Gives the player what the save says they carry, once the level has loaded and they are in it.</summary>
         private void giveInventory()
         {
@@ -366,12 +469,12 @@ namespace osu.Game.Rulesets.Doosu.UI
 
             try
             {
-                var next = nextSave();
+                // The whole game done: the slot starts a new game, keeping its name and time played.
+                var next = nextSave() ?? new DoomSave();
 
-                if (next == null)
-                    DoomSave.Delete(storage, iwadPath!);
-                else
-                    next.Write(storage, iwadPath!);
+                next.Name = slotSave.Name;
+                slotSave = next;
+                writeSlot();
             }
             catch (Exception e)
             {
@@ -466,6 +569,12 @@ namespace osu.Game.Rulesets.Doosu.UI
         protected override void Dispose(bool isDisposing)
         {
             base.Dispose(isDisposing);
+
+            if (screenStack != null)
+            {
+                screenStack.ScreenExited -= onScreenExited;
+                screenStack.ScreenPushed -= onScreenPushed;
+            }
 
             restoreRelativeMode();
             sound?.Dispose();

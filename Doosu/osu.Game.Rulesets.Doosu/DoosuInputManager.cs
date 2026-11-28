@@ -74,5 +74,8 @@ namespace osu.Game.Rulesets.Doosu
 
         [LocalisableDescription(typeof(DoosuStrings), nameof(DoosuStrings.Automap))]
         Automap = 17,
+
+        // 18 and 19 were quick save and quick load, which are gone: never use them again, as players may still have
+        // bindings stored for them.
     }
 }

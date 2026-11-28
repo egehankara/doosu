@@ -51,11 +51,19 @@ namespace osu.Game.Rulesets.Doosu.Localisation
         public static LocalisableString NotePlayingWith(string wad) => get(nameof(NotePlayingWith), wad);
         public static LocalisableString Hitsounds => get(nameof(Hitsounds));
         public static LocalisableString HitsoundsHint => get(nameof(HitsoundsHint));
-        public static LocalisableString SaveAt(string level, string wad) => get(nameof(SaveAt), level, wad);
-        public static LocalisableString NoSave(string level, string wad) => get(nameof(NoSave), level, wad);
+        public static LocalisableString SavedGames(string wad) => get(nameof(SavedGames), wad);
+        public static LocalisableString SavedGamesHint => get(nameof(SavedGamesHint));
+        public static LocalisableString EmptySlot => get(nameof(EmptySlot));
+        public static LocalisableString EmptySlotDetail(string level) => get(nameof(EmptySlotDetail), level);
+        public static LocalisableString ChooseSlot => get(nameof(ChooseSlot));
+        public static LocalisableString ChosenSlot => get(nameof(ChosenSlot));
+        public static LocalisableString PlayTime(double seconds) => new LocalisableString(new DoosuPlayTime(seconds));
+        public static LocalisableString Date(DateTimeOffset date) => new LocalisableString(new DoosuDate(date));
+        public static LocalisableString SlotName => get(nameof(SlotName));
+        public static LocalisableString SlotNameHint => get(nameof(SlotNameHint));
         public static LocalisableString DeleteSave => get(nameof(DeleteSave));
         public static LocalisableString DeleteSaveHeader => get(nameof(DeleteSaveHeader));
-        public static LocalisableString DeleteSaveBody(string wad) => get(nameof(DeleteSaveBody), wad);
+        public static LocalisableString DeleteSaveBody(int slot, string title, string wad) => get(nameof(DeleteSaveBody), slot, title, wad);
 
         // The dialog when doosu! is picked without game data
         public static LocalisableString DialogHeader => get(nameof(DialogHeader));
@@ -111,12 +119,23 @@ namespace osu.Game.Rulesets.Doosu.Localisation
             [nameof(Hitsounds)] = ("Hitsounds", "Hitsound'lar"),
             [nameof(HitsoundsHint)] = ("Plays the song's hitsounds, as if the map were played perfectly, whatever you do in Doom. Only with the beatmap's song as the music.",
                 "Doom'da ne yaparsan yap, şarkının hitsound'larını map kusursuz oynanıyormuş gibi çalar. Sadece müzik beatmap'in şarkısıyken."),
-            [nameof(SaveAt)] = ("Saved game ({1}): next level {0}.", "Kayıtlı oyun ({1}): sıradaki bölüm {0}."),
-            [nameof(NoSave)] = ("No saved game ({1}): the next map starts a new game at {0}.", "Kayıtlı oyun yok ({1}): bir sonraki map {0} bölümünden yeni oyunla başlar."),
-            [nameof(DeleteSave)] = ("Delete saved game", "Kaydı sil"),
+            [nameof(SavedGames)] = ("Saved games ({0})", "Kayıtlı oyunlar ({0})"),
+            [nameof(SavedGamesHint)] = ("Maps play in the chosen slot, from the start of its level. Finishing a level saves the next one; dying or leaving the map does not.",
+                "Map'ler seçili slotta, bölümün başından oynanır. Bölümü bitirince sıradaki bölüm kaydedilir; ölünce ya da map'ten çıkınca kaydedilmez."),
+            [nameof(EmptySlot)] = ("Empty slot", "Boş slot"),
+            [nameof(EmptySlotDetail)] = ("A new game at {0}", "{0} bölümünden yeni oyun"),
+            [nameof(ChooseSlot)] = ("Play in this slot", "Bu slotta oyna"),
+            [nameof(ChosenSlot)] = ("Maps play in this slot", "Map'ler bu slotta oynanıyor"),
+            ["Hours"] = ("{0}h {1}m", "{0} sa {1} dk"),
+            ["Minutes"] = ("{0}m", "{0} dk"),
+            ["UnderAMinute"] = ("under 1m", "1 dk'dan az"),
+            [nameof(SlotName)] = ("Name of the chosen slot", "Seçili slotun adı"),
+            [nameof(SlotNameHint)] = ("Shown on the slot, up to 24 characters. Leave it empty to show the level.",
+                "Slotta görünür, en fazla 24 karakter. Boş bırakırsan bölüm görünür."),
+            [nameof(DeleteSave)] = ("Delete this saved game", "Bu kaydı sil"),
             [nameof(DeleteSaveHeader)] = ("Delete the saved game?", "Kayıt silinsin mi?"),
-            [nameof(DeleteSaveBody)] = ("The saved game for {0} will be deleted, and the next map will start a new game. This cannot be undone.",
-                "{0} için kayıtlı oyun silinecek ve bir sonraki map yeni bir oyunla başlayacak. Bu işlem geri alınamaz."),
+            [nameof(DeleteSaveBody)] = ("Slot {0} ({1}) of {2} will be deleted, and it will start a new game. This cannot be undone.",
+                "{2} için {0}. slot ({1}) silinecek ve yeni bir oyunla başlayacak. Bu işlem geri alınamaz."),
 
             [nameof(DialogHeader)] = ("doosu! comes with Freedoom", "doosu! Freedoom ile gelir"),
             [nameof(DialogBody)] = (
@@ -164,6 +183,55 @@ namespace osu.Game.Rulesets.Doosu.Localisation
         private static LocalisableString weapon(int number) => get("Weapon", number);
 
         private static LocalisableString get(string key, params object[] args) => new LocalisableString(new DoosuLocalisedString(key, args));
+    }
+
+    /// <summary>How long a slot has been played, such as "1h 12m" ("1 sa 12 dk").</summary>
+    public class DoosuPlayTime : ILocalisableStringData
+    {
+        public double Seconds { get; }
+
+        public DoosuPlayTime(double seconds)
+        {
+            Seconds = seconds;
+        }
+
+        public static string Format(double seconds, string? culture)
+        {
+            int minutes = (int)(Math.Max(0, seconds) / 60);
+
+            if (minutes == 0)
+                return DoosuStrings.Translate("UnderAMinute", culture);
+
+            return minutes < 60
+                ? DoosuStrings.Translate("Minutes", culture, minutes)
+                : DoosuStrings.Translate("Hours", culture, minutes / 60, minutes % 60);
+        }
+
+        public string GetLocalised(LocalisationParameters parameters) => Format(Seconds, parameters.Store?.EffectiveCulture.Name);
+
+        public bool Equals(ILocalisableStringData? other) => other is DoosuPlayTime t && (int)(t.Seconds / 60) == (int)(Seconds / 60);
+
+        public override string ToString() => Format(Seconds, null);
+    }
+
+    /// <summary>When a slot was saved, in local time, such as "26 Nov 2026, 14:02" ("26 Kas 2026, 14:02").</summary>
+    public class DoosuDate : ILocalisableStringData
+    {
+        public DateTimeOffset Date { get; }
+
+        public DoosuDate(DateTimeOffset date)
+        {
+            Date = date;
+        }
+
+        public static string Format(DateTimeOffset date, string? culture) =>
+            date.ToLocalTime().ToString("d MMM yyyy, HH:mm", DoosuStrings.IsTurkish(culture) ? new CultureInfo("tr-TR") : CultureInfo.InvariantCulture);
+
+        public string GetLocalised(LocalisationParameters parameters) => Format(Date, parameters.Store?.EffectiveCulture.Name);
+
+        public bool Equals(ILocalisableStringData? other) => other is DoosuDate d && d.Date == Date;
+
+        public override string ToString() => Format(Date, null);
     }
 
     /// <summary>A doosu! text that osu!framework looks up again whenever osu!'s language changes.</summary>

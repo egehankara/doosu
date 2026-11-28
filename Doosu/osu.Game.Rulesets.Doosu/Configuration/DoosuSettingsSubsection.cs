@@ -1,19 +1,27 @@
 // Copyright (c) 2026 Egehan Kara. Licensed under the GNU General Public License, version 2 or later.
 // See the LICENCE file in the repository root for full licence text.
 
+using System;
 using System.IO;
+using System.Linq;
 using ManagedDoom;
 using osu.Framework.Allocation;
 using osu.Framework.Bindables;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
+using osu.Framework.Logging;
 using osu.Framework.Platform;
+using osu.Framework.Testing;
+using osu.Game.Graphics;
+using osu.Game.Graphics.Containers;
+using osu.Game.Graphics.Sprites;
 using osu.Game.Graphics.UserInterfaceV2;
 using osu.Game.Overlays;
 using osu.Game.Overlays.Settings;
 using osu.Game.Rulesets.Doosu.Engine;
 using osu.Game.Rulesets.Doosu.Localisation;
 using osu.Game.Rulesets.Doosu.UI;
+using osuTK;
 
 namespace osu.Game.Rulesets.Doosu.Configuration
 {
@@ -21,10 +29,20 @@ namespace osu.Game.Rulesets.Doosu.Configuration
     public partial class DoosuSettingsSubsection : RulesetSettingsSubsection
     {
         private readonly Bindable<SettingsNote.Data?> gameDataNote = new Bindable<SettingsNote.Data?>();
-        private readonly Bindable<SettingsNote.Data?> saveNote = new Bindable<SettingsNote.Data?>();
 
         private SettingsButtonV2 downloadButton = null!;
-        private SettingsButtonV2 deleteSaveButton = null!;
+
+        private Container savedGames = null!;
+        private OsuSpriteText savedGamesHeader = null!;
+        private SaveSlotCard[] cards = null!;
+        private SettingsItemV2 slotNameItem = null!;
+        private FormTextBox slotName = null!;
+
+        /// <summary>The slot maps play in.</summary>
+        private readonly Bindable<int> chosenSlot = new Bindable<int>(1);
+
+        /// <summary>Whether the name box is being filled in from the slot, rather than by the player.</summary>
+        private bool showingName;
 
         [Resolved]
         private Storage storage { get; set; } = null!;
@@ -66,12 +84,53 @@ namespace osu.Game.Rulesets.Doosu.Configuration
                     TooltipText = DoosuStrings.OpenFolderTooltip,
                     Action = () => ExternalOpener.OpenFolder(host, storage.GetStorageForDirectory(WadLocator.FOLDER_NAME)),
                 },
-                note(saveNote),
-                deleteSaveButton = new DangerousSettingsButtonV2
+                savedGames = new Container
                 {
-                    Text = DoosuStrings.DeleteSave,
-                    Action = confirmDeleteSave,
+                    RelativeSizeAxes = Axes.X,
+                    AutoSizeAxes = Axes.Y,
+                    Padding = SettingsPanel.CONTENT_PADDING,
+                    Child = new FillFlowContainer
+                    {
+                        RelativeSizeAxes = Axes.X,
+                        AutoSizeAxes = Axes.Y,
+                        Direction = FillDirection.Vertical,
+                        Spacing = new Vector2(0, 6),
+                        Margin = new MarginPadding { Vertical = 6 },
+                        Children = new Drawable[]
+                        {
+                            savedGamesHeader = new OsuSpriteText
+                            {
+                                Font = OsuFont.Torus.With(size: 16, weight: FontWeight.Bold),
+                                Margin = new MarginPadding { Left = 2, Bottom = 2 },
+                            },
+                            new FillFlowContainer
+                            {
+                                RelativeSizeAxes = Axes.X,
+                                AutoSizeAxes = Axes.Y,
+                                Direction = FillDirection.Vertical,
+                                Spacing = new Vector2(0, 5),
+                                Children = cards = Enumerable.Range(1, DoomSave.SLOT_COUNT).Select(slot => new SaveSlotCard(slot)
+                                {
+                                    Action = () => chosenSlot.Value = slot,
+                                    DeleteRequested = confirmDelete,
+                                }).ToArray(),
+                            },
+                            new OsuTextFlowContainer(t => t.Font = OsuFont.Torus.With(size: 13))
+                            {
+                                RelativeSizeAxes = Axes.X,
+                                AutoSizeAxes = Axes.Y,
+                                Margin = new MarginPadding { Left = 2, Top = 2 },
+                                Text = DoosuStrings.SavedGamesHint,
+                            },
+                        },
+                    },
                 },
+                slotNameItem = new SettingsItemV2(slotName = new FormTextBox
+                {
+                    Caption = DoosuStrings.SlotName,
+                    HintText = DoosuStrings.SlotNameHint,
+                    LengthLimit = DoomSave.MAX_NAME_LENGTH,
+                }),
                 new SettingsItemV2(new FormEnumDropdown<DoosuMusic>
                 {
                     Caption = DoosuStrings.Music,
@@ -92,6 +151,10 @@ namespace osu.Game.Rulesets.Doosu.Configuration
                     KeyboardStep = 0.05f,
                 }),
             };
+
+            config.BindWith(DoosuRulesetSetting.SaveSlot, chosenSlot);
+            chosenSlot.BindValueChanged(_ => showState());
+            slotName.Current.BindValueChanged(_ => rename());
 
             // Keeps up with WADs and saves added or deleted while osu! runs (so a deleted WAD can be downloaded again).
             Scheduler.AddDelayed(showState, 1000, true);
@@ -123,10 +186,11 @@ namespace osu.Game.Rulesets.Doosu.Configuration
             downloadButton.Alpha = wad == null ? 1 : 0;
             downloadButton.Enabled.Value = !FreedoomInstall.IsDownloading;
 
+            savedGames.Alpha = wad == null ? 0 : 1;
+
             if (wad == null)
             {
-                set(saveNote, null);
-                deleteSaveButton.Alpha = 0;
+                slotNameItem.Alpha = 0;
                 return;
             }
 
@@ -136,14 +200,63 @@ namespace osu.Game.Rulesets.Doosu.Configuration
                     iwad = (wad, probe.GameMode == GameMode.Commercial);
             }
 
-            var save = DoomSave.Load(storage, wad);
-            string wadName = Path.GetFileName(wad);
+            savedGamesHeader.Text = DoosuStrings.SavedGames(Path.GetFileName(wad));
 
-            set(saveNote, save == null
-                ? new SettingsNote.Data(DoosuStrings.NoSave(new DoomSave().LevelName(iwad.Value.IsDoom2), wadName), SettingsNote.Type.Informational)
-                : new SettingsNote.Data(DoosuStrings.SaveAt(save.LevelName(iwad.Value.IsDoom2), wadName), SettingsNote.Type.Informational));
+            DoomSave? chosen = null;
 
-            deleteSaveButton.Alpha = save == null ? 0 : 1;
+            foreach (var card in cards)
+            {
+                var save = DoomSave.Load(storage, wad, card.Slot);
+
+                card.ShowSave(save, iwad.Value.IsDoom2);
+                card.Chosen.Value = card.Slot == chosenSlot.Value;
+
+                if (card.Chosen.Value)
+                    chosen = save;
+            }
+
+            // The chosen slot can be named once it holds a game.
+            slotNameItem.Alpha = chosen == null ? 0 : 1;
+
+            if (chosen != null && !slotName.Current.Disabled && !hasFocus(slotName))
+            {
+                showingName = true;
+                slotName.Current.Value = chosen.Name ?? string.Empty;
+                showingName = false;
+            }
+        }
+
+        private static bool hasFocus(Drawable drawable) =>
+            drawable is CompositeDrawable c && c.ChildrenOfType<Framework.Graphics.UserInterface.TextBox>().Any(t => t.HasFocus);
+
+        /// <summary>Gives the chosen slot the name typed in (cut to Doom's 24 characters); empty shows its level again.</summary>
+        private void rename()
+        {
+            if (showingName || iwad == null)
+                return;
+
+            var save = DoomSave.Load(storage, iwad.Value.Path, chosenSlot.Value);
+
+            if (save == null)
+                return;
+
+            string name = slotName.Current.Value?.Trim() ?? string.Empty;
+
+            if (name.Length > DoomSave.MAX_NAME_LENGTH)
+                name = name[..DoomSave.MAX_NAME_LENGTH];
+
+            save.Name = name.Length == 0 ? null : name;
+
+            try
+            {
+                save.Write(storage, iwad.Value.Path, chosenSlot.Value);
+            }
+            catch (Exception e)
+            {
+                Logger.Error(e, "doosu could not rename a save slot");
+            }
+
+            showState();
         }
 
         private static void set(Bindable<SettingsNote.Data?> note, SettingsNote.Data? value)
@@ -152,19 +265,18 @@ namespace osu.Game.Rulesets.Doosu.Configuration
                 note.Value = value;
         }
 
-        private void confirmDeleteSave()
+        private void confirmDelete(SaveSlotCard card)
         {
             string? wad = WadLocator.Find(storage);
 
-            if (wad == null)
+            if (wad == null || !card.Filled)
                 return;
 
-            dialogs?.Push(new DeleteSaveDialog(Path.GetFileName(wad), () =>
+            dialogs?.Push(new DeleteSaveDialog(card.Slot, card.Title, Path.GetFileName(wad), () =>
             {
-                DoomSave.Delete(storage, wad);
+                DoomSave.Delete(storage, wad, card.Slot);
                 showState();
             }));
         }
-
     }
 }

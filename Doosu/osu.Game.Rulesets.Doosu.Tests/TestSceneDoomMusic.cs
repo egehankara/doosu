@@ -59,6 +59,13 @@ namespace osu.Game.Rulesets.Doosu.Tests
             AddStep("resume", () => paused = false);
             AddUntilStep("playing again", () => music!.IsPlaying);
 
+            // The map is over (results, or left): the music stops for good, even with Doom still asking for it.
+            AddStep("silence", () => music!.Silence());
+            AddAssert("stopped", () => !music!.IsPlaying);
+            AddStep("Doom asks for another song", () => music!.StartMusic(Bgm.E1M2, true));
+            AddWaitStep("give it time", 10);
+            AddAssert("still silent", () => !music!.IsPlaying);
+
             AddStep("clean up", () =>
             {
                 music!.Dispose();

@@ -12,17 +12,33 @@ using osu.Framework.Platform;
 namespace osu.Game.Rulesets.Doosu.Engine
 {
     /// <summary>
-    /// Where the player is in a game (one per IWAD): the level to play next and what they carry into it. Written when a level
-    /// is finished; a map starts from it, and so does trying again after dying.
+    /// One of the <see cref="SLOT_COUNT"/> save slots (one set per IWAD), as many as Doom's own Save menu has. Each is a game
+    /// of its own: the level to play next and what the player carries into its start, written when a level is finished. A
+    /// map starts that level from its start, and so does trying again after dying.
     /// </summary>
     public class DoomSave
     {
+        /// <summary>As many slots as Doom's own menus have.</summary>
+        public const int SLOT_COUNT = 6;
+
+        /// <summary>The longest name a slot can have, as in Doom.</summary>
+        public const int MAX_NAME_LENGTH = 24;
+
+        /// <summary>The name the player gave the slot, or null to show its level instead.</summary>
+        public string? Name { get; set; }
+
         public int Episode { get; set; } = 1;
 
         public int Map { get; set; } = 1;
 
         /// <summary>What the player carries into the level, or null to start it with the pistol, as a new game does.</summary>
         public DoomInventory? Inventory { get; set; }
+
+        /// <summary>When the slot was last written, or null for a slot that was never played.</summary>
+        public DateTimeOffset? SavedAt { get; set; }
+
+        /// <summary>How long Doom has been played in this slot.</summary>
+        public double PlayTimeSeconds { get; set; }
 
         /// <summary>The level's name in Doom, such as "E1M2" or "MAP02".</summary>
         public string LevelName(bool isDoom2) => isDoom2 ? $"MAP{Map:00}" : $"E{Episode}M{Map}";
@@ -36,17 +52,63 @@ namespace osu.Game.Rulesets.Doosu.Engine
 
         private static readonly JsonSerializerOptions json_options = new JsonSerializerOptions { WriteIndented = true };
 
-        private static string pathFor(Storage storage, string iwadPath)
+        /// <summary>The folder with this IWAD's slots, such as saves/freedoom1.</summary>
+        private static string folderFor(Storage storage, string iwadPath)
         {
-            string folder = Path.Combine(WadLocator.GetFolder(storage), folder_name);
+            string saves = Path.Combine(WadLocator.GetFolder(storage), folder_name);
+            string game = Path.GetFileNameWithoutExtension(iwadPath).ToLowerInvariant();
+            string folder = Path.Combine(saves, game);
             Directory.CreateDirectory(folder);
-            return Path.Combine(folder, Path.GetFileNameWithoutExtension(iwadPath).ToLowerInvariant() + ".json");
+
+            // Before slots, there was one save per IWAD (saves/freedoom1.json): it becomes the first slot.
+            string single = Path.Combine(saves, game + ".json");
+            string first = Path.Combine(folder, "slot1.json");
+
+            if (File.Exists(single) && !File.Exists(first))
+            {
+                // It has no date of its own: the file's is when it was saved.
+                var modified = new DateTimeOffset(File.GetLastWriteTimeUtc(single));
+                File.Move(single, first);
+
+                try
+                {
+                    var save = JsonSerializer.Deserialize<DoomSave>(File.ReadAllText(first));
+
+                    if (save != null && save.SavedAt == null)
+                    {
+                        save.SavedAt = modified;
+                        File.WriteAllText(first, JsonSerializer.Serialize(save, json_options));
+                    }
+                }
+                catch (Exception e)
+                {
+                    Logger.Error(e, $"doosu could not date its old save {first}");
+                }
+            }
+
+            // Doom's own saved games (.dsg), kept for a while by an earlier version, are no longer used.
+            foreach (string state in Directory.EnumerateFiles(folder, "*.dsg"))
+                File.Delete(state);
+
+            return folder;
         }
 
-        /// <summary>The save for this IWAD, or null if there is none (a new game).</summary>
-        public static DoomSave? Load(Storage storage, string iwadPath)
+        private static void checkSlot(int slot)
         {
-            string path = pathFor(storage, iwadPath);
+            if (slot < 1 || slot > SLOT_COUNT)
+                throw new ArgumentOutOfRangeException(nameof(slot), slot, $"Slots are 1 to {SLOT_COUNT}.");
+        }
+
+        private static string pathFor(Storage storage, string iwadPath, int slot)
+        {
+            checkSlot(slot);
+            return Path.Combine(folderFor(storage, iwadPath), $"slot{slot}.json");
+        }
+
+        /// <summary>The save in this slot of this IWAD, or null if it is empty (a new game).</summary>
+        public static DoomSave? Load(Storage storage, string iwadPath, int slot)
+        {
+            string path = pathFor(storage, iwadPath, slot);
 
             if (!File.Exists(path))
                 return null;
@@ -62,9 +124,9 @@ namespace osu.Game.Rulesets.Doosu.Engine
             }
         }
 
-        public void Write(Storage storage, string iwadPath)
+        public void Write(Storage storage, string iwadPath, int slot)
         {
-            string path = pathFor(storage, iwadPath);
+            string path = pathFor(storage, iwadPath, slot);
             string temporary = path + ".part";
 
             // Written beside it, then renamed, so a half-written save never replaces a good one.
@@ -72,7 +134,15 @@ namespace osu.Game.Rulesets.Doosu.Engine
             File.Move(temporary, path, true);
         }
 
-        public static void Delete(Storage storage, string iwadPath) => File.Delete(pathFor(storage, iwadPath));
+        /// <summary>Empties a slot.</summary>
+        public static void Delete(Storage storage, string iwadPath, int slot) => File.Delete(pathFor(storage, iwadPath, slot));
+
+        /// <summary>Empties every slot of this IWAD.</summary>
+        public static void DeleteAll(Storage storage, string iwadPath)
+        {
+            for (int slot = 1; slot <= SLOT_COUNT; slot++)
+                Delete(storage, iwadPath, slot);
+        }
     }
 
     /// <summary>A player's weapons, ammo, health and armour, as carried from one level to the next.</summary>

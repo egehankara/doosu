@@ -34,6 +34,13 @@ namespace osu.Game.Rulesets.Doosu.UI
             });
         }
 
+        protected override void LoadComplete()
+        {
+            base.LoadComplete();
+
+            Doom.MapLeft += Songs.Silence;
+        }
+
         protected override void Update()
         {
             base.Update();

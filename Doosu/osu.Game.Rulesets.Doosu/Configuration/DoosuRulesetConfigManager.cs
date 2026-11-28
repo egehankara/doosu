@@ -13,6 +13,9 @@ namespace osu.Game.Rulesets.Doosu.Configuration
         MouseSensitivity,
         Music,
         Hitsounds,
+
+        /// <summary>The save slot (1 to 6) maps start from and save to.</summary>
+        SaveSlot,
     }
 
     public enum DoosuMusic
@@ -39,6 +42,7 @@ namespace osu.Game.Rulesets.Doosu.Configuration
             SetDefault(DoosuRulesetSetting.MouseSensitivity, 0.3, 0.05, 2, 0.05);
             SetDefault(DoosuRulesetSetting.Music, DoosuMusic.BeatmapSong);
             SetDefault(DoosuRulesetSetting.Hitsounds, true);
+            SetDefault(DoosuRulesetSetting.SaveSlot, 1, 1, Engine.DoomSave.SLOT_COUNT);
         }
     }
 }

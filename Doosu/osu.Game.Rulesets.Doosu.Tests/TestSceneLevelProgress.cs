@@ -8,8 +8,11 @@ using ManagedDoom;
 using NUnit.Framework;
 using osu.Framework.Allocation;
 using osu.Framework.Platform;
+using osu.Framework.Screens;
 using osu.Framework.Testing;
 using osu.Game.Beatmaps;
+using osu.Game.Rulesets.Configuration;
+using osu.Game.Rulesets.Doosu.Configuration;
 using osu.Game.Rulesets.Doosu.Engine;
 using osu.Game.Rulesets.Doosu.UI;
 using osu.Game.Rulesets.Objects;
@@ -25,6 +28,9 @@ namespace osu.Game.Rulesets.Doosu.Tests
     {
         [Resolved]
         private Storage storage { get; set; } = null!;
+
+        [Resolved]
+        private IRulesetConfigCache configs { get; set; } = null!;
 
         private string wadPath = string.Empty;
 
@@ -45,11 +51,12 @@ namespace osu.Game.Rulesets.Doosu.Tests
             if (string.IsNullOrEmpty(wad) || !File.Exists(wad) || Path.GetFileName(wad) != "freedoom1.wad")
                 Assert.Ignore("Set DOOSU_TEST_WAD to freedoom1.wad to run this test.");
 
-            AddStep("freedoom1.wad in the test's doosu folder, no save", () =>
+            AddStep("freedoom1.wad in the test's doosu folder, no saves, slot 1", () =>
             {
                 wadPath = Path.Combine(WadLocator.GetFolder(storage), "freedoom1.wad");
                 File.Copy(wad!, wadPath, true);
-                DoomSave.Delete(storage, wadPath);
+                DoomSave.DeleteAll(storage, wadPath);
+                chooseSlot(1);
             });
 
             base.SetUpSteps();
@@ -81,7 +88,7 @@ namespace osu.Game.Rulesets.Doosu.Tests
 
             AddAssert("saved: next level E1M2 with the shotgun and shells", () =>
             {
-                var save = DoomSave.Load(storage, wadPath);
+                var save = DoomSave.Load(storage, wadPath, 1);
                 return save != null && save.Episode == 1 && save.Map == 2
                        && save.Inventory!.WeaponOwned[(int)WeaponType.Shotgun] && save.Inventory.Ammo[(int)AmmoType.Shell] == 20
                        && save.Inventory.ReadyWeapon == (int)WeaponType.Shotgun;
@@ -104,7 +111,7 @@ namespace osu.Game.Rulesets.Doosu.Tests
 
             AddStep("die", () => player.Health = 0);
             AddUntilStep("map failed", () => Player.GameplayState.HasFailed);
-            AddAssert("no save written", () => DoomSave.Load(storage, wadPath), () => Is.Null);
+            AddAssert("no save written", () => DoomSave.Load(storage, wadPath, 1), () => Is.Null);
 
             AddStep("try again", () => LoadPlayer());
             waitForLevel(1, 1);
@@ -122,6 +129,62 @@ namespace osu.Game.Rulesets.Doosu.Tests
             AddStep("note Doom's time", () => levelTime = doom.Game.World.LevelTime);
             AddUntilStep("Doom goes on", () => doom.Game.World.LevelTime > levelTime + 35);
             AddAssert("map not over", () => !Player.ScoreProcessor.HasCompleted.Value && !Player.GameplayState.HasFailed);
+        }
+
+        [Test]
+        public void TestLeavingTheMapKeepsOnlyTheTimePlayed()
+        {
+            AddStep("slot 1 is at E1M2", () => new DoomSave { Episode = 1, Map = 2 }.Write(storage, wadPath, 1));
+            AddStep("play", () => LoadPlayer());
+            waitForLevel(1, 2);
+            AddUntilStep("a few seconds in", () => doom.Game.World.LevelTime > 35 * 3);
+            AddStep("pick up a shotgun, then quit", () =>
+            {
+                player.WeaponOwned[(int)WeaponType.Shotgun] = true;
+                Player.Exit();
+            });
+            AddAssert("still E1M2 from its start, with the time played", () =>
+                DoomSave.Load(storage, wadPath, 1) is { Episode: 1, Map: 2, Inventory: null } save && save.PlayTimeSeconds >= 3);
+
+            AddStep("play the next map", () => LoadPlayer());
+            waitForLevel(1, 2);
+            AddAssert("the level starts again: no shotgun", () => !player.WeaponOwned[(int)WeaponType.Shotgun]);
+        }
+
+        [Test]
+        public void TestANewGameLeftStaysAnEmptySlot()
+        {
+            waitForLevel(1, 1);
+            AddUntilStep("a moment in", () => doom.Game.World.LevelTime > 35);
+            AddStep("quit", () => Player.Exit());
+            AddAssert("slot still empty", () => DoomSave.Load(storage, wadPath, 1), () => Is.Null);
+        }
+
+        [Test]
+        public void TestEachSlotIsItsOwnGame()
+        {
+            waitForLevel(1, 1);
+            AddStep("choose slot 2", () => chooseSlot(2));
+            AddStep("play", () => LoadPlayer());
+            waitForLevel(1, 1);
+            AddStep("meanwhile, slot 1 is at E1M3", () => new DoomSave { Episode = 1, Map = 3 }.Write(storage, wadPath, 1));
+
+            AddStep("reach the exit", () => doom.Game.World.ExitLevel());
+            AddUntilStep("slot 2 at E1M2", () => DoomSave.Load(storage, wadPath, 2) is { Episode: 1, Map: 2 });
+
+            AddStep("choose slot 1", () => chooseSlot(1));
+            AddStep("play", () => LoadPlayer());
+            waitForLevel(1, 3);
+            AddAssert("slot 2 kept, slot 1 untouched", () => DoomSave.Load(storage, wadPath, 2) is { Map: 2 }
+                                                             && DoomSave.Load(storage, wadPath, 1) is { Map: 3 });
+        }
+
+        /// <summary>Chooses the slot in the settings osu!'s player uses (the test's own config cache is another one).</summary>
+        private void chooseSlot(int slot)
+        {
+            var config = (Player?.IsLoaded == true ? Player.ChildrenOfType<DoomScreen>().SingleOrDefault()?.Config : null)
+                         ?? (DoosuRulesetConfigManager)configs.GetConfigFor(new DoosuRuleset())!;
+            config.SetValue(DoosuRulesetSetting.SaveSlot, slot);
         }
 
         private void waitForLevel(int episode, int map) => AddUntilStep($"Doom is in E{episode}M{map}", () =>

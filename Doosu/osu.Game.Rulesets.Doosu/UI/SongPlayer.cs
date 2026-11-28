@@ -45,10 +45,20 @@ namespace osu.Game.Rulesets.Doosu.UI
         private AudioManager audio { get; set; } = null!;
 
         [Resolved]
+        private GameplayState? gameplayState { get; set; }
+
+        [Resolved]
         private Storage storage { get; set; } = null!;
 
         /// <summary>Whether the level is over: the song is not played again.</summary>
         public bool Stopped { get; set; }
+
+        /// <summary>Stops the song for good, when the map is over (see <see cref="DoomMusic.Silence"/>).</summary>
+        public void Silence()
+        {
+            Stopped = true;
+            repeat?.Stop();
+        }
 
         /// <summary>Whether the song is playing again on doosu!'s own track, for tests.</summary>
         internal bool Repeating => repeat != null;
@@ -81,7 +91,8 @@ namespace osu.Game.Rulesets.Doosu.UI
             if (!songAudible)
                 return;
 
-            bool gameplayPaused = gameplayClock?.IsPaused.Value == true;
+            // After failing, osu! fades its own track out: the song played again stops too.
+            bool gameplayPaused = gameplayClock?.IsPaused.Value == true || gameplayState?.HasFailed == true;
 
             if (repeat == null)
             {

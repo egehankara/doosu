@@ -136,6 +136,9 @@ namespace osu.Game.Rulesets.Doosu.Engine
         {
             var song = ready;
 
+            if (silenced)
+                return;
+
             if (song != null)
             {
                 ready = null;
@@ -152,6 +155,20 @@ namespace osu.Game.Rulesets.Doosu.Engine
             else
                 track?.Start();
         }
+
+        /// <summary>
+        /// Stops the music for good, when the map is over (osu! has gone on to the results, or left the map). From then on
+        /// osu! hides the map and stops updating it, so music left playing would go on with nothing to stop it.
+        /// </summary>
+        public void Silence()
+        {
+            silenced = true;
+            rendering?.Cancel();
+            ready = null;
+            stopTrack();
+        }
+
+        private bool silenced;
 
         /// <summary>Whether a song, or its beginning, is playing.</summary>
         public bool IsPlaying => track?.IsRunning == true;

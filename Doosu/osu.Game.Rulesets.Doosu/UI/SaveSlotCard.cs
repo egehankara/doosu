@@ -1,0 +1,265 @@
+// Copyright (c) 2026 Egehan Kara. Licensed under the GNU General Public License, version 2 or later.
+// See the LICENCE file in the repository root for full licence text.
+
+using System;
+using osu.Framework.Allocation;
+using osu.Framework.Bindables;
+using osu.Framework.Extensions.Color4Extensions;
+using osu.Framework.Graphics;
+using osu.Framework.Graphics.Containers;
+using osu.Framework.Graphics.Shapes;
+using osu.Framework.Graphics.Sprites;
+using osu.Framework.Input.Events;
+using osu.Framework.Localisation;
+using osu.Game.Graphics;
+using osu.Game.Graphics.Containers;
+using osu.Game.Graphics.Sprites;
+using osu.Game.Graphics.UserInterface;
+using osu.Game.Overlays;
+using osu.Game.Rulesets.Doosu.Engine;
+using osu.Game.Rulesets.Doosu.Localisation;
+using osuTK;
+
+namespace osu.Game.Rulesets.Doosu.UI
+{
+    /// <summary>
+    /// One save slot in doosu!'s settings: its number, name or level, when it was saved and how long it has been played.
+    /// Clicking it makes it the slot maps play in; a filled slot has a button to delete it.
+    /// </summary>
+    public partial class SaveSlotCard : OsuClickableContainer
+    {
+        public const float HEIGHT = 54;
+
+        private const float corner_radius = 6;
+
+        public readonly int Slot;
+
+        /// <summary>Whether this is the slot maps play in.</summary>
+        public readonly BindableBool Chosen = new BindableBool();
+
+        /// <summary>Whether the slot holds a game (it can then be deleted).</summary>
+        public bool Filled { get; private set; }
+
+        /// <summary>The slot's title as shown: its name, or its level.</summary>
+        public string Title { get; private set; } = string.Empty;
+
+        public Action<SaveSlotCard>? DeleteRequested;
+
+        private Container card = null!;
+        private Box background = null!;
+        private Box chosenBar = null!;
+        private OsuSpriteText number = null!;
+        private OsuSpriteText title = null!;
+        private OsuSpriteText detail = null!;
+        private FillFlowContainer playTime = null!;
+        private OsuSpriteText playTimeText = null!;
+        private IconButton deleteButton = null!;
+
+        [Resolved]
+        private OverlayColourProvider colourProvider { get; set; } = null!;
+
+        [Resolved]
+        private OsuColour colours { get; set; } = null!;
+
+        public SaveSlotCard(int slot)
+        {
+            Slot = slot;
+
+            RelativeSizeAxes = Axes.X;
+            Height = HEIGHT;
+        }
+
+        [BackgroundDependencyLoader]
+        private void load()
+        {
+            Child = card = new Container
+            {
+                RelativeSizeAxes = Axes.Both,
+                Masking = true,
+                CornerRadius = corner_radius,
+                BorderThickness = 2,
+                Children = new Drawable[]
+                {
+                    background = new Box
+                    {
+                        RelativeSizeAxes = Axes.Both,
+                        Colour = colourProvider.Background4,
+                    },
+                    chosenBar = new Box
+                    {
+                        RelativeSizeAxes = Axes.Y,
+                        Width = 5,
+                        Colour = colourProvider.Highlight1,
+                        Alpha = 0,
+                    },
+                    number = new OsuSpriteText
+                    {
+                        Anchor = Anchor.CentreLeft,
+                        Origin = Anchor.Centre,
+                        X = 30,
+                        Text = Slot.ToString(),
+                        Font = OsuFont.Torus.With(size: 26, weight: FontWeight.Bold),
+                    },
+                    new FillFlowContainer
+                    {
+                        Anchor = Anchor.CentreLeft,
+                        Origin = Anchor.CentreLeft,
+                        RelativeSizeAxes = Axes.X,
+                        AutoSizeAxes = Axes.Y,
+                        Padding = new MarginPadding { Left = 58, Right = 150 },
+                        Direction = FillDirection.Vertical,
+                        Spacing = new Vector2(0, 2),
+                        Children = new Drawable[]
+                        {
+                            title = new TruncatingSpriteText
+                            {
+                                RelativeSizeAxes = Axes.X,
+                                Font = OsuFont.Torus.With(size: 17, weight: FontWeight.SemiBold),
+                            },
+                            detail = new TruncatingSpriteText
+                            {
+                                RelativeSizeAxes = Axes.X,
+                                Font = OsuFont.Torus.With(size: 13),
+                                Colour = colourProvider.Content2,
+                            },
+                        },
+                    },
+                    new FillFlowContainer
+                    {
+                        Anchor = Anchor.CentreRight,
+                        Origin = Anchor.CentreRight,
+                        AutoSizeAxes = Axes.Both,
+                        Direction = FillDirection.Horizontal,
+                        Spacing = new Vector2(6, 0),
+                        Padding = new MarginPadding { Right = 8 },
+                        Children = new Drawable[]
+                        {
+                            playTime = new FillFlowContainer
+                            {
+                                Anchor = Anchor.CentreLeft,
+                                Origin = Anchor.CentreLeft,
+                                AutoSizeAxes = Axes.Both,
+                                Direction = FillDirection.Horizontal,
+                                Spacing = new Vector2(5, 0),
+                                Children = new Drawable[]
+                                {
+                                    new SpriteIcon
+                                    {
+                                        Anchor = Anchor.CentreLeft,
+                                        Origin = Anchor.CentreLeft,
+                                        Size = new Vector2(12),
+                                        Icon = FontAwesome.Regular.Clock,
+                                        Colour = colourProvider.Content2,
+                                    },
+                                    playTimeText = new OsuSpriteText
+                                    {
+                                        Anchor = Anchor.CentreLeft,
+                                        Origin = Anchor.CentreLeft,
+                                        Font = OsuFont.Torus.With(size: 14, weight: FontWeight.SemiBold),
+                                        Colour = colourProvider.Content1,
+                                    },
+                                },
+                            },
+                            deleteButton = new IconButton
+                            {
+                                Anchor = Anchor.CentreLeft,
+                                Origin = Anchor.CentreLeft,
+                                Icon = FontAwesome.Solid.Trash,
+                                IconScale = new Vector2(0.85f),
+                                IconHoverColour = colours.Red1,
+                                TooltipText = DoosuStrings.DeleteSave,
+                                Action = () => DeleteRequested?.Invoke(this),
+                            },
+                        },
+                    },
+                },
+            };
+        }
+
+        protected override void LoadComplete()
+        {
+            base.LoadComplete();
+
+            Chosen.BindValueChanged(_ => updateState());
+            showSave();
+            FinishTransforms(true);
+        }
+
+        private DoomSave? save;
+        private bool isDoom2;
+
+        /// <summary>Shows what the slot holds: a save, or nothing (an empty slot, which starts a new game).</summary>
+        public void ShowSave(DoomSave? save, bool isDoom2)
+        {
+            this.save = save;
+            this.isDoom2 = isDoom2;
+            Filled = save != null;
+            Title = save == null ? string.Empty : string.IsNullOrWhiteSpace(save.Name) ? save.LevelName(isDoom2) : save.Name!;
+
+            if (IsLoaded)
+                showSave();
+        }
+
+        private void showSave()
+        {
+
+            string level = (save ?? new DoomSave()).LevelName(isDoom2);
+
+            if (save == null)
+            {
+                title.Text = DoosuStrings.EmptySlot;
+                detail.Text = DoosuStrings.EmptySlotDetail(level);
+            }
+            else
+            {
+                bool named = !string.IsNullOrWhiteSpace(save.Name);
+
+                title.Text = named ? save.Name! : level;
+
+                if (save.SavedAt is DateTimeOffset date)
+                {
+                    detail.Text = named
+                        ? LocalisableString.Interpolate($"{level}  ·  {DoosuStrings.Date(date)}")
+                        : DoosuStrings.Date(date);
+                }
+                else
+                    detail.Text = named ? level : string.Empty;
+
+                playTimeText.Text = DoosuStrings.PlayTime(save.PlayTimeSeconds);
+            }
+
+            // An old save, from before the time played was kept, shows none.
+            playTime.Alpha = Filled && save!.PlayTimeSeconds > 0 ? 1 : 0;
+            deleteButton.Alpha = Filled ? 1 : 0;
+            updateState();
+        }
+
+        protected override bool OnHover(HoverEvent e)
+        {
+            updateState();
+            return base.OnHover(e);
+        }
+
+        protected override void OnHoverLost(HoverLostEvent e)
+        {
+            updateState();
+            base.OnHoverLost(e);
+        }
+
+        private void updateState()
+        {
+            bool chosen = Chosen.Value;
+
+            background.FadeColour(IsHovered ? colourProvider.Background3 : chosen ? colourProvider.Background3.Darken(0.1f) : colourProvider.Background4, 200, Easing.OutQuint);
+            card.BorderColour = chosen ? colourProvider.Highlight1 : colourProvider.Background3;
+            chosenBar.FadeTo(chosen ? 1 : 0, 200, Easing.OutQuint);
+            number.FadeColour(chosen ? colourProvider.Highlight1 : colourProvider.Content2, 200, Easing.OutQuint);
+
+            // An empty slot is dimmed, as there is nothing in it yet.
+            title.FadeColour(Filled ? colourProvider.Content1 : colourProvider.Foreground1, 200, Easing.OutQuint);
+            title.Alpha = detail.Alpha = Filled || chosen || IsHovered ? 1 : 0.6f;
+
+            TooltipText = chosen ? DoosuStrings.ChosenSlot : DoosuStrings.ChooseSlot;
+        }
+    }
+}
