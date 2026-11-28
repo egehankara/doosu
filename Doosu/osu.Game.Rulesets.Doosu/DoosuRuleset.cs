@@ -48,7 +48,10 @@ namespace osu.Game.Rulesets.Doosu
 
         public override IEnumerable<HitResult> GetValidHitResults() => new[] { HitResult.Great };
 
-        public override IEnumerable<KeyBinding> GetDefaultKeyBindings(int variant = 0) => new[]
+        // Only gameplay has key bindings: doosu! has no editor, and osu! would list the gameplay ones under Editor too.
+        public override IEnumerable<KeyBinding> GetDefaultKeyBindings(int variant = 0) => variant == 0 ? gameplay_bindings : Array.Empty<KeyBinding>();
+
+        private static readonly KeyBinding[] gameplay_bindings =
         {
             new KeyBinding(InputKey.W, DoosuAction.Forward),
             new KeyBinding(InputKey.Up, DoosuAction.Forward),
