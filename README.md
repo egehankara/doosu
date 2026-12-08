@@ -46,8 +46,6 @@ Kills, items and secrets replace osu!'s hit results. Their average is your accur
 
 ## Settings
 
-<img src="docs/settings.png" alt="The doosu! settings in osu!: the game data, six save slots, then the Sound, Controls and display, and Support groups" width="280" align="right">
-
 Under **Settings > Gameplay > doosu!**:
 
 - **Game:** the game data, and six save slots to pick, name or delete
@@ -59,7 +57,7 @@ Under **Settings > Gameplay > doosu!**:
 
 doosu! speaks every language osu! does.
 
-<br clear="right">
+<p align="center"><img src="docs/settings.png" alt="The doosu! settings in osu!: the game data and six save slots, beside the Sound, Controls and display, and Support groups" width="700"></p>
 
 ## Controls
 
