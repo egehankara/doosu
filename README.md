@@ -71,6 +71,10 @@ doosu! speaks every language osu! offers, following osu!'s own language setting.
 
 ## Install
 
+Download `osu.Game.Rulesets.Doosu.dll` from the [latest release](https://github.com/egehankara/doosu/releases/latest) and put it in the `rulesets` folder inside osu!'s data folder (make the folder if it is not there yet; osu!'s settings have a button that opens the data folder; on Linux it is `~/.local/share/osu`). Then restart osu!lazer. doosu! is made and tested on Linux.
+
+To build it yourself instead:
+
 ```sh
 git clone --recursive https://github.com/egehankara/doosu.git
 cd doosu

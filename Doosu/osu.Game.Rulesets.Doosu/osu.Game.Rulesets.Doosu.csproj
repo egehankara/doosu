@@ -3,6 +3,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>osu.Game.Rulesets.Doosu</AssemblyName>
     <AssemblyTitle>osu.Game.Rulesets.Doosu</AssemblyTitle>
+    <!-- doosu!'s version: the settings' bug report fills it in. -->
+    <Version>1.0.0</Version>
     <OutputType>Library</OutputType>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <RootNamespace>osu.Game.Rulesets.Doosu</RootNamespace>
