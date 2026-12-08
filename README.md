@@ -28,7 +28,7 @@ Kills, items and secrets take the place of osu!'s hit results, live while you pl
 
 ## Saved games
 
-<img src="docs/saved-games.png" alt="The doosu! settings: the game data, and six save slots with their names, levels, dates and time played" width="400" align="right">
+<img src="docs/settings.png" alt="The doosu! settings in osu!: the game data, six save slots, then the Sound, Controls and display, and Support groups" width="330" align="right">
 
 There are six save slots, as in Doom's own Save menu, each a game of its own. Under Settings > Gameplay > doosu! you can:
 
