@@ -6,7 +6,10 @@ using osu.Framework.Allocation;
 using osu.Framework.Bindables;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
+using osu.Framework.Graphics.Rendering;
 using osu.Framework.Graphics.Sprites;
+using osu.Framework.Graphics.Textures;
+using osu.Framework.IO.Stores;
 using osu.Framework.Logging;
 using osu.Framework.Platform;
 using osu.Game.Overlays;
@@ -47,14 +50,24 @@ namespace osu.Game.Rulesets.Doosu.UI
         [Resolved]
         private IRulesetConfigCache? configCache { get; set; }
 
+        /// <summary>The logo's texture, loaded once from the ruleset's own resources and shared by every icon.</summary>
+        private static Texture? logo;
+
         public DoosuIcon()
         {
             AutoSizeAxes = Axes.Both;
-            InternalChild = new SpriteIcon
-            {
-                Icon = FontAwesome.Solid.Skull,
-                Size = new osuTK.Vector2(20),
-            };
+        }
+
+        [BackgroundDependencyLoader]
+        private void load(IRenderer renderer)
+        {
+            logo ??= new TextureStore(renderer, new TextureLoaderStore(new NamespacedResourceStore<byte[]>(
+                new DllResourceStore(typeof(DoosuRuleset).Assembly), "Resources/Textures"))).Get("doosu-icon.png");
+
+            // The skull the logo is drawn from, should the texture ever be missing.
+            InternalChild = logo != null
+                ? new Sprite { Texture = logo, Size = new osuTK.Vector2(20) }
+                : new SpriteIcon { Icon = FontAwesome.Solid.Skull, Size = new osuTK.Vector2(20) };
         }
 
         /// <summary>Whether this run of osu! has been checked for a mouse setting doosu! left on last time.</summary>

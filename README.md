@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo/doosu.svg" alt="doosu! logo: a white pixel skull with red eyes inside a white circle" width="160"></p>
+
 # doosu!
 
 A ruleset for [osu!lazer](https://github.com/ppy/osu) that runs Doom.
