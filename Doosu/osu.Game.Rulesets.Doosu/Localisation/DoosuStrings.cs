@@ -4,14 +4,15 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Text.Json;
 using System.Linq;
 using osu.Framework.Localisation;
 
 namespace osu.Game.Rulesets.Doosu.Localisation
 {
     /// <summary>
-    /// Every piece of text doosu! itself shows, in English and Turkish. With osu!'s language set to Turkish it is Turkish,
-    /// with any other language English; it changes as soon as osu!'s language does. (Doom's own texts, such as its
+    /// Every piece of text doosu! itself shows, in every language osu! offers (Localisation/Translations, one JSON file per
+    /// language, English the one the others fall back on); it changes as soon as osu!'s language does. (Doom's own texts, such as its
     /// messages and menus, come from the game data and stay as they are.)
     /// </summary>
     public static class DoosuStrings
@@ -124,144 +125,92 @@ namespace osu.Game.Rulesets.Doosu.Localisation
         public static LocalisableString DoomStopped(string error) => get(nameof(DoomStopped), error);
 
         /// <summary>English, then Turkish. {0} is filled in with the argument, where there is one.</summary>
-        private static readonly Dictionary<string, (string English, string Turkish)> texts = new Dictionary<string, (string, string)>
+        /// <summary>English, which every other language falls back on (for a text it does not have).</summary>
+        public const string ENGLISH = "en";
+
+        /// <summary>Each language's texts (Localisation/Translations/&lt;language&gt;.json), by osu!'s language code, read once.</summary>
+        private static readonly Lazy<Dictionary<string, Dictionary<string, string>>> languages = new Lazy<Dictionary<string, Dictionary<string, string>>>(loadLanguages);
+
+        private const string resource_prefix = "osu.Game.Rulesets.Doosu.Localisation.Translations.";
+
+        private static Dictionary<string, Dictionary<string, string>> loadLanguages()
         {
-            [nameof(MoveForward)] = ("Move forward", "İleri git"),
-            [nameof(MoveBackward)] = ("Move backward", "Geri git"),
-            [nameof(StrafeLeft)] = ("Strafe left", "Sola kay"),
-            [nameof(StrafeRight)] = ("Strafe right", "Sağa kay"),
-            [nameof(TurnLeft)] = ("Turn left", "Sola dön"),
-            [nameof(TurnRight)] = ("Turn right", "Sağa dön"),
-            [nameof(Fire)] = ("Fire", "Ateş et"),
-            [nameof(Use)] = ("Use / open", "Kullan / aç"),
-            [nameof(Walk)] = ("Walk (hold)", "Yürü (basılı tut)"),
-            [nameof(Strafe)] = ("Strafe (hold: turning strafes instead)", "Yana kayma (basılı tut: dönmek yerine yana kayar)"),
-            ["Weapon"] = ("Weapon {0}", "Silah {0}"),
-            [nameof(Automap)] = ("Automap", "Harita"),
+            var assembly = typeof(DoosuStrings).Assembly;
+            var all = new Dictionary<string, Dictionary<string, string>>(StringComparer.OrdinalIgnoreCase);
 
-            [nameof(Music)] = ("Music", "Müzik"),
-            [nameof(MusicHint)] = ("The beatmap's song, starting again whenever it ends, or Doom's own music.",
-                "Beatmap'in şarkısı (bitince baştan başlar) ya da Doom'un kendi müziği."),
-            [nameof(MusicBeatmapSong)] = ("The beatmap's song", "Beatmap'in şarkısı"),
-            [nameof(MusicDoom)] = ("Doom's music", "Doom'un müziği"),
-            [nameof(MouseSensitivity)] = ("Mouse sensitivity", "Mouse hassasiyeti"),
-            [nameof(ViewSize)] = ("View size", "Görüş alanı boyutu"),
-            [nameof(ViewSizeHint)] = ("As Doom's - and + keys: up to 7 a smaller view with a border, 8 the whole screen with the status bar, 9 the whole screen without it.",
-                "Doom'daki - ve + tuşları gibi: 7'ye kadar kenarlıklı daha küçük bir görüntü, 8 durum çubuğuyla tam ekran, 9 durum çubuğu olmadan tam ekran."),
-            [nameof(Brightness)] = ("Brightness", "Parlaklık"),
-            [nameof(AspectRatio)] = ("Aspect ratio", "Ekran oranı"),
-            [nameof(AspectRatioHint)] = ("The shape of Doom's picture. On a screen of another shape, the rest is left black.",
-                "Doom görüntüsünün şekli. Ekranın şekli farklıysa kalan kısım siyah kalır."),
-            [nameof(AspectFill)] = ("Fill the screen", "Ekranı doldur"),
-            [nameof(AspectClassic)] = ("Classic (4:3)", "Klasik (4:3)"),
-            [nameof(AspectSquarePixels)] = ("Square pixels (16:10)", "Kare pikseller (16:10)"),
-            [nameof(AspectWide)] = ("Wide (16:9)", "Geniş (16:9)"),
-            [nameof(BrightnessHint)] = ("Doom's gamma correction, as its F11 key: 0 is the original picture, 10 the brightest.",
-                "Doom'un gama düzeltmesi, F11 tuşu gibi: 0 orijinal görüntü, 10 en parlak."),
-            [nameof(MouseSensitivityHint)] = ("How fast the mouse turns in Doom. 1 is Doom's own speed.",
-                "Mouse'un Doom'da ne kadar hızlı döndürdüğü. 1, Doom'un kendi hızı."),
-            [nameof(DownloadFreedoom)] = ("Download Freedoom", "Freedoom'u indir"),
-            [nameof(DownloadFreedoomTooltip)] = ("Free Doom game data, version {0}, about 24 MB.", "Ücretsiz Doom oyun dosyası, sürüm {0}, yaklaşık 24 MB."),
-            [nameof(OpenFolderTooltip)] = ("You can put the doom.wad or doom2.wad of your own Doom (Steam, GOG) here.",
-                "Sahip olduğun Doom'un (Steam, GOG) doom.wad veya doom2.wad dosyasını buraya koyabilirsin."),
-            [nameof(NoteDownloading)] = ("Downloading Freedoom (see the notifications)...", "Freedoom indiriliyor (bildirimlere bak)..."),
-            [nameof(NoteNoGameData)] = (
-                "doosu! needs Doom game data to play. Download Freedoom below, or put the doom.wad or doom2.wad of your own Doom (Steam, GOG) in the doosu folder.",
-                "doosu! oynamak için Doom oyun dosyası gerekiyor. Aşağıdan Freedoom'u indir ya da sahip olduğun Doom'un (Steam, GOG) doom.wad veya doom2.wad dosyasını doosu klasörüne koy."),
-            [nameof(Hitsounds)] = ("Hitsounds", "Hitsound'lar"),
-            [nameof(HitsoundsHint)] = ("Plays the song's hitsounds, as if the map were played perfectly, whatever you do in Doom. Only with the beatmap's song as the music.",
-                "Doom'da ne yaparsan yap, şarkının hitsound'larını map kusursuz oynanıyormuş gibi çalar. Sadece müzik beatmap'in şarkısıyken."),
-            [nameof(SavedGames)] = ("Saved games ({0})", "Kayıtlı oyunlar ({0})"),
-            [nameof(SavedGamesHint)] = ("Click a slot to play in it, the pen to name it. Maps start its level from the start; finishing the level saves the next one, dying or leaving the map does not.",
-                "Oynamak için bir slota, ad vermek için kaleme tıkla. Map'ler slotun bölümünü baştan başlatır; bölümü bitirince sıradaki bölüm kaydedilir, ölünce ya da map'ten çıkınca kaydedilmez."),
-            [nameof(EmptySlot)] = ("Empty slot", "Boş slot"),
-            [nameof(EmptySlotDetail)] = ("A new game at {0}", "{0} bölümünden yeni oyun"),
-            [nameof(ChooseSlot)] = ("Play in this slot", "Bu slotta oyna"),
-            [nameof(ChosenSlot)] = ("Maps play in this slot", "Map'ler bu slotta oynanıyor"),
-            ["Hours"] = ("{0}h {1}m", "{0} sa {1} dk"),
-            ["Minutes"] = ("{0}m", "{0} dk"),
-            ["UnderAMinute"] = ("under 1m", "1 dk'dan az"),
-            [nameof(Rename)] = ("Rename", "Yeniden adlandır"),
-            [nameof(GameData)] = ("Game data", "Oyun dosyası"),
-            [nameof(GameDataHint)] = ("Which Doom game data (.wad) in the doosu folder to play. Each has its own saved games.",
-                "doosu klasöründeki hangi Doom oyun dosyasıyla (.wad) oynanacağı. Her birinin kendi kayıtlı oyunları var."),
-            [nameof(NoteOnlyOneGameData)] = ("{0} is the only game data in the doosu folder. Put another one there (such as the doom2.wad of your own Doom) to choose between them.",
-                "doosu klasöründe tek oyun dosyası var: {0}. Başka birini de oraya koyarsan (ör. sahip olduğun Doom'un doom2.wad dosyası) aralarından seçebilirsin."),
-            [nameof(NoteCannotRead)] = ("doosu! cannot read its folder or game data: {0}", "doosu! klasörünü ya da oyun dosyasını okuyamıyor: {0}"),
-            [nameof(DeleteSave)] = ("Delete this saved game", "Bu kaydı sil"),
-            [nameof(DeleteSaveHeader)] = ("Delete the saved game?", "Kayıt silinsin mi?"),
-            [nameof(DeleteSaveBody)] = ("Slot {0} ({1}) of {2} will be deleted, and it will start a new game. This cannot be undone.",
-                "{2} için {0}. slot ({1}) silinecek ve yeni bir oyunla başlayacak. Bu işlem geri alınamaz."),
+            foreach (string name in assembly.GetManifestResourceNames().Where(n => n.StartsWith(resource_prefix, StringComparison.Ordinal) && n.EndsWith(".json", StringComparison.Ordinal)))
+            {
+                using var stream = assembly.GetManifestResourceStream(name)!;
+                string language = name[resource_prefix.Length..^".json".Length];
+                all[language] = JsonSerializer.Deserialize<Dictionary<string, string>>(stream) ?? new Dictionary<string, string>();
+            }
 
-            [nameof(Kills)] = ("Kills", "Öldürülen"),
-            [nameof(Items)] = ("Items", "Eşya"),
-            [nameof(Secrets)] = ("Secrets", "Gizli bölge"),
-            [nameof(LevelTally)] = ("Level tally", "Bölüm sonucu"),
-            [nameof(Level)] = ("Level", "Bölüm"),
-            [nameof(Time)] = ("Time", "Süre"),
-            [nameof(Par)] = ("Par", "Par süresi"),
-            [nameof(DoomSkill)] = ("Doom skill", "Doom zorluğu"),
-            [nameof(DoomSkillDescription)] = ("Doom skill: the map's star rating picks the skill Doom plays on.", "Doom zorluğu: haritanın yıldızı Doom'un hangi zorlukta oynanacağını belirler."),
-            [nameof(NextLevelDescription)] = ("Level: the one the chosen save slot plays next, on any map.", "Bölüm: seçili kayıt slotunun sıradaki bölümü; hangi haritayı seçersen seç bu bölüm oynanır."),
-            [nameof(ReportBug)] = ("Report a bug", "Hata bildir"),
-            [nameof(ReportBugTooltip)] = ("Opens a new issue on GitHub, with your osu! and doosu! versions already filled in.",
-                "GitHub'da yeni bir hata kaydı açar; osu! ve doosu! sürümlerin hazır yazılı gelir."),
-            [nameof(GiveFeedback)] = ("Give feedback or an idea", "Geri bildirim ya da öneri gönder"),
-            [nameof(GiveFeedbackTooltip)] = ("Opens a new issue on GitHub for what you think of doosu! or what it could have.",
-                "doosu! hakkında düşündüklerin ya da eklenebilecekler için GitHub'da yeni bir kayıt açar."),
-            [nameof(StarNote)] = ("If you like doosu!, you can support it with a star on GitHub. ⭐",
-                "doosu!'yu beğendiyseniz GitHub'da yıldız vererek destek olabilirsiniz. ⭐"),
-            [nameof(OpenGitHub)] = ("doosu! on GitHub →", "GitHub'da doosu! →"),
-            [nameof(SectionGame)] = ("Game", "Oyun"),
-            [nameof(SectionSound)] = ("Sound", "Ses"),
-            [nameof(SectionControls)] = ("Controls and display", "Kontrol ve görüntü"),
-            [nameof(SectionSupport)] = ("Support", "Destek"),
-            [nameof(StoryContinue)] = ("Fire or use to go on", "Devam etmek için ateş et ya da kullan"),
-            [nameof(BestAccuracy)] = ("Best accuracy", "En iyi doğruluk"),
-            [nameof(BestTime)] = ("Best time", "En iyi süre"),
-            [nameof(FirstFinish)] = ("First finish", "İlk bitiriş"),
-            [nameof(NewBest)] = ("New best!", "Yeni rekor!"),
-            [nameof(Was)] = ("was", "önceki"),
-
-            [nameof(DialogHeader)] = ("doosu! comes with Freedoom", "doosu! Freedoom ile gelir"),
-            [nameof(DialogBody)] = (
-                "To be played, Doom needs a game data file (a .wad) with its levels, monsters and sounds. "
-                + "doosu! uses Freedoom by default: free, open-source game data made by the Doom community. "
-                + "It is downloading now (about 24 MB, see the notifications), and you can play once it is done.\n\n"
-                + "If you own Doom on Steam or GOG, you can put the doom.wad or doom2.wad from its game folder in the doosu folder instead, and doosu! will use it.",
-                "Doom'un oynanabilmesi için bölümlerini, canavarlarını ve seslerini içeren bir oyun dosyası (.wad) gerekir. "
-                + "doosu! varsayılan olarak Freedoom'u kullanır: Doom topluluğunun yaptığı ücretsiz ve açık kaynak bir oyun dosyası. "
-                + "Şu an indiriliyor (yaklaşık 24 MB, bildirimlere bak), bitince oynayabilirsin.\n\n"
-                + "Doom'a Steam ya da GOG'dan sahipsen, oyun klasöründeki doom.wad veya doom2.wad dosyasını doosu klasörüne koyabilirsin, doosu! onu kullanır."),
-            [nameof(GotIt)] = ("Got it", "Anladım"),
-            [nameof(LearnMore)] = ("Learn more", "Daha fazla bilgi"),
-            [nameof(OpenFolder)] = ("Open the doosu folder", "doosu klasörünü aç"),
-
-            [nameof(Downloading)] = ("Downloading Freedoom for doosu!...", "doosu! için Freedoom indiriliyor..."),
-            [nameof(DownloadDone)] = ("Freedoom is ready. Pick a map and play doosu!", "Freedoom hazır. Bir map seç ve doosu! oyna!"),
-            [nameof(DownloadFailed)] = ("Freedoom could not be downloaded: {0}", "Freedoom indirilemedi: {0}"),
-
-            [nameof(NoGameData)] = (
-                "No Doom game data found.\nDownload Freedoom under Settings > doosu!,\nor put the doom.wad or doom2.wad of your own Doom (Steam, GOG) in\n{0}",
-                "Doom oyun dosyası bulunamadı.\nFreedoom'u Ayarlar > doosu! altından indir\nya da sahip olduğun Doom'un (Steam, GOG) doom.wad veya doom2.wad dosyasını şuraya koy:\n{0}"),
-            [nameof(StillDownloading)] = ("Freedoom is downloading (see the notifications).\nPlay again once it is done.",
-                "Freedoom indiriliyor (bildirimlere bak).\nBitince tekrar oyna."),
-            [nameof(DoomCouldNotStart)] = ("Doom could not start:\n{0}", "Doom başlatılamadı:\n{0}"),
-            [nameof(DoomStopped)] = ("Doom stopped:\n{0}", "Doom durdu:\n{0}"),
-        };
+            return all;
+        }
 
         /// <summary>Every text's key, for tests.</summary>
-        public static IEnumerable<string> Keys => texts.Keys;
+        public static IEnumerable<string> Keys => languages.Value[ENGLISH].Keys;
 
-        /// <summary>Whether a culture name (such as "tr" or "tr-TR") is Turkish.</summary>
-        public static bool IsTurkish(string? culture) =>
-            culture != null && (culture.Equals("tr", StringComparison.OrdinalIgnoreCase) || culture.StartsWith("tr-", StringComparison.OrdinalIgnoreCase));
+        /// <summary>The languages doosu! has texts in, by osu!'s language code (such as "de", "pt-br", "zh-hant").</summary>
+        public static IEnumerable<string> Languages => languages.Value.Keys;
 
-        /// <summary>The text for <paramref name="key"/>: Turkish for a Turkish culture, otherwise English.</summary>
+        /// <summary>
+        /// The language file for a culture name such as "pt-BR" or "de-DE": the culture itself if there is one, otherwise
+        /// its language ("de"), otherwise English.
+        /// </summary>
+        public static string LanguageFor(string? culture)
+        {
+            if (string.IsNullOrEmpty(culture))
+                return ENGLISH;
+
+            var all = languages.Value;
+            string name = culture.ToLowerInvariant();
+
+            // Other names .NET may give the same languages osu! offers.
+            name = name switch
+            {
+                "zh-tw" or "zh-hk" or "zh-mo" => "zh-hant",
+                "zh-cn" or "zh-sg" or "zh-hans" => "zh",
+                "nb" or "nb-no" or "nn" or "nn-no" => "no",
+                _ => name,
+            };
+
+            if (all.ContainsKey(name))
+                return name;
+
+            int dash = name.IndexOf('-');
+            string baseName = dash < 0 ? name : name[..dash];
+
+            if (all.ContainsKey(baseName))
+                return baseName;
+
+            // Such as "hr" for "hr-hr", the only file of that language.
+            return all.Keys.FirstOrDefault(k => k.StartsWith(baseName + "-", StringComparison.Ordinal)) ?? ENGLISH;
+        }
+
+        /// <summary>How dates are written in osu!'s language (month names included), or invariantly if .NET does not know it.</summary>
+        public static CultureInfo DateCulture(string? culture)
+        {
+            if (string.IsNullOrEmpty(culture))
+                return CultureInfo.InvariantCulture;
+
+            try
+            {
+                return CultureInfo.GetCultureInfo(culture);
+            }
+            catch (CultureNotFoundException)
+            {
+                return CultureInfo.InvariantCulture;
+            }
+        }
+
+        /// <summary>The text for <paramref name="key"/> in osu!'s language (<paramref name="culture"/>), or in English if it has none.</summary>
         public static string Translate(string key, string? culture, params object[] args)
         {
-            var (english, turkish) = texts[key];
-            string format = IsTurkish(culture) ? turkish : english;
+            var all = languages.Value;
+
+            if (!all[LanguageFor(culture)].TryGetValue(key, out string? format))
+                format = all[ENGLISH][key];
 
             return args.Length == 0 ? format : string.Format(CultureInfo.InvariantCulture, format, args);
         }
@@ -311,7 +260,7 @@ namespace osu.Game.Rulesets.Doosu.Localisation
         }
 
         public static string Format(DateTimeOffset date, string? culture) =>
-            date.ToLocalTime().ToString("d MMM yyyy, HH:mm", DoosuStrings.IsTurkish(culture) ? new CultureInfo("tr-TR") : CultureInfo.InvariantCulture);
+            date.ToLocalTime().ToString("d MMM yyyy, HH:mm", DoosuStrings.DateCulture(culture));
 
         public string GetLocalised(LocalisationParameters parameters) => Format(Date, parameters.Store?.EffectiveCulture.Name);
 

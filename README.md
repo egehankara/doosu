@@ -65,7 +65,7 @@ They can all be changed in osu!'s settings, under the doosu! key bindings. Mouse
 
 ## Languages
 
-doosu! is in Turkish when osu! is set to Turkish, and in English otherwise. Doom's own messages and menus come from the game data and are in English.
+doosu! speaks every language osu! offers, following osu!'s own language setting. Doom's own messages and menus come from the game data and are in English. Spotted a translation that reads wrong? [Open an issue](https://github.com/egehankara/doosu/issues/new/choose) and it will be fixed.
 
 ## Install
 

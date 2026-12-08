@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Egehan Kara. Licensed under the GNU General Public License, version 2 or later.
 // See the LICENCE file in the repository root for full licence text.
 
+using System.Linq;
 using NUnit.Framework;
 using osu.Framework.Extensions;
 using osu.Game.Rulesets.Doosu.Configuration;
@@ -16,25 +17,52 @@ namespace osu.Game.Rulesets.Doosu.Tests
         public void TestTurkishForTurkish(string culture) =>
             Assert.That(DoosuStrings.Translate("GotIt", culture), Is.EqualTo("Anladım"));
 
-        [TestCase("en")]
-        [TestCase("de")]
-        [TestCase("ja")]
-        [TestCase("pt-BR")]
-        [TestCase("")]
-        [TestCase(null)]
-        public void TestEnglishForEveryOtherLanguage(string? culture) =>
-            Assert.That(DoosuStrings.Translate("GotIt", culture), Is.EqualTo("Got it"));
+        [TestCase("pt-BR", "pt-br")]
+        [TestCase("de-DE", "de")]
+        [TestCase("zh-TW", "zh-hant")]
+        [TestCase("zh-Hant", "zh-hant")]
+        [TestCase("zh-CN", "zh")]
+        [TestCase("hr", "hr-hr")]
+        [TestCase("nb-NO", "no")]
+        [TestCase("es-419", "es-419")]
+        [TestCase("xx-YY", "en")]
+        [TestCase("", "en")]
+        [TestCase(null, "en")]
+        public void TestTheLanguageForACulture(string? culture, string language) =>
+            Assert.That(DoosuStrings.LanguageFor(culture), Is.EqualTo(language));
+
+        /// <summary>osu!'s languages (its Language enum, as culture codes): doosu! has every one.</summary>
+        private static readonly string[] osu_languages =
+        {
+            "en", "be", "bg", "ca", "cs", "da", "de", "el", "es", "es-419", "fi", "fil", "fr", "hr-hr", "hu", "id", "it", "ja", "ko",
+            "lt", "lv-lv", "ms-my", "nl", "no", "pl", "pt", "pt-br", "ro", "ru", "sk", "sl", "sr", "sv", "th", "tr", "uk", "vi", "zh",
+            "zh-hant",
+        };
 
         [Test]
-        public void TestEveryTextHasTwoLanguages()
+        public void TestEveryOsuLanguageIsThere()
         {
-            foreach (string key in DoosuStrings.Keys)
-            {
-                string english = DoosuStrings.Translate(key, "en", "x", "y", "z");
-                string turkish = DoosuStrings.Translate(key, "tr", "x", "y", "z");
+            Assert.That(DoosuStrings.Languages, Is.EquivalentTo(osu_languages));
 
-                Assert.That(english, Is.Not.Empty, key);
-                Assert.That(turkish, Is.Not.EqualTo(english), $"{key} is not translated");
+            foreach (var language in System.Enum.GetValues<osu.Game.Localisation.Language>())
+                Assert.That(DoosuStrings.LanguageFor(language.ToString().Replace('_', '-')), Is.Not.EqualTo("en").Or.EqualTo(language.ToString()), language.ToString());
+        }
+
+        [Test]
+        public void TestEveryLanguageHasEveryTextWithItsPlaceholders()
+        {
+            var placeholder = new System.Text.RegularExpressions.Regex(@"\{\d+\}");
+
+            foreach (string language in osu_languages)
+            {
+                foreach (string key in DoosuStrings.Keys)
+                {
+                    string english = DoosuStrings.Translate(key, "en");
+                    string text = DoosuStrings.Translate(key, language);
+
+                    Assert.That(text, Is.Not.Empty, $"{language} {key}");
+                    Assert.That(placeholder.Matches(text).Select(m => m.Value).OrderBy(v => v), Is.EqualTo(placeholder.Matches(english).Select(m => m.Value).OrderBy(v => v)), $"{language} {key}");
+                }
             }
         }
 

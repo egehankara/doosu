@@ -34,6 +34,12 @@ namespace osu.Game.Rulesets.Doosu.Tests
             AddUntilStep("Turkish", () => text.Current.Value, () => Is.EqualTo("Anladım"));
 
             AddStep("switch osu! to German", () => frameworkConfig.SetValue(FrameworkSetting.Locale, "de"));
+            AddUntilStep("German", () => text.Current.Value, () => Is.EqualTo("Verstanden"));
+
+            AddStep("switch osu! to Japanese", () => frameworkConfig.SetValue(FrameworkSetting.Locale, "ja"));
+            AddUntilStep("Japanese", () => text.Current.Value, () => Is.EqualTo("OK"));
+
+            AddStep("switch osu! to English", () => frameworkConfig.SetValue(FrameworkSetting.Locale, "en"));
             AddUntilStep("English again", () => text.Current.Value, () => Is.EqualTo("Got it"));
 
             AddStep("put the language back", () => frameworkConfig.SetValue(FrameworkSetting.Locale, originalLocale));

@@ -14,6 +14,8 @@
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="Resources\**" />
+    <!-- Every language's texts, named by osu!'s language code (osu.Game.Rulesets.Doosu.Localisation.Translations.pt-br.json). -->
+    <EmbeddedResource Include="Localisation\Translations\*.json" LogicalName="osu.Game.Rulesets.Doosu.Localisation.Translations.%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="osu.Game.Rulesets.Doosu.Tests" />
