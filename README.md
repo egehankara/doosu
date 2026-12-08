@@ -12,13 +12,17 @@ Pick any beatmap, switch to doosu! and play: the map is a Doom level, and the so
 - **The game goes on from map to map.** When you finish a level, the game is saved: the next map goes on from the next level, with the weapons, ammo, health and armour you had, as Doom carries them over.
 - **Your health is Doom's,** shown on its status bar (osu!'s own health bar is hidden). Die and you fail the map; trying again starts the level over as you entered it. Leaving a map halfway saves nothing either: the level starts again next time.
 - **The song's hitsounds play** as if the map were played perfectly, whatever you do in Doom (this can be switched off).
+- **The star rating is Doom's skill.** The beatmap's own star rating picks it, along osu!'s difficulty names: Easy is *I'm Too Young to Die*, Normal *Hey, Not Too Rough*, Hard *Hurt Me Plenty*, Insane and Expert *Ultra-Violence*, and Expert+ (6.5 stars and up) *Nightmare!*. In doosu!, a map's star rating shows the skill's number (1 to 5), and song select's details show its name and the level your save slot plays next.
+- **An episode's end tells its story** before the results, as Doom does: fire or use writes the text out, and once more goes on.
 - **You hear Doom's sound effects** (at osu!'s effect volume) over the beatmap's song, which takes the place of Doom's music. If you would rather hear Doom's own music, pick it under Settings > Gameplay > doosu! > Music: the song is then silent, and the map still lasts until you reach the level's exit.
 
 ## The score is Doom's tally
 
 ![osu!'s results screen with a doosu! score: kills, items and secrets, and the level's tally](docs/results.png)
 
-Kills, items and secrets take the place of osu!'s hit results, live while you play. Their average is your accuracy and your rank: SS for 100% of all three, as Doom players chase. The results' statistics show the level, your time and its par time. Doom's own tally screen is left out: osu!'s results take its place.
+Kills, items and secrets take the place of osu!'s hit results, live while you play. Their average is your accuracy and your rank: SS for 100% of all three, as Doom players chase. The results' statistics show the level, the skill, your time and its par time.
+
+**Personal bests** are kept for each level and skill: your best accuracy and your fastest time, each on its own. The statistics show them, and mark a new best. Doom's own tally screen is left out: osu!'s results take its place.
 
 ## Saved games
 
@@ -33,7 +37,7 @@ There are six save slots, as in Doom's own Save menu, each a game of its own. Un
 
 An empty slot starts a new game at the first level. Each game data file has its own six slots.
 
-The same page holds the game data, the music, the hitsounds and the mouse speed.
+The same page holds the game data, the music, the hitsounds, the mouse speed, Doom's view size and brightness, and the aspect ratio (fill the screen, 4:3 as Doom looked in its day, 16:10 square pixels, or 16:9).
 
 <br clear="right">
 
@@ -71,11 +75,15 @@ cd doosu
 ./install.sh
 ```
 
-Then restart osu!lazer. Requires the .NET 10 SDK.
+Then restart osu!lazer. Requires the .NET 10 SDK; `install.sh` is for Linux (it copies the built ruleset into `~/.local/share/osu/rulesets`).
+
+## Feedback
+
+Found a bug, or have an idea? The settings' Support group has buttons that open a GitHub issue with your versions already filled in, or [open one here](https://github.com/egehankara/doosu/issues/new/choose). If you like doosu!, a star helps.
 
 ## Not there yet
 
-- Picking the level and skill
+- Picking the level to play
 
 ## Licence
 
