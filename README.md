@@ -71,7 +71,16 @@ doosu! speaks every language osu! offers, following osu!'s own language setting.
 
 ## Install
 
-Download `osu.Game.Rulesets.Doosu.dll` from the [latest release](https://github.com/egehankara/doosu/releases/latest) and put it in the `rulesets` folder inside osu!'s data folder (make the folder if it is not there yet; osu!'s settings have a button that opens the data folder; on Linux it is `~/.local/share/osu`). Then restart osu!lazer. doosu! is made and tested on Linux.
+1. Download **`osu.Game.Rulesets.Doosu.dll`** from the [latest release](https://github.com/egehankara/doosu/releases/latest).
+2. Open osu!'s folder: in osu!, go to **Settings > General** and click **Open osu! folder**. (Or open it yourself: `~/.local/share/osu` on Linux, `%AppData%\osu` on Windows, `~/Library/Application Support/osu` on macOS.)
+3. Open the **`rulesets`** folder in it. If there is none, make one with that name.
+4. Put the downloaded `.dll` file in `rulesets`.
+5. Close osu! and start it again. doosu! is now in the ruleset list at the top, with the skull icon.
+6. Pick doosu!, then any beatmap, and play. The first time, doosu! downloads Freedoom (about 24 MB) by itself; wait for its notification to say it is ready.
+
+To update, put the new `.dll` in place of the old one. To remove doosu!, delete the `.dll`; your saved games stay in the `doosu` folder.
+
+doosu! is made and tested on Linux.
 
 To build it yourself instead:
 
@@ -81,7 +90,7 @@ cd doosu
 ./install.sh
 ```
 
-Then restart osu!lazer. Requires the .NET 10 SDK; `install.sh` is for Linux (it copies the built ruleset into `~/.local/share/osu/rulesets`). To remove doosu!, delete `osu.Game.Rulesets.Doosu.dll` from that folder; your saved games stay in the `doosu` folder.
+Then restart osu!lazer. Requires the .NET 10 SDK; `install.sh` is for Linux (it copies the built ruleset into `~/.local/share/osu/rulesets`).
 
 ## Feedback
 
