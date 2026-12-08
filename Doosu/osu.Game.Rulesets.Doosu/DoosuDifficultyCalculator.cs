@@ -8,12 +8,14 @@ using osu.Game.Beatmaps;
 using osu.Game.Rulesets.Difficulty;
 using osu.Game.Rulesets.Difficulty.Preprocessing;
 using osu.Game.Rulesets.Difficulty.Skills;
+using osu.Game.Rulesets.Doosu.Engine;
 using osu.Game.Rulesets.Mods;
 
 namespace osu.Game.Rulesets.Doosu
 {
     /// <summary>
-    /// How hard Doom is does not depend on the beatmap, so this shows the map's own rating, which keeps song select sorted.
+    /// A map's star rating is the Doom skill it plays on (1 to 5, see <see cref="DoomSkill"/>), picked by the beatmap's own
+    /// star rating: song select shows, sorts and filters by it.
     /// </summary>
     public class DoosuDifficultyCalculator : DifficultyCalculator
     {
@@ -26,7 +28,7 @@ namespace osu.Game.Rulesets.Doosu
         }
 
         protected override DifficultyAttributes CreateDifficultyAttributes(IBeatmap beatmap, Mod[] mods, Skill[] skills) =>
-            new DifficultyAttributes(mods, Math.Max(0, workingBeatmap.BeatmapInfo.StarRating)) { MaxCombo = beatmap.HitObjects.Count };
+            new DifficultyAttributes(mods, DoomSkill.ForStars(workingBeatmap.BeatmapInfo.StarRating)) { MaxCombo = beatmap.HitObjects.Count };
 
         protected override IEnumerable<DifficultyHitObject> CreateDifficultyHitObjects(IBeatmap beatmap, Mod[] mods) =>
             Enumerable.Empty<DifficultyHitObject>();

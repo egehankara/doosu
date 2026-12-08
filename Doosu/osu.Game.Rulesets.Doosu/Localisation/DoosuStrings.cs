@@ -43,6 +43,15 @@ namespace osu.Game.Rulesets.Doosu.Localisation
         public static LocalisableString MusicDoom => get(nameof(MusicDoom));
         public static LocalisableString MouseSensitivity => get(nameof(MouseSensitivity));
         public static LocalisableString MouseSensitivityHint => get(nameof(MouseSensitivityHint));
+        public static LocalisableString ViewSize => get(nameof(ViewSize));
+        public static LocalisableString ViewSizeHint => get(nameof(ViewSizeHint));
+        public static LocalisableString Brightness => get(nameof(Brightness));
+        public static LocalisableString AspectRatio => get(nameof(AspectRatio));
+        public static LocalisableString AspectRatioHint => get(nameof(AspectRatioHint));
+        public static LocalisableString AspectFill => get(nameof(AspectFill));
+        public static LocalisableString AspectClassic => get(nameof(AspectClassic));
+        public static LocalisableString AspectSquarePixels => get(nameof(AspectSquarePixels));
+        public static LocalisableString BrightnessHint => get(nameof(BrightnessHint));
         public static LocalisableString DownloadFreedoom => get(nameof(DownloadFreedoom));
         public static LocalisableString DownloadFreedoomTooltip(string version) => get(nameof(DownloadFreedoomTooltip), version);
         public static LocalisableString OpenFolderTooltip => get(nameof(OpenFolderTooltip));
@@ -75,6 +84,15 @@ namespace osu.Game.Rulesets.Doosu.Localisation
         public static LocalisableString Level => get(nameof(Level));
         public static LocalisableString Time => get(nameof(Time));
         public static LocalisableString Par => get(nameof(Par));
+        public static LocalisableString DoomSkill => get(nameof(DoomSkill));
+        public static LocalisableString DoomSkillDescription => get(nameof(DoomSkillDescription));
+        public static LocalisableString NextLevelDescription => get(nameof(NextLevelDescription));
+        public static LocalisableString StoryContinue => get(nameof(StoryContinue));
+        public static LocalisableString BestAccuracy => get(nameof(BestAccuracy));
+        public static LocalisableString BestTime => get(nameof(BestTime));
+        public static LocalisableString FirstFinish => get(nameof(FirstFinish));
+        public static LocalisableString NewBest => get(nameof(NewBest));
+        public static LocalisableString Was => get(nameof(Was));
 
         // The dialog when doosu! is picked without game data
         public static LocalisableString DialogHeader => get(nameof(DialogHeader));
@@ -116,6 +134,18 @@ namespace osu.Game.Rulesets.Doosu.Localisation
             [nameof(MusicBeatmapSong)] = ("The beatmap's song", "Beatmap'in şarkısı"),
             [nameof(MusicDoom)] = ("Doom's music", "Doom'un müziği"),
             [nameof(MouseSensitivity)] = ("Mouse sensitivity", "Mouse hassasiyeti"),
+            [nameof(ViewSize)] = ("View size", "Görüş alanı boyutu"),
+            [nameof(ViewSizeHint)] = ("As Doom's - and + keys: up to 7 a smaller view with a border, 8 the whole screen with the status bar, 9 the whole screen without it.",
+                "Doom'daki - ve + tuşları gibi: 7'ye kadar kenarlıklı daha küçük bir görüntü, 8 durum çubuğuyla tam ekran, 9 durum çubuğu olmadan tam ekran."),
+            [nameof(Brightness)] = ("Brightness", "Parlaklık"),
+            [nameof(AspectRatio)] = ("Aspect ratio", "Ekran oranı"),
+            [nameof(AspectRatioHint)] = ("The shape of Doom's picture. Classic and square pixels leave black bars at the sides on a wide screen.",
+                "Doom görüntüsünün şekli. Klasik ve kare piksellerde geniş ekranlarda kenarlarda siyah boşluk kalır."),
+            [nameof(AspectFill)] = ("Fill the screen", "Ekranı doldur"),
+            [nameof(AspectClassic)] = ("Classic (4:3)", "Klasik (4:3)"),
+            [nameof(AspectSquarePixels)] = ("Square pixels (16:10)", "Kare pikseller (16:10)"),
+            [nameof(BrightnessHint)] = ("Doom's gamma correction, as its F11 key: 0 is the original picture, 10 the brightest.",
+                "Doom'un gama düzeltmesi, F11 tuşu gibi: 0 orijinal görüntü, 10 en parlak."),
             [nameof(MouseSensitivityHint)] = ("How fast the mouse turns in Doom. 1 is Doom's own speed.",
                 "Mouse'un Doom'da ne kadar hızlı döndürdüğü. 1, Doom'un kendi hızı."),
             [nameof(DownloadFreedoom)] = ("Download Freedoom", "Freedoom'u indir"),
@@ -158,6 +188,15 @@ namespace osu.Game.Rulesets.Doosu.Localisation
             [nameof(Level)] = ("Level", "Bölüm"),
             [nameof(Time)] = ("Time", "Süre"),
             [nameof(Par)] = ("Par", "Par süresi"),
+            [nameof(DoomSkill)] = ("Doom skill", "Doom zorluğu"),
+            [nameof(DoomSkillDescription)] = ("Doom skill: the map's star rating picks the skill Doom plays on.", "Doom zorluğu: haritanın yıldızı Doom'un hangi zorlukta oynanacağını belirler."),
+            [nameof(NextLevelDescription)] = ("Level: the one the chosen save slot plays next, on any map.", "Bölüm: seçili kayıt slotunun sıradaki bölümü; hangi haritayı seçersen seç bu bölüm oynanır."),
+            [nameof(StoryContinue)] = ("Fire or use to go on", "Devam etmek için ateş et ya da kullan"),
+            [nameof(BestAccuracy)] = ("Best accuracy", "En iyi doğruluk"),
+            [nameof(BestTime)] = ("Best time", "En iyi süre"),
+            [nameof(FirstFinish)] = ("First finish", "İlk bitiriş"),
+            [nameof(NewBest)] = ("New best!", "Yeni rekor!"),
+            [nameof(Was)] = ("was", "önceki"),
 
             [nameof(DialogHeader)] = ("doosu! comes with Freedoom", "doosu! Freedoom ile gelir"),
             [nameof(DialogBody)] = (

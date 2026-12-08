@@ -90,6 +90,16 @@ namespace osu.Game.Rulesets.Doosu.UI
         /// <summary>The IWAD being played, whose save this map starts from and writes.</summary>
         private string? iwadPath;
 
+        /// <summary>The Doom skill (1 to 5) this map plays on.</summary>
+        private int skill = DoomSkill.DEFAULT;
+
+        private bool skillShown;
+
+        /// <summary>Whether Doom is showing the story text that follows the level just finished (an episode's end).</summary>
+        public bool StoryShowing { get; private set; }
+
+        private Drawable? storyHint;
+
         private bool isDoom2;
 
         /// <summary>What the player carries into the level, given once the level has loaded.</summary>
@@ -143,6 +153,15 @@ namespace osu.Game.Rulesets.Doosu.UI
 
         private readonly BindableDouble mouseSensitivity = new BindableDouble(1);
 
+        private readonly BindableInt viewSize = new BindableInt(7);
+
+        private readonly BindableInt brightness = new BindableInt(2);
+
+        private readonly Bindable<DoosuAspectRatio> aspectRatio = new Bindable<DoosuAspectRatio>();
+
+        /// <summary>Doom's picture on screen.</summary>
+        private Sprite? picture;
+
         /// <summary>The input manager at the top of the game, which holds the real mouse position.</summary>
         private UserInputManager? userInputManager;
 
@@ -180,7 +199,7 @@ namespace osu.Game.Rulesets.Doosu.UI
 
             try
             {
-                // The level the chosen slot is in, or a new game's first. On "Hurt me plenty", the default skill.
+                // The level the chosen slot is in, or a new game's first, on the skill the beatmap's star rating picks.
                 slot = Math.Clamp(config?.Get<int>(DoosuRulesetSetting.SaveSlot) ?? 1, 1, DoomSave.SLOT_COUNT);
                 var save = DoomSave.Load(storage, iwadPath, slot);
 
@@ -199,8 +218,10 @@ namespace osu.Game.Rulesets.Doosu.UI
                 playTimeBefore = save.PlayTimeSeconds;
                 inventoryToGive = save.Inventory;
                 LevelName = save.LevelName(isDoom2);
+                skill = DoomSkill.ForStars(beatmap.Value.BeatmapInfo.StarRating);
+                Logger.Log($"doosu plays on skill {skill} ({DoomSkill.Name(skill)})");
 
-                var args = new CommandLineArgs(new[] { "-iwad", iwadPath, "-skill", "3" }.Concat(save.WarpArguments(isDoom2)).ToArray());
+                var args = new CommandLineArgs(new[] { "-iwad", iwadPath, "-skill", skill.ToString() }.Concat(save.WarpArguments(isDoom2)).ToArray());
                 var doomConfig = new Config();
 
                 content = new GameContent(args);
@@ -226,8 +247,10 @@ namespace osu.Game.Rulesets.Doosu.UI
 
             texture = renderer.CreateTexture(video.Width, video.Height, true, TextureFilteringMode.Nearest);
 
-            InternalChild = new Sprite
+            InternalChild = picture = new Sprite
             {
+                Anchor = Anchor.Centre,
+                Origin = Anchor.Centre,
                 RelativeSizeAxes = Axes.Both,
                 Texture = texture,
             };
@@ -261,6 +284,31 @@ namespace osu.Game.Rulesets.Doosu.UI
 
             config?.BindWith(DoosuRulesetSetting.MouseSensitivity, mouseSensitivity);
             mouseSensitivity.BindValueChanged(s => input.Sensitivity = s.NewValue, true);
+
+            // Changed in the settings while playing (paused), they show at once.
+            config?.BindWith(DoosuRulesetSetting.ViewSize, viewSize);
+            config?.BindWith(DoosuRulesetSetting.Brightness, brightness);
+            config?.BindWith(DoosuRulesetSetting.AspectRatio, aspectRatio);
+            aspectRatio.BindValueChanged(a =>
+            {
+                if (picture == null)
+                    return;
+
+                picture.FillMode = a.NewValue == DoosuAspectRatio.Fill ? FillMode.Stretch : FillMode.Fit;
+                picture.FillAspectRatio = a.NewValue == DoosuAspectRatio.Classic ? 4f / 3 : 16f / 10;
+            }, true);
+            viewSize.BindValueChanged(v =>
+            {
+                if (video != null)
+                    video.WindowSize = Math.Clamp(v.NewValue, 0, video.MaxWindowSize);
+                redrawWhilePaused();
+            }, true);
+            brightness.BindValueChanged(b =>
+            {
+                if (video != null)
+                    video.GammaCorrectionLevel = Math.Clamp(b.NewValue, 0, video.MaxGammaCorrectionLevel);
+                redrawWhilePaused();
+            }, true);
 
             osuPlayer = this.FindClosestParent<OsuPlayer>();
             screenStack = osuPlayer?.FindClosestParent<ScreenStack>();
@@ -333,7 +381,9 @@ namespace osu.Game.Rulesets.Doosu.UI
             if (LevelFinished)
                 return;
 
-            updateMouse();
+            if (!StoryShowing)
+                updateMouse();
+
             // After failing, Doom's music stops as osu!'s own song does, and so do its sounds.
             music?.Update(gameplayClock?.IsPaused.Value == true || failed);
 
@@ -371,6 +421,9 @@ namespace osu.Game.Rulesets.Doosu.UI
                     if (LevelFinished)
                         return;
                 }
+
+                if (StoryShowing)
+                    updateStoryHint();
 
                 giveInventory();
                 reportHealth();
@@ -525,6 +578,13 @@ namespace osu.Game.Rulesets.Doosu.UI
         /// <summary>Gives the player what the save says they carry, once the level has loaded and they are in it.</summary>
         private void giveInventory()
         {
+            // As the level starts, Doom's message line says the skill it is played on.
+            if (!skillShown && doom!.State == DoomState.Game && doom.Game.State == GameState.Level)
+            {
+                skillShown = true;
+                doom.Game.World.ConsolePlayer.SendMessage(DoomSkill.Name(skill).ToUpperInvariant());
+            }
+
             if (inventoryToGive == null || doom!.State != DoomState.Game || doom.Game.State != GameState.Level)
                 return;
 
@@ -538,10 +598,8 @@ namespace osu.Game.Rulesets.Doosu.UI
         /// </summary>
         private void checkLevelFinished()
         {
-            if (LevelFinished || doom!.State != DoomState.Game || doom.Game.State == GameState.Level)
+            if (LevelFinished || StoryShowing || doom!.State != DoomState.Game || doom.Game.State == GameState.Level)
                 return;
-
-            LevelFinished = true;
 
             // Nothing more reaches Doom, so its tally screen is never pressed past into the next level. The mouse is the
             // player's again for osu!'s results (once they show, the map is no longer updated to give it back).
@@ -549,11 +607,9 @@ namespace osu.Game.Rulesets.Doosu.UI
             lastMousePosition = null;
             restoreRelativeMode();
 
-            // The level's tally, for osu!'s results; Doom's own tally screen and its music are left out.
+            // The level's tally, for osu!'s results; Doom's own tally screen is left out.
             reportTally();
-            music?.Silence();
-            sound?.StopAll();
-            InternalChild?.FadeColour(osuTK.Graphics.Color4.Gray, 1000, Easing.OutQuint);
+            recordBests();
 
             try
             {
@@ -568,6 +624,101 @@ namespace osu.Game.Rulesets.Doosu.UI
             {
                 Logger.Error(e, "doosu could not save the game");
             }
+
+            // An episode's end (or one of Doom II's breaks in the story): Doom tells the story before the results.
+            if (startStory())
+            {
+                StoryShowing = true;
+                Logger.Log("doosu shows the story text");
+                return;
+            }
+
+            finishLevel();
+        }
+
+        /// <summary>The map is over: osu!'s results come next, and Doom stops on its last picture.</summary>
+        private void finishLevel()
+        {
+            LevelFinished = true;
+            StoryShowing = false;
+            storyHint?.FadeOut(200);
+            music?.Silence();
+            sound?.StopAll();
+            picture?.FadeColour(osuTK.Graphics.Color4.Gray, 1000, Easing.OutQuint);
+        }
+
+        /// <summary>
+        /// Whether Doom goes on to a story text after the level just left. Doom goes there itself at an episode's end
+        /// (straight from the level); Doom II's texts come after its tally screen, which doosu! skips, so it is started here.
+        /// </summary>
+        private bool startStory()
+        {
+            var game = doom!.Game;
+
+            if (game.State == GameState.Finale)
+                return true;
+
+            if (game.State != GameState.Intermission || doom.Options.GameMode != GameMode.Commercial)
+                return false;
+
+            int map = doom.Options.Map;
+            bool secretExit = game.World?.SecretExit == true;
+
+            if (!(map is 6 or 11 or 20 or 30 || (map is 15 or 31 && secretExit)))
+                return false;
+
+            // As Doom II does when its tally screen is pressed past on these levels.
+            var startFinale = typeof(DoomGame).GetMethod("DoFinale", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+
+            if (startFinale == null)
+                return false;
+
+            startFinale.Invoke(game, null);
+            return game.State == GameState.Finale;
+        }
+
+        /// <summary>Whether the story text is still being written out, letter by letter.</summary>
+        private bool storyTyping
+        {
+            get
+            {
+                var finale = doom?.Game.Finale;
+                return finale != null && finale.Stage == 0 && finale.Count < finale.Text.Length * Finale.TextSpeed;
+            }
+        }
+
+        /// <summary>Fire or use while the story shows: the whole text at once, then (once it is all there) the results.</summary>
+        private void pressDuringStory()
+        {
+            if (!storyTyping)
+            {
+                finishLevel();
+                return;
+            }
+
+            // Doom on to where the text is written out (as fast as it can be, with no tic limit to wait for).
+            for (int i = 0; i < 10000 && storyTyping && doom!.Game.State == GameState.Finale; i++)
+                doom.Update();
+
+            drawnOnce = false;
+        }
+
+        /// <summary>Once the text is all there: how to go on, under Doom's picture.</summary>
+        private void updateStoryHint()
+        {
+            if (storyTyping || storyHint != null)
+                return;
+
+            AddInternal(storyHint = new OsuSpriteText
+            {
+                Anchor = Anchor.BottomCentre,
+                Origin = Anchor.BottomCentre,
+                Y = -20,
+                Text = DoosuStrings.StoryContinue,
+                Font = OsuFont.Default.With(size: 20),
+                Alpha = 0,
+            });
+            storyHint.FadeIn(500).Then().FadeTo(0.5f, 800).Then().FadeIn(800).Loop();
         }
 
         /// <summary>Where the game goes after the level just finished, or null if the whole game is done (start again).</summary>
@@ -598,6 +749,25 @@ namespace osu.Game.Rulesets.Doosu.UI
                 return null;
 
             return new DoomSave { Episode = nextEpisode, Map = 1 };
+        }
+
+        /// <summary>A paused Doom is not drawn again: draw it once more, for a setting that changes the picture.</summary>
+        private void redrawWhilePaused() => drawnOnce = false;
+
+        /// <summary>Counts the finished level towards its personal bests.</summary>
+        private void recordBests()
+        {
+            if (doom?.State != DoomState.Game || doom.Game.World == null || iwadPath == null)
+                return;
+
+            try
+            {
+                DoomBests.Record(storage, iwadPath, DoomTally.From(doom, isDoom2));
+            }
+            catch (Exception e)
+            {
+                Logger.Error(e, "doosu could not save its bests");
+            }
         }
 
         /// <summary>Doom's tally so far (kills, items, secrets, time) is the score osu! shows.</summary>
@@ -644,6 +814,13 @@ namespace osu.Game.Rulesets.Doosu.UI
             {
                 // Doom opens and closes its map on the key event itself, not from the held keys.
                 doom?.PostEvent(new DoomEvent(EventType.KeyDown, DoomKey.Tab));
+                return true;
+            }
+
+            if (StoryShowing)
+            {
+                if (e.Action is DoosuAction.Fire or DoosuAction.Use && !e.Repeat)
+                    pressDuringStory();
                 return true;
             }
 

@@ -105,6 +105,33 @@ namespace osu.Game.Rulesets.Doosu.Tests
         }
 
         [Test]
+        public void TestEpisodeEndShowsTheStoryFirst()
+        {
+            AddStep("slot 1 is at E1M8", () => new DoomSave { Episode = 1, Map = 8 }.Write(storage, wadPath, 1));
+            AddStep("play it", () => LoadPlayer());
+            waitForLevel(1, 8);
+
+            AddStep("reach the exit", () => doom.Game.World.ExitLevel());
+            AddUntilStep("the story shows", () => screen.StoryShowing);
+            AddAssert("not finished yet", () => !screen.LevelFinished && !Player.ScoreProcessor.HasCompleted.Value);
+            AddAssert("saved: the next episode, E2M1", () => DoomSave.Load(storage, wadPath, 1) is { Episode: 2, Map: 1 });
+
+            AddStep("fire: the whole text", () => press(DoosuAction.Fire));
+            AddAssert("the text is written out", () => doom.Game.Finale.Count >= doom.Game.Finale.Text.Length * Finale.TextSpeed);
+            AddAssert("still the story", () => screen.StoryShowing);
+
+            AddStep("use: on to the results", () => press(DoosuAction.Use));
+            AddUntilStep("level finished", () => screen.LevelFinished);
+            AddUntilStep("map completed", () => Player.ScoreProcessor.HasCompleted.Value);
+        }
+
+        private void press(DoosuAction action)
+        {
+            var e = new osu.Framework.Input.Events.KeyBindingPressEvent<DoosuAction>(new osu.Framework.Input.States.InputState(), action);
+            screen.OnPressed(e);
+        }
+
+        [Test]
         public void TestTheScoreIsDoomsTally()
         {
             waitForLevel(1, 1);

@@ -156,6 +156,26 @@ namespace osu.Game.Rulesets.Doosu.Configuration
                     Current = config.GetBindable<double>(DoosuRulesetSetting.MouseSensitivity),
                     KeyboardStep = 0.05f,
                 }),
+                new SettingsItemV2(new FormSliderBar<int>
+                {
+                    Caption = DoosuStrings.ViewSize,
+                    HintText = DoosuStrings.ViewSizeHint,
+                    Current = config.GetBindable<int>(DoosuRulesetSetting.ViewSize),
+                    KeyboardStep = 1,
+                }),
+                new SettingsItemV2(new FormSliderBar<int>
+                {
+                    Caption = DoosuStrings.Brightness,
+                    HintText = DoosuStrings.BrightnessHint,
+                    Current = config.GetBindable<int>(DoosuRulesetSetting.Brightness),
+                    KeyboardStep = 1,
+                }),
+                new SettingsItemV2(new FormEnumDropdown<DoosuAspectRatio>
+                {
+                    Caption = DoosuStrings.AspectRatio,
+                    HintText = DoosuStrings.AspectRatioHint,
+                    Current = config.GetBindable<DoosuAspectRatio>(DoosuRulesetSetting.AspectRatio),
+                }),
             };
 
             foreach (var card in cards)

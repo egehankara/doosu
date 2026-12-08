@@ -13,10 +13,13 @@ namespace osu.Game.Rulesets.Doosu.Engine
     /// What Doom counts at the end of a level, on its tally screen: kills, items and secrets out of the level's total, and
     /// the time it took, against the level's par time. doosu! shows it as osu!'s score instead.
     /// </summary>
-    public readonly record struct DoomTally(int Episode, int Map, bool IsDoom2, int Kills, int TotalKills, int Items, int TotalItems, int Secrets, int TotalSecrets, int Tics)
+    public readonly record struct DoomTally(int Episode, int Map, bool IsDoom2, int Kills, int TotalKills, int Items, int TotalItems, int Secrets, int TotalSecrets, int Tics, int Skill = 0)
     {
         /// <summary>The level, such as "E1M2" or "MAP02".</summary>
         public string LevelName => IsDoom2 ? $"MAP{Map:00}" : $"E{Episode}M{Map}";
+
+        /// <summary>Where the level's personal bests are kept: each skill has its own.</summary>
+        public string BestsKey => $"{LevelName} skill {Skill}";
 
         public double KillsPart => part(Kills, TotalKills);
 
@@ -58,7 +61,7 @@ namespace osu.Game.Rulesets.Doosu.Engine
             var player = world.ConsolePlayer;
 
             return new DoomTally(doom.Options.Episode, doom.Options.Map, isDoom2,
-                player.KillCount, world.TotalKills, player.ItemCount, world.TotalItems, player.SecretCount, world.TotalSecrets, world.LevelTime);
+                player.KillCount, world.TotalKills, player.ItemCount, world.TotalItems, player.SecretCount, world.TotalSecrets, world.LevelTime, (int)doom.Options.Skill + 1);
         }
 
         // osu! keeps a score's numbers as counts of hit results: kills, items and secrets are counted as Great, Ok and Meh
@@ -68,6 +71,9 @@ namespace osu.Game.Rulesets.Doosu.Engine
         private const HitResult secrets_result = HitResult.Meh;
         private const HitResult tics_result = HitResult.IgnoreHit;
         private const HitResult level_result = HitResult.IgnoreMiss;
+
+        // The level result holds the skill too: 30102 is E1M2 on skill 3 (0 for scores from before skills).
+        private const int level_skill_factor = 10000;
 
         /// <summary>The hit results kills, items and secrets are counted as.</summary>
         public static readonly HitResult[] SHOWN_RESULTS = { kills_result, items_result, secrets_result };
@@ -87,7 +93,7 @@ namespace osu.Game.Rulesets.Doosu.Engine
                 [items_result] = Items,
                 [secrets_result] = Secrets,
                 [tics_result] = Tics,
-                [level_result] = IsDoom2 ? Map : Episode * 100 + Map,
+                [level_result] = Skill * level_skill_factor + (IsDoom2 ? Map : Episode * 100 + Map),
             };
             score.MaximumStatistics = new Dictionary<HitResult, int>
             {
@@ -111,13 +117,15 @@ namespace osu.Game.Rulesets.Doosu.Engine
 
             int get(Dictionary<HitResult, int> d, HitResult r) => d.TryGetValue(r, out int v) ? v : 0;
 
+            int skill = level / level_skill_factor;
+            level %= level_skill_factor;
             bool isDoom2 = level < 100;
 
             return new DoomTally(isDoom2 ? 1 : level / 100, isDoom2 ? level : level % 100, isDoom2,
                 get(score.Statistics, kills_result), get(score.MaximumStatistics, kills_result),
                 get(score.Statistics, items_result), get(score.MaximumStatistics, items_result),
                 get(score.Statistics, secrets_result), get(score.MaximumStatistics, secrets_result),
-                get(score.Statistics, tics_result));
+                get(score.Statistics, tics_result), skill);
         }
 
         /// <summary>osu!'s ranks, from the accuracy: SS for everything, S from 95%, A from 90%, B from 80%, C from 70%.</summary>

@@ -10,6 +10,8 @@ using osu.Framework.Graphics.Sprites;
 using osu.Framework.Logging;
 using osu.Framework.Platform;
 using osu.Game.Overlays;
+using osu.Game.Rulesets.Configuration;
+using osu.Game.Rulesets.Doosu.Configuration;
 using osu.Game.Rulesets.Doosu.Engine;
 
 namespace osu.Game.Rulesets.Doosu.UI
@@ -42,6 +44,9 @@ namespace osu.Game.Rulesets.Doosu.UI
         [Resolved]
         private GameHost host { get; set; } = null!;
 
+        [Resolved]
+        private IRulesetConfigCache? configCache { get; set; }
+
         public DoosuIcon()
         {
             AutoSizeAxes = Axes.Both;
@@ -63,6 +68,7 @@ namespace osu.Game.Rulesets.Doosu.UI
             if (!checkedMouse)
             {
                 checkedMouse = true;
+                DoosuGameState.Set(storage, configCache?.GetConfigFor(new DoosuRuleset()) as DoosuRulesetConfigManager);
                 RelativeModeGuard.RestoreIfLeftOn(storage, host);
             }
 

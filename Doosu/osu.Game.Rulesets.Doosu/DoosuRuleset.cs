@@ -70,6 +70,31 @@ namespace osu.Game.Rulesets.Doosu
             return base.GetDisplayNameForHitResult(result);
         }
 
+        // In song select's beatmap details: the Doom skill the map plays on (its star rating is the skill's number). osu! shows
+        // the value as a number and bar only, so the skill's name is the label (short, as the details are narrow: what it is
+        // shows on hover).
+        public override IEnumerable<RulesetBeatmapAttribute> GetBeatmapAttributesForDisplay(IBeatmapInfo beatmapInfo, IReadOnlyCollection<Mod> mods)
+        {
+            int skill = DoomSkill.ForStars(beatmapInfo.StarRating);
+
+            yield return new RulesetBeatmapAttribute(DoomSkill.Name(skill), "DS", skill, skill, DoomSkill.MAX)
+            {
+                Description = DoosuStrings.DoomSkillDescription,
+            };
+
+            // The level the chosen save slot plays next: the same for every map, as a map plays the slot's next level.
+            if (DoosuGameState.NextLevel() is string level)
+            {
+                bool isDoom2 = level.StartsWith("MAP", StringComparison.Ordinal);
+                int map = int.Parse(isDoom2 ? level[3..] : level[(level.IndexOf('M') + 1)..]);
+
+                yield return new RulesetBeatmapAttribute(level, "LV", map, map, isDoom2 ? 32 : 9)
+                {
+                    Description = DoosuStrings.NextLevelDescription,
+                };
+            }
+        }
+
         public override StatisticItem[] CreateStatisticsForScore(ScoreInfo score, IBeatmap playableBeatmap) =>
             DoomTally.ReadFrom(score) is DoomTally tally
                 ? new[] { new StatisticItem(DoosuStrings.LevelTally, () => DoomTallyStatistics.Create(tally)) }

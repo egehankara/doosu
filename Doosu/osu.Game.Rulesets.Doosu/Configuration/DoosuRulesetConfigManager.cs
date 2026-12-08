@@ -19,6 +19,30 @@ namespace osu.Game.Rulesets.Doosu.Configuration
 
         /// <summary>The file name of the IWAD to play (such as "doom2.wad"), or empty for the first in order of preference.</summary>
         GameData,
+
+        /// <summary>Doom's screen size (its - and + keys): 0 to 7 a smaller view with a border, 8 the whole screen with the status bar, 9 without it.</summary>
+        ViewSize,
+
+        /// <summary>Doom's gamma correction (its F11 key): 0 (none) to 10 (brightest).</summary>
+        Brightness,
+
+        /// <summary>The shape Doom's picture is shown in.</summary>
+        AspectRatio,
+    }
+
+    public enum DoosuAspectRatio
+    {
+        /// <summary>Stretched over the whole screen.</summary>
+        [LocalisableDescription(typeof(DoosuStrings), nameof(DoosuStrings.AspectFill))]
+        Fill,
+
+        /// <summary>4:3, as Doom looked on the monitors of its time (its pixels were taller than wide).</summary>
+        [LocalisableDescription(typeof(DoosuStrings), nameof(DoosuStrings.AspectClassic))]
+        Classic,
+
+        /// <summary>16:10, Doom's 320×200 with square pixels.</summary>
+        [LocalisableDescription(typeof(DoosuStrings), nameof(DoosuStrings.AspectSquarePixels))]
+        SquarePixels,
     }
 
     public enum DoosuMusic
@@ -47,6 +71,11 @@ namespace osu.Game.Rulesets.Doosu.Configuration
             SetDefault(DoosuRulesetSetting.Hitsounds, true);
             SetDefault(DoosuRulesetSetting.SaveSlot, 1, 1, Engine.DoomSave.SLOT_COUNT);
             SetDefault(DoosuRulesetSetting.GameData, string.Empty);
+
+            // Doom's own defaults (managed-doom's): a slightly smaller view, and its second gamma level.
+            SetDefault(DoosuRulesetSetting.ViewSize, 7, 0, 9);
+            SetDefault(DoosuRulesetSetting.Brightness, 2, 0, 10);
+            SetDefault(DoosuRulesetSetting.AspectRatio, DoosuAspectRatio.Fill);
         }
     }
 }
