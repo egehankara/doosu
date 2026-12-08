@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="../gameplay.png" alt="doosu! no osu!lazer: a primeira fase de Doom, com a pontuação e a precisão do osu! por cima">
+  <img src="../gameplay.png" alt="doosu! no osu!lazer: uma fase de Doom, com a pontuação e a precisão do osu! por cima">
 </p>
 
 ## Instalação

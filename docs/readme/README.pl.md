@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="../gameplay.png" alt="doosu! w osu!lazer: pierwszy poziom Dooma, a nad nim wynik i celność z osu!">
+  <img src="../gameplay.png" alt="doosu! w osu!lazer: poziom Dooma, a nad nim wynik i celność z osu!">
 </p>
 
 ## Instalacja

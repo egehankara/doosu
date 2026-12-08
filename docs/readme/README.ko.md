@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="../gameplay.png" alt="osu!lazer의 doosu!: Doom의 첫 레벨 위에 osu!의 점수와 정확도가 표시된 모습">
+  <img src="../gameplay.png" alt="osu!lazer의 doosu!: Doom 레벨 위에 osu!의 점수와 정확도가 표시된 모습">
 </p>
 
 ## 설치

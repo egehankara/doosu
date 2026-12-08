@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="../gameplay.png" alt="doosu! in osu!lazer: Dooms erstes Level, darüber osu!s Punktzahl und Genauigkeit">
+  <img src="../gameplay.png" alt="doosu! in osu!lazer: ein Doom-Level, darüber osu!s Punktzahl und Genauigkeit">
 </p>
 
 ## Installation

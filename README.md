@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/gameplay.png" alt="doosu! in osu!lazer: Doom's first level, with osu!'s score and accuracy over it">
+  <img src="docs/gameplay.png" alt="doosu! in osu!lazer: a Doom level, with osu!'s score and accuracy over it">
 </p>
 
 ## Install

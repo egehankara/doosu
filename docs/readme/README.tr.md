@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="../gameplay.png" alt="osu!lazer'da doosu!: Doom'un ilk bölümü, üstünde osu!'nun skoru ve isabet oranı">
+  <img src="../gameplay.png" alt="osu!lazer'da doosu!: bir Doom bölümü, üstünde osu!'nun skoru ve isabet oranı">
 </p>
 
 ## Kurulum
