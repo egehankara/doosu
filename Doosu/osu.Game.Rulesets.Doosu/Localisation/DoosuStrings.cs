@@ -62,6 +62,7 @@ namespace osu.Game.Rulesets.Doosu.Localisation
         public static LocalisableString GameData => get(nameof(GameData));
         public static LocalisableString GameDataHint => get(nameof(GameDataHint));
         public static LocalisableString NoteOnlyOneGameData(string wad) => get(nameof(NoteOnlyOneGameData), wad);
+        public static LocalisableString NoteCannotRead(string error) => get(nameof(NoteCannotRead), error);
         public static LocalisableString DeleteSave => get(nameof(DeleteSave));
         public static LocalisableString DeleteSaveHeader => get(nameof(DeleteSaveHeader));
         public static LocalisableString DeleteSaveBody(int slot, string title, string wad) => get(nameof(DeleteSaveBody), slot, title, wad);
@@ -144,6 +145,7 @@ namespace osu.Game.Rulesets.Doosu.Localisation
                 "doosu klasöründeki hangi Doom oyun dosyasıyla (.wad) oynanacağı. Her birinin kendi kayıtlı oyunları var."),
             [nameof(NoteOnlyOneGameData)] = ("{0} is the only game data in the doosu folder. Put another one there (such as the doom2.wad of your own Doom) to choose between them.",
                 "doosu klasöründe tek oyun dosyası var: {0}. Başka birini de oraya koyarsan (ör. sahip olduğun Doom'un doom2.wad dosyası) aralarından seçebilirsin."),
+            [nameof(NoteCannotRead)] = ("doosu! cannot read its folder or game data: {0}", "doosu! klasörünü ya da oyun dosyasını okuyamıyor: {0}"),
             [nameof(DeleteSave)] = ("Delete this saved game", "Bu kaydı sil"),
             [nameof(DeleteSaveHeader)] = ("Delete the saved game?", "Kayıt silinsin mi?"),
             [nameof(DeleteSaveBody)] = ("Slot {0} ({1}) of {2} will be deleted, and it will start a new game. This cannot be undone.",

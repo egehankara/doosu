@@ -3,6 +3,7 @@
 
 using System.Linq;
 using NUnit.Framework;
+using osu.Game.Audio;
 using osu.Game.Beatmaps;
 using osu.Game.Beatmaps.Timing;
 using osu.Game.Rulesets.Objects;
@@ -37,7 +38,11 @@ namespace osu.Game.Rulesets.Doosu.Tests
             var beatmap = new Beatmap
             {
                 BeatmapInfo = { Ruleset = new DoosuRuleset().RulesetInfo },
-                HitObjects = { new HitObject { StartTime = 15000 }, new HitObject { StartTime = 40000 } },
+                HitObjects =
+                {
+                    new HitObject { StartTime = 15000, Samples = { new HitSampleInfo(HitSampleInfo.HIT_WHISTLE) } },
+                    new HitObject { StartTime = 40000 },
+                },
             };
 
             var run = (Objects.DoomRun)new TestWorkingBeatmap(beatmap).GetPlayableBeatmap(new DoosuRuleset().RulesetInfo).HitObjects.Single();
@@ -45,6 +50,7 @@ namespace osu.Game.Rulesets.Doosu.Tests
             // Not at the first note: osu! would count down to it and let it be skipped.
             Assert.That(run.StartTime, Is.Zero);
             Assert.That(run.EndTime, Is.EqualTo(40000));
+            Assert.That(run.Samples, Is.Empty, "no sound at the exit");
         }
     }
 }

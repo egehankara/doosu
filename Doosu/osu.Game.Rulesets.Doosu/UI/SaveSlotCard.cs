@@ -2,6 +2,7 @@
 // See the LICENCE file in the repository root for full licence text.
 
 using System;
+using System.Text.Json;
 using osu.Framework.Allocation;
 using osu.Framework.Bindables;
 using osu.Framework.Extensions.Color4Extensions;
@@ -241,10 +242,18 @@ namespace osu.Game.Rulesets.Doosu.UI
 
         private DoomSave? save;
         private bool isDoom2;
+        private string? shownSave;
 
         /// <summary>Shows what the slot holds: a save, or nothing (an empty slot, which starts a new game).</summary>
         public void ShowSave(DoomSave? save, bool isDoom2)
         {
+            // The settings show the slots again every second: only a change is drawn again.
+            string shown = (isDoom2 ? "2:" : "1:") + (save == null ? string.Empty : JsonSerializer.Serialize(save));
+
+            if (shown == shownSave)
+                return;
+
+            shownSave = shown;
             this.save = save;
             this.isDoom2 = isDoom2;
             Filled = save != null;

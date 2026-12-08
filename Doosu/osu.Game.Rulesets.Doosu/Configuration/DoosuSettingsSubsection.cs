@@ -195,7 +195,32 @@ namespace osu.Game.Rulesets.Doosu.Configuration
             },
         };
 
+        /// <summary>The last error shown, so it is logged once rather than every second.</summary>
+        private string? lastError;
+
+        /// <summary>
+        /// Shows the game data and the slots as they are now. Run every second: a folder or file that cannot be read (a
+        /// half-downloaded or broken WAD, say) shows as a warning, and never stops osu!.
+        /// </summary>
         private void showState()
+        {
+            try
+            {
+                showStateUnguarded();
+                lastError = null;
+            }
+            catch (Exception e)
+            {
+                if (lastError != e.Message)
+                    Logger.Error(e, "doosu could not read its folder");
+
+                lastError = e.Message;
+                set(gameDataNote, new SettingsNote.Data(DoosuStrings.NoteCannotRead(e.Message), SettingsNote.Type.Warning));
+                savedGames.Alpha = 0;
+            }
+        }
+
+        private void showStateUnguarded()
         {
             var all = WadLocator.FindAll(storage);
             string? wad = WadLocator.Find(storage, chosenGameData.Value);

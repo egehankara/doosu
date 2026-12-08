@@ -5,6 +5,7 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using ManagedDoom;
+using System.Linq;
 using NUnit.Framework;
 using osu.Game.Rulesets.Doosu.Engine;
 
@@ -14,6 +15,28 @@ namespace osu.Game.Rulesets.Doosu.Tests
     [TestFixture]
     public class TestDoomMusic
     {
+        /// <summary>
+        /// The original Doom and Doom II keep their music as MUS (Freedoom's is MIDI), which needs no game data to test: a
+        /// song of one note, a second long.
+        /// </summary>
+        [Test]
+        public void TestRendersMus()
+        {
+            byte[] score =
+            {
+                0x90, 60 | 0x80, 127, 70, // play note 60, with a volume (full) after it; last event of the group: wait 70 ticks (half a second)
+                0x80, 60, 70, // release it, then wait 70 ticks
+                0x60, // end of the score
+            };
+
+            byte[] header = { (byte)'M', (byte)'U', (byte)'S', 0x1A, (byte)score.Length, 0, 16, 0, 1, 0, 0, 0, 0, 0, 0, 0 };
+            byte[] wav = DoomMusic.Render(header.Concat(score).ToArray());
+
+            // About a second of 16-bit stereo at 44.1 kHz, plus the notes dying away.
+            Assert.That(wav.Length, Is.GreaterThan(44100 * 4 / 2));
+            Assert.That(wav.Skip(44).Any(b => b != 0), "silent");
+        }
+
         [TestCase("D_E1M1")]
         [TestCase("D_E1M2")]
         [TestCase("D_INTRO")]

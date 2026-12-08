@@ -77,6 +77,11 @@ namespace osu.Game.Rulesets.Doosu.UI
 
         private double untilNextTic;
 
+        /// <summary>Whether Doom's picture has been drawn at all (it is not drawn again while Doom stands still).</summary>
+        private bool drawnOnce;
+
+        private bool stoppedForFail;
+
         /// <summary>Real time, which unlike the gameplay clock goes on after the beatmap's song ends.</summary>
         private readonly Stopwatch realTime = Stopwatch.StartNew();
 
@@ -153,7 +158,17 @@ namespace osu.Game.Rulesets.Doosu.UI
         [BackgroundDependencyLoader]
         private void load(IRenderer renderer, AudioManager audio)
         {
-            iwadPath = WadLocator.Find(storage, config?.Get<string>(DoosuRulesetSetting.GameData));
+            try
+            {
+                iwadPath = WadLocator.Find(storage, config?.Get<string>(DoosuRulesetSetting.GameData));
+            }
+            catch (Exception e)
+            {
+                // The doosu folder cannot be read (a file in its place, no permission).
+                Logger.Error(e, "doosu could not look for game data");
+                showMessage(DoosuStrings.DoomCouldNotStart(e.Message));
+                return;
+            }
 
             if (iwadPath == null)
             {
@@ -299,6 +314,8 @@ namespace osu.Game.Rulesets.Doosu.UI
 
         private void leaveMap()
         {
+            lastMousePosition = null;
+            restoreRelativeMode();
             music?.Silence();
             sound?.StopAll();
             MapLeft?.Invoke();
@@ -314,20 +331,25 @@ namespace osu.Game.Rulesets.Doosu.UI
             // The level is over: Doom's tally screen is not shown (osu!'s results take its place), so Doom stops on the
             // level's last picture.
             if (LevelFinished)
-            {
-                updateMouse();
                 return;
-            }
 
             updateMouse();
-            // After failing, Doom's music stops as osu!'s own song does.
-            music?.Update(gameplayClock?.IsPaused.Value == true || osuPlayer?.GameplayState?.HasFailed == true);
+            // After failing, Doom's music stops as osu!'s own song does, and so do its sounds.
+            music?.Update(gameplayClock?.IsPaused.Value == true || failed);
+
+            if (failed && !stoppedForFail)
+            {
+                stoppedForFail = true;
+                sound?.StopAll();
+            }
 
             double elapsed = elapsedWhilePlaying();
             untilNextTic += elapsed;
+            playedMilliseconds += elapsed;
 
-            if (!LevelFinished)
-                playedMilliseconds += elapsed;
+            // Paused or failed: Doom stands still, and so does its picture, which is not drawn again.
+            if (elapsed <= 0 && drawnOnce)
+                return;
 
             try
             {
@@ -356,12 +378,15 @@ namespace osu.Game.Rulesets.Doosu.UI
 
                 // Draw between the last two tics, so movement stays smooth at any frame rate.
                 video.Render(doom, Fixed.FromDouble(Math.Clamp(untilNextTic / tic_length, 0, 1)));
+                drawnOnce = true;
             }
             catch (Exception e)
             {
                 Logger.Error(e, "Doom stopped");
                 showMessage(DoosuStrings.DoomStopped(e.Message));
                 doom = null;
+                music?.Silence();
+                sound?.StopAll();
                 return;
             }
 
@@ -382,6 +407,7 @@ namespace osu.Game.Rulesets.Doosu.UI
         {
             bool playing = userInputManager != null
                            && gameplayClock?.IsPaused.Value == false
+                           && !failed
                            && host.Window?.IsActive.Value != false;
 
             if (!playing)
@@ -441,13 +467,23 @@ namespace osu.Game.Rulesets.Doosu.UI
             if (gameplayClock == null)
                 return Math.Max(0, Clock.ElapsedFrameTime);
 
-            return gameplayClock.IsPaused.Value ? 0 : elapsed;
+            return gameplayClock.IsPaused.Value || failed ? 0 : elapsed;
         }
+
+        /// <summary>
+        /// Whether osu! has failed the map (Doom's health ran out). osu! plays its fail animation with the clock still
+        /// running, then stops it: Doom stops at once.
+        /// </summary>
+        private bool failed => osuPlayer?.GameplayState?.HasFailed == true;
 
         private double playTimeSeconds => playTimeBefore + playedMilliseconds / 1000;
 
         private void writeSlot()
         {
+            // The slot may have been named in the settings meanwhile (while paused): its name is kept.
+            if (DoomSave.Load(storage, iwadPath!, slot) is DoomSave onDisk)
+                slotSave.Name = onDisk.Name;
+
             slotSave.SavedAt = DateTimeOffset.Now;
             slotSave.PlayTimeSeconds = playTimeSeconds;
             slotSave.Write(storage, iwadPath!, slot);
@@ -507,8 +543,11 @@ namespace osu.Game.Rulesets.Doosu.UI
 
             LevelFinished = true;
 
-            // Nothing more reaches Doom, so its tally screen is never pressed past into the next level.
+            // Nothing more reaches Doom, so its tally screen is never pressed past into the next level. The mouse is the
+            // player's again for osu!'s results (once they show, the map is no longer updated to give it back).
             input.ReleaseAll();
+            lastMousePosition = null;
+            restoreRelativeMode();
 
             // The level's tally, for osu!'s results; Doom's own tally screen and its music are left out.
             reportTally();

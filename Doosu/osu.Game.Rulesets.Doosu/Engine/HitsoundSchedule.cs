@@ -61,9 +61,16 @@ namespace osu.Game.Rulesets.Doosu.Engine
         /// </summary>
         public void PlayUpTo(double time, Func<ISampleInfo, ISample?> lookup)
         {
-            // Gone back (a seek): start again from there.
+            // Gone back: the song started again (it loops on doosu!'s own track). The end of the song, which the last
+            // update before it went back may not have reached, is played first; then the start, from as far back as a late
+            // hitsound may be (the first update after going back can come a few milliseconds in, past a hitsound at 0).
             if (time < lastTime)
-                next = events.FindIndex(e => e.Time > time) is int i && i >= 0 ? i : events.Count;
+            {
+                while (next < events.Count && events[next].Time <= lastTime + max_lateness)
+                    playEvent(events[next++].Samples, lookup);
+
+                next = events.FindIndex(e => e.Time >= time - max_lateness) is int i && i >= 0 ? i : events.Count;
+            }
 
             lastTime = time;
 
@@ -74,11 +81,16 @@ namespace osu.Game.Rulesets.Doosu.Engine
                 if (time - eventTime > max_lateness)
                     continue;
 
-                Reached++;
-
-                foreach (var info in samples)
-                    play(info, lookup);
+                playEvent(samples, lookup);
             }
+        }
+
+        private void playEvent(IList<HitSampleInfo> samples, Func<ISampleInfo, ISample?> lookup)
+        {
+            Reached++;
+
+            foreach (var info in samples)
+                play(info, lookup);
         }
 
         private static void play(HitSampleInfo info, Func<ISampleInfo, ISample?> lookup)

@@ -135,12 +135,44 @@ namespace osu.Game.Rulesets.Doosu.Tests
         }
 
         [Test]
+        public void TestTheAccuracyStaysTheTallysAtTheExit()
+        {
+            double accuracy = 0;
+
+            waitForLevel(1, 1);
+            AddStep("half the monsters", () => player.KillCount = doom.Game.World.TotalKills / 2);
+            AddUntilStep("tally shown", () => Player.ScoreProcessor.Accuracy.Value, () => Is.GreaterThan(0).And.LessThan(1));
+            AddStep("note it, reach the exit", () =>
+            {
+                accuracy = Player.ScoreProcessor.Accuracy.Value;
+                doom.Game.World.ExitLevel();
+            });
+            AddUntilStep("map completed", () => Player.ScoreProcessor.HasCompleted.Value);
+            AddAssert("still the tally's, not osu!'s 100%", () => Player.ScoreProcessor.Accuracy.Value, () => Is.EqualTo(accuracy));
+        }
+
+        [Test]
+        public void TestANameGivenWhilePlayingIsKept()
+        {
+            waitForLevel(1, 1);
+            AddStep("slot named in the settings meanwhile", () => new DoomSave { Name = "Mavi kapı" }.Write(storage, wadPath, 1));
+            AddStep("reach the exit", () => doom.Game.World.ExitLevel());
+            AddUntilStep("level finished", () => screen.LevelFinished);
+            AddAssert("E1M2, still named", () => DoomSave.Load(storage, wadPath, 1) is { Map: 2, Name: "Mavi kapı" });
+        }
+
+        [Test]
         public void TestDyingFailsAndKeepsTheSave()
         {
             waitForLevel(1, 1);
 
             AddStep("die", () => player.Health = 0);
             AddUntilStep("map failed", () => Player.GameplayState.HasFailed);
+
+            int levelTime = 0;
+            AddStep("note Doom's time", () => levelTime = doom.Game.World.LevelTime);
+            AddWaitStep("during osu!'s fail animation", 10);
+            AddAssert("Doom stands still", () => doom.Game.World.LevelTime, () => Is.EqualTo(levelTime));
             AddAssert("no save written", () => DoomSave.Load(storage, wadPath, 1), () => Is.Null);
 
             AddStep("try again", () => LoadPlayer());

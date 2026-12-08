@@ -18,9 +18,9 @@ namespace osu.Game.Rulesets.Doosu.UI
             item(DoosuStrings.Level, tally.LevelName),
             item(DoosuStrings.Time, time(tally.Seconds) + (tally.UnderPar ? "  ✓" : string.Empty)),
             item(DoosuStrings.Par, tally.ParSeconds is int par ? time(par) : "-"),
-            item(DoosuStrings.Kills, part(tally.Kills, tally.TotalKills, tally.KillsPart)),
-            item(DoosuStrings.Items, part(tally.Items, tally.TotalItems, tally.ItemsPart)),
-            item(DoosuStrings.Secrets, part(tally.Secrets, tally.TotalSecrets, tally.SecretsPart)),
+            item(DoosuStrings.Kills, part(tally.Kills, tally.TotalKills)),
+            item(DoosuStrings.Items, part(tally.Items, tally.TotalItems)),
+            item(DoosuStrings.Secrets, part(tally.Secrets, tally.TotalSecrets)),
         })
         {
             RelativeSizeAxes = Axes.X,
@@ -28,7 +28,8 @@ namespace osu.Game.Rulesets.Doosu.UI
 
         private static SimpleStatisticItem item(LocalisableString name, string value) => new SimpleStatisticItem<string>(name) { Value = value };
 
-        private static string part(int count, int total, double part) => $"{count} / {total}  ({part:0%})";
+        /// <summary>As Doom's tally screen shows it: 110% for more kills than the level counted (monsters that appeared later).</summary>
+        private static string part(int count, int total) => $"{count} / {total}  ({(total <= 0 ? 100 : count * 100 / total)}%)";
 
         /// <summary>As Doom shows it: minutes and seconds.</summary>
         private static string time(double seconds)

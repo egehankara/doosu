@@ -136,6 +136,26 @@ namespace osu.Game.Rulesets.Doosu.Tests
 
         private DoosuRulesetConfigManager config => (DoosuRulesetConfigManager)configs.GetConfigFor(new DoosuRuleset())!;
 
+        [Test]
+        public void TestBrokenGameData()
+        {
+            string path = string.Empty;
+
+            AddStep("a broken doom2.wad", () =>
+            {
+                path = Path.Combine(WadLocator.GetFolder(storage), "doom2.wad");
+                File.WriteAllText(path, "not a wad");
+            });
+            AddStep("show settings", () => Child = new BasicScrollContainer
+            {
+                RelativeSizeAxes = Axes.Both,
+                Child = new DoosuSettingsSubsection(new DoosuRuleset()),
+            });
+            AddUntilStep("a warning, no crash", () => gameDataNote.Current.Value?.Type, () => Is.EqualTo(SettingsNote.Type.Warning));
+            AddAssert("says it cannot be read", () => gameDataNote.Current.Value?.Text.ToString(), () => Does.Contain("cannot read"));
+            AddStep("remove it", () => File.Delete(path));
+        }
+
         private static OsuTextBox nameBox(SaveSlotCard card) => card.ChildrenOfType<OsuTextBox>().Single();
 
         /// <summary>Needs DOOSU_TEST_WAD set to freedoom1.wad.</summary>

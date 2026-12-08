@@ -58,8 +58,35 @@ namespace osu.Game.Rulesets.Doosu.Engine
         private Bgm current = Bgm.NONE;
         private CancellationTokenSource? rendering;
 
-        /// <summary>A song (or the beginning of one) ready to be started on the update thread.</summary>
-        private volatile RenderedSong? ready;
+        /// <summary>
+        /// A song (or the beginning of one) ready to be started on the update thread, and which request it answers: a song
+        /// synthesised for an older request (Doom has moved on to another) is dropped. Both only change under the lock.
+        /// </summary>
+        private RenderedSong? ready;
+
+        private int request;
+
+        private readonly object readyLock = new object();
+
+        /// <summary>Hands a song to the update thread, unless Doom has asked for another since.</summary>
+        private void publish(int forRequest, RenderedSong song)
+        {
+            lock (readyLock)
+            {
+                if (forRequest == request)
+                    ready = song;
+            }
+        }
+
+        /// <summary>Forgets any song waiting to start, and any still being synthesised; returns the new request.</summary>
+        private int newRequest()
+        {
+            lock (readyLock)
+            {
+                ready = null;
+                return ++request;
+            }
+        }
 
         private Track? track;
 
@@ -81,7 +108,7 @@ namespace osu.Game.Rulesets.Doosu.Engine
 
             current = bgm;
             rendering?.Cancel();
-            ready = null;
+            int thisRequest = newRequest();
 
             string lump = "D_" + DoomInfo.BgmNames[(int)bgm].ToString().ToUpperInvariant();
 
@@ -99,7 +126,7 @@ namespace osu.Game.Rulesets.Doosu.Engine
 
             if (cached != null)
             {
-                ready = new RenderedSong(lump, cached, loop, false);
+                publish(thisRequest, new RenderedSong(lump, cached, loop, false));
                 return;
             }
 
@@ -111,15 +138,14 @@ namespace osu.Game.Rulesets.Doosu.Engine
                 {
                     byte[] wav = Render(data, cancellation.Token, beginning =>
                     {
-                        if (!cancellation.IsCancellationRequested)
-                            ready = new RenderedSong(lump + "-start", beginning, false, true);
+                        publish(thisRequest, new RenderedSong(lump + "-start", beginning, false, true));
                     });
 
                     if (cancellation.IsCancellationRequested)
                         return;
 
                     toCache(key, wav);
-                    ready = new RenderedSong(lump, wav, loop, false);
+                    publish(thisRequest, new RenderedSong(lump, wav, loop, false));
                 }
                 catch (OperationCanceledException)
                 {
@@ -134,16 +160,20 @@ namespace osu.Game.Rulesets.Doosu.Engine
         /// <summary>Called every frame on the update thread: starts songs as they are ready, and pauses with osu!.</summary>
         public void Update(bool gameplayPaused)
         {
-            var song = ready;
-
             if (silenced)
                 return;
 
-            if (song != null)
+            RenderedSong? song;
+
+            // Taken and cleared at once: the whole song, finished on its worker in between, cannot be lost.
+            lock (readyLock)
             {
+                song = ready;
                 ready = null;
-                play(song);
             }
+
+            if (song != null)
+                play(song);
 
             if (gameplayPaused == paused)
                 return;
@@ -164,7 +194,7 @@ namespace osu.Game.Rulesets.Doosu.Engine
         {
             silenced = true;
             rendering?.Cancel();
-            ready = null;
+            newRequest();
             stopTrack();
         }
 
@@ -243,7 +273,10 @@ namespace osu.Game.Rulesets.Doosu.Engine
         /// </summary>
         public static byte[] Render(byte[] data, CancellationToken cancellation = default, Action<byte[]>? onBeginning = null)
         {
-            var synthesizer = new Synthesizer(sound_font.Value, new SynthesizerSettings(sample_rate));
+            // MUS songs move on at 140 ticks a second: the synthesizer works in blocks of one tick, as in ManagedDoom (the
+            // MUS decoder counts on it). MIDI songs work with any block size.
+            var settings = new SynthesizerSettings(sample_rate) { BlockSize = MusDecoder.BlockLength };
+            var synthesizer = new Synthesizer(sound_font.Value, settings);
             IDecoder decoder = startsWith(data, MusDecoder.MusHeader) ? new MusDecoder(data, false)
                 : startsWith(data, MidiDecoder.MidiHeader) ? new MidiDecoder(data, false)
                 : throw new InvalidDataException("Not a MUS or MIDI song.");

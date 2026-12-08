@@ -48,11 +48,11 @@ namespace osu.Game.Rulesets.Doosu.Beatmaps
             // button, and skipping (Space) would jump the song ahead while Doom has been playing all along.
             double start = Math.Min(0, original.StartTime);
 
+            // No samples: osu! would play them when the level's exit is reached (the song's own hitsounds are SongPlayer's).
             yield return new DoomRun
             {
                 StartTime = start,
                 Duration = end - start,
-                Samples = original.Samples,
             };
         }
     }

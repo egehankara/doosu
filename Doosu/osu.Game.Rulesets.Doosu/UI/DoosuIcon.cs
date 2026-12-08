@@ -1,11 +1,13 @@
 // Copyright (c) 2026 Egehan Kara. Licensed under the GNU General Public License, version 2 or later.
 // See the LICENCE file in the repository root for full licence text.
 
+using System;
 using osu.Framework.Allocation;
 using osu.Framework.Bindables;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
 using osu.Framework.Graphics.Sprites;
+using osu.Framework.Logging;
 using osu.Framework.Platform;
 using osu.Game.Overlays;
 using osu.Game.Rulesets.Doosu.Engine;
@@ -72,8 +74,20 @@ namespace osu.Game.Rulesets.Doosu.UI
             bool newlyPicked = shortName == DoosuRuleset.SHORT_NAME && lastSeenRuleset != DoosuRuleset.SHORT_NAME;
             lastSeenRuleset = shortName;
 
-            if (!newlyPicked || FreedoomInstall.IsDownloading || WadLocator.Find(storage) != null)
+            if (!newlyPicked || FreedoomInstall.IsDownloading)
                 return;
+
+            try
+            {
+                if (WadLocator.Find(storage) != null)
+                    return;
+            }
+            catch (Exception e)
+            {
+                // The doosu folder cannot be read: nothing is downloaded into it (the settings say why).
+                Logger.Error(e, "doosu could not look for game data");
+                return;
+            }
 
             FreedoomInstall.Start(storage, notifications);
             dialogs?.Push(new FreedoomDialog(host, storage));

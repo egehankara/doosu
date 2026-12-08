@@ -46,6 +46,33 @@ namespace osu.Game.Rulesets.Doosu.Tests
             Assert.That(count, Is.EqualTo(2), "After going back, the second one (two samples) plays again.");
         }
 
+        /// <summary>The song plays again (it loops): hitsounds at its very end and very start are not lost at the wrap.</summary>
+        [Test]
+        public void TestLoopKeepsHitsoundsAtBothEnds()
+        {
+            var schedule = new HitsoundSchedule(new Beatmap
+            {
+                HitObjects =
+                {
+                    circle(0, HitSampleInfo.HIT_NORMAL),
+                    circle(10, HitSampleInfo.HIT_NORMAL),
+                    circle(1000, HitSampleInfo.HIT_NORMAL),
+                    circle(1995, HitSampleInfo.HIT_CLAP),
+                },
+            });
+
+            int count = 0;
+            schedule.PlayUpTo(0, _ => { count++; return null; });
+            schedule.PlayUpTo(16, _ => { count++; return null; });
+            schedule.PlayUpTo(1000, _ => { count++; return null; });
+            schedule.PlayUpTo(1990, _ => { count++; return null; });
+            Assert.That(count, Is.EqualTo(3), "first pass, up to just before the last one");
+
+            count = 0;
+            schedule.PlayUpTo(12, _ => { count++; return null; });
+            Assert.That(count, Is.EqualTo(3), "at the wrap: the last one (at 1995), then 0 and 10");
+        }
+
         private static HitObject circle(double time, params string[] samples)
         {
             var hitObject = new HitObject { StartTime = time };

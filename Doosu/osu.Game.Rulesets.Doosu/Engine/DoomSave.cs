@@ -2,6 +2,7 @@
 // See the LICENCE file in the repository root for full licence text.
 
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
@@ -52,6 +53,8 @@ namespace osu.Game.Rulesets.Doosu.Engine
 
         private static readonly JsonSerializerOptions json_options = new JsonSerializerOptions { WriteIndented = true };
 
+        private static readonly HashSet<string> cleaned_folders = new HashSet<string>();
+
         /// <summary>The folder with this IWAD's slots, such as saves/freedoom1.</summary>
         private static string folderFor(Storage storage, string iwadPath)
         {
@@ -86,9 +89,16 @@ namespace osu.Game.Rulesets.Doosu.Engine
                 }
             }
 
-            // Doom's own saved games (.dsg), kept for a while by an earlier version, are no longer used.
-            foreach (string state in Directory.EnumerateFiles(folder, "*.dsg"))
-                File.Delete(state);
+            // Doom's own saved games (.dsg), kept for a while by an earlier version, are no longer used. Looked for once per
+            // folder, as the settings read the slots every second.
+            lock (cleaned_folders)
+            {
+                if (cleaned_folders.Add(folder))
+                {
+                    foreach (string state in Directory.EnumerateFiles(folder, "*.dsg"))
+                        File.Delete(state);
+                }
+            }
 
             return folder;
         }

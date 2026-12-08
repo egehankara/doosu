@@ -19,6 +19,9 @@ namespace osu.Game.Rulesets.Doosu.Scoring
         public DoosuScoreProcessor(Ruleset ruleset)
             : base(ruleset)
         {
+            // osu! works the accuracy out again from the judgements after each one (reaching the exit): the tally's is put back.
+            NewJudgement += _ => show();
+            JudgementReverted += _ => show();
         }
 
         /// <summary>Called by the Doom screen as the level goes on.</summary>
@@ -41,12 +44,6 @@ namespace osu.Game.Rulesets.Doosu.Scoring
         }
 
         protected override double ComputeTotalScore(double comboProgress, double accuracyProgress, double bonusPortion) => Tally?.TotalScore ?? 0;
-
-        protected override void ApplyScoreChange(Judgements.JudgementResult result)
-        {
-            base.ApplyScoreChange(result);
-            show();
-        }
 
         public override ScoreRank RankFromScore(double accuracy, IReadOnlyDictionary<HitResult, int> results) => DoomTally.RankFor(Tally?.Accuracy ?? accuracy);
 
