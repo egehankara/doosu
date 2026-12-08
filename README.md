@@ -10,6 +10,10 @@
 </p>
 
 <p align="center">
+  <b>English</b> · <a href="docs/readme/README.tr.md">Türkçe</a> · <a href="docs/readme/README.ru.md">Русский</a> · <a href="docs/readme/README.pl.md">Polski</a> · <a href="docs/readme/README.de.md">Deutsch</a> · <a href="docs/readme/README.fr.md">Français</a> · <a href="docs/readme/README.es.md">Español</a> · <a href="docs/readme/README.pt-br.md">Português (Brasil)</a> · <a href="docs/readme/README.ja.md">日本語</a> · <a href="docs/readme/README.ko.md">한국어</a> · <a href="docs/readme/README.zh.md">简体中文</a>
+</p>
+
+<p align="center">
   <a href="https://github.com/egehankara/doosu/releases/latest"><img src="https://img.shields.io/github/v/release/egehankara/doosu?label=download&color=c8102e" alt="Download the latest release"></a>
   <a href="LICENCE"><img src="https://img.shields.io/badge/licence-GPL--2.0-555" alt="Licence: GPL 2.0 or later"></a>
   <img src="https://img.shields.io/badge/osu!lazer-2026.1026%2B-ff66aa" alt="For osu!lazer 2026.1026 and later">
