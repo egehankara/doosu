@@ -24,7 +24,7 @@ Pick any beatmap, switch to doosu! and play: the map is a Doom level, and the so
 
 Kills, items and secrets take the place of osu!'s hit results, live while you play. Their average is your accuracy and your rank: SS for 100% of all three, as Doom players chase. The results' statistics show the level, the skill, your time and its par time.
 
-**Personal bests** are kept for each level and skill: your best accuracy and your fastest time, each on its own. The statistics show them, and mark a new best. Doom's own tally screen is left out: osu!'s results take its place.
+**Personal bests** are kept for each game data file, level and skill: your best accuracy and your fastest time, each on its own. The statistics show them, and mark a new best. Doom's own tally screen is left out: osu!'s results take its place.
 
 ## Saved games
 
@@ -39,7 +39,7 @@ There are six save slots, as in Doom's own Save menu, each a game of its own. Un
 
 An empty slot starts a new game at the first level. Each game data file has its own six slots.
 
-The same page holds the game data, the music, the hitsounds, the mouse speed, Doom's view size and brightness, and the aspect ratio (fill the screen, 4:3 as Doom looked in its day, 16:10 square pixels, or 16:9).
+The same page, in groups (Game, Sound, Controls and display, Support), holds the game data, the music, the hitsounds, the mouse speed, Doom's view size and brightness, and the aspect ratio (fill the screen, 4:3 as Doom looked in its day, 16:10 square pixels, or 16:9).
 
 <br clear="right">
 
@@ -63,7 +63,7 @@ If you own Doom (on Steam or GOG, for example), put the `doom.wad` or `doom2.wad
 | Weapons | 1 to 7 |
 | Automap | Tab |
 
-They can all be changed in osu!'s settings, under the doosu! key bindings. Mouse speed is set under Settings > Gameplay > doosu!. While playing, osu!'s High precision mouse is switched on (and back off afterwards if it was off), so turning never stops at the edge of the window.
+They can all be changed in osu!'s settings, under the doosu! key bindings. Mouse speed is set under Settings > Gameplay > doosu!. While playing, osu!'s High precision mouse is switched on (and back off afterwards if it was off), so turning never stops at the edge of the window. Should osu! close mid-map, the setting is put back the next time it starts.
 
 ## Languages
 
@@ -77,7 +77,7 @@ cd doosu
 ./install.sh
 ```
 
-Then restart osu!lazer. Requires the .NET 10 SDK; `install.sh` is for Linux (it copies the built ruleset into `~/.local/share/osu/rulesets`).
+Then restart osu!lazer. Requires the .NET 10 SDK; `install.sh` is for Linux (it copies the built ruleset into `~/.local/share/osu/rulesets`). To remove doosu!, delete `osu.Game.Rulesets.Doosu.dll` from that folder; your saved games stay in the `doosu` folder.
 
 ## Feedback
 
