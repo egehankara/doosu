@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="../gameplay.png" alt="doosu! en osu!lazer: un nivel de Doom, con la puntuación y la precisión de osu! encima">
+  <img src="../gameplay.jpg" alt="doosu! en osu!lazer: un nivel de Doom, con la puntuación y la precisión de osu! encima">
 </p>
 
 ## Instalación
@@ -38,7 +38,7 @@ Para actualizar, reemplaza el `.dll`; para quitar doosu!, bórralo. Tus partidas
 
 ## Puntuación
 
-<img src="../results.png" alt="La pantalla de resultados de osu! con una puntuación de doosu!: enemigos, objetos, secretos y el resumen del nivel" width="100%">
+<img src="../results.jpg" alt="La pantalla de resultados de osu! con una puntuación de doosu!: enemigos, objetos, secretos y el resumen del nivel" width="100%">
 
 Los enemigos abatidos, los objetos y los secretos sustituyen los resultados de golpe de osu!. Su media es tu precisión, así que **SS significa 100 % en los tres**. Los resultados muestran el nivel, la dificultad, tu tiempo frente al tiempo par y tus récords en ese nivel y dificultad.
 
@@ -55,7 +55,7 @@ En **Ajustes > Jugabilidad > doosu!**:
 
 doosu! habla todos los idiomas de osu!.
 
-<p align="center"><img src="../settings.png" alt="Los ajustes de doosu! en osu!: datos del juego y seis ranuras de guardado, junto a los grupos Sonido, Controles y pantalla, y Soporte" width="700"></p>
+<p align="center"><img src="../settings.jpg" alt="Los ajustes de doosu! en osu!: datos del juego y seis ranuras de guardado, junto a los grupos Sonido, Controles y pantalla, y Soporte" width="700"></p>
 
 ## Controles
 

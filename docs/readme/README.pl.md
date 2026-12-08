@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="../gameplay.png" alt="doosu! w osu!lazer: poziom Dooma, a nad nim wynik i celność z osu!">
+  <img src="../gameplay.jpg" alt="doosu! w osu!lazer: poziom Dooma, a nad nim wynik i celność z osu!">
 </p>
 
 ## Instalacja
@@ -38,7 +38,7 @@ Aby zaktualizować, podmień plik `.dll`; aby usunąć doosu!, skasuj go. Zapisy
 
 ## Wynik
 
-<img src="../results.png" alt="Ekran wyników osu! z wynikiem doosu!: zabójstwa, przedmioty, sekrety i podsumowanie poziomu" width="100%">
+<img src="../results.jpg" alt="Ekran wyników osu! z wynikiem doosu!: zabójstwa, przedmioty, sekrety i podsumowanie poziomu" width="100%">
 
 Zabójstwa, przedmioty i sekrety zastępują wyniki trafień z osu!. Ich średnia to twoja celność, więc **SS to 100% we wszystkich trzech**. Wyniki pokazują poziom, trudność, twój czas na tle czasu par oraz twoje rekordy na tym poziomie i trudności.
 
@@ -55,7 +55,7 @@ W **Ustawienia > Rozgrywka > doosu!**:
 
 doosu! mówi w każdym języku, w którym mówi osu!.
 
-<p align="center"><img src="../settings.png" alt="Ustawienia doosu! w osu!: dane gry i sześć slotów zapisu, obok grupy Dźwięk, Sterowanie i obraz oraz Wsparcie" width="700"></p>
+<p align="center"><img src="../settings.jpg" alt="Ustawienia doosu! w osu!: dane gry i sześć slotów zapisu, obok grupy Dźwięk, Sterowanie i obraz oraz Wsparcie" width="700"></p>
 
 ## Sterowanie
 

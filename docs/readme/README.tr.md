@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="../gameplay.png" alt="osu!lazer'da doosu!: bir Doom bölümü, üstünde osu!'nun skoru ve isabet oranı">
+  <img src="../gameplay.jpg" alt="osu!lazer'da doosu!: bir Doom bölümü, üstünde osu!'nun skoru ve isabet oranı">
 </p>
 
 ## Kurulum
@@ -38,7 +38,7 @@ Güncellemek için `.dll` dosyasını yenisiyle değiştir; kaldırmak için sil
 
 ## Skor
 
-<img src="../results.png" alt="osu!'nun sonuç ekranında bir doosu! skoru: öldürmeler, eşyalar, gizli bölgeler ve bölümün sonucu" width="100%">
+<img src="../results.jpg" alt="osu!'nun sonuç ekranında bir doosu! skoru: öldürmeler, eşyalar, gizli bölgeler ve bölümün sonucu" width="100%">
 
 Öldürmeler, eşyalar ve gizli bölgeler osu!'nun vuruş sonuçlarının yerini alır. Üçünün ortalaması isabet oranındır, yani **SS, üçünde de %100 demek**. Sonuç ekranı bölümü, zorluğu, süreni par süresiyle birlikte ve o bölüm ile zorluktaki kişisel rekorlarını gösterir.
 
@@ -55,7 +55,7 @@ Güncellemek için `.dll` dosyasını yenisiyle değiştir; kaldırmak için sil
 
 doosu!, osu!'nun konuştuğu her dili konuşur.
 
-<p align="center"><img src="../settings.png" alt="osu!'da doosu! ayarları: oyun verisi ve altı kayıt slotu, yanında Ses, Kontrol ve görünüm ve Destek grupları" width="700"></p>
+<p align="center"><img src="../settings.jpg" alt="osu!'da doosu! ayarları: oyun verisi ve altı kayıt slotu, yanında Ses, Kontrol ve görünüm ve Destek grupları" width="700"></p>
 
 ## Kontroller
 

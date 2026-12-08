@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="../gameplay.png" alt="osu!lazer 中的 doosu!：Doom 的一个关卡，上面叠着 osu! 的分数和准确率">
+  <img src="../gameplay.jpg" alt="osu!lazer 中的 doosu!：Doom 的一个关卡，上面叠着 osu! 的分数和准确率">
 </p>
 
 ## 安装
@@ -38,7 +38,7 @@
 
 ## 分数
 
-<img src="../results.png" alt="osu! 结算界面中的 doosu! 分数：击杀、物品、秘密和关卡统计" width="100%">
+<img src="../results.jpg" alt="osu! 结算界面中的 doosu! 分数：击杀、物品、秘密和关卡统计" width="100%">
 
 击杀、物品和秘密取代了 osu! 的打击判定。三者的平均值就是你的准确率，所以 **SS 意味着三项都是 100%**。结算会显示关卡、难度、你的用时与标准时间（par）的对比，以及你在该关卡和难度下的个人最佳。
 
@@ -55,7 +55,7 @@
 
 doosu! 支持 osu! 的所有语言。
 
-<p align="center"><img src="../settings.png" alt="osu! 中的 doosu! 设置：游戏数据和六个存档位，旁边是声音、操作与显示、支持三组" width="700"></p>
+<p align="center"><img src="../settings.jpg" alt="osu! 中的 doosu! 设置：游戏数据和六个存档位，旁边是声音、操作与显示、支持三组" width="700"></p>
 
 ## 操作
 

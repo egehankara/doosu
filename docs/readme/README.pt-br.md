@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="../gameplay.png" alt="doosu! no osu!lazer: uma fase de Doom, com a pontuação e a precisão do osu! por cima">
+  <img src="../gameplay.jpg" alt="doosu! no osu!lazer: uma fase de Doom, com a pontuação e a precisão do osu! por cima">
 </p>
 
 ## Instalação
@@ -38,7 +38,7 @@ Para atualizar, substitua o `.dll`; para remover o doosu!, apague-o. Seus jogos 
 
 ## Pontuação
 
-<img src="../results.png" alt="A tela de resultados do osu! com uma pontuação do doosu!: inimigos, itens, segredos e o resumo da fase" width="100%">
+<img src="../results.jpg" alt="A tela de resultados do osu! com uma pontuação do doosu!: inimigos, itens, segredos e o resumo da fase" width="100%">
 
 Inimigos, itens e segredos substituem os resultados de acerto do osu!. A média deles é a sua precisão, então **SS significa 100% nos três**. Os resultados mostram a fase, a dificuldade, seu tempo contra o tempo par e seus recordes naquela fase e dificuldade.
 
@@ -55,7 +55,7 @@ Em **Configurações > Jogabilidade > doosu!**:
 
 O doosu! fala todos os idiomas do osu!.
 
-<p align="center"><img src="../settings.png" alt="As configurações do doosu! no osu!: dados do jogo e seis espaços de salvamento, ao lado dos grupos Som, Controles e exibição, e Suporte" width="700"></p>
+<p align="center"><img src="../settings.jpg" alt="As configurações do doosu! no osu!: dados do jogo e seis espaços de salvamento, ao lado dos grupos Som, Controles e exibição, e Suporte" width="700"></p>
 
 ## Controles
 

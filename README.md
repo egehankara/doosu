@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/gameplay.png" alt="doosu! in osu!lazer: a Doom level, with osu!'s score and accuracy over it">
+  <img src="docs/gameplay.jpg" alt="doosu! in osu!lazer: a Doom level, with osu!'s score and accuracy over it">
 </p>
 
 ## Install
@@ -44,7 +44,7 @@ To update, replace the `.dll`; to remove doosu!, delete it. Your saved games are
 
 ## Score
 
-<img src="docs/results.png" alt="osu!'s results screen with a doosu! score: kills, items and secrets, and the level's tally" width="100%">
+<img src="docs/results.jpg" alt="osu!'s results screen with a doosu! score: kills, items and secrets, and the level's tally" width="100%">
 
 Kills, items and secrets replace osu!'s hit results. Their average is your accuracy, so **SS means 100% of all three**. The results show the level, skill, your time against par, and your personal bests for that level and skill.
 
@@ -61,7 +61,7 @@ Under **Settings > Gameplay > doosu!**:
 
 doosu! speaks every language osu! does.
 
-<p align="center"><img src="docs/settings.png" alt="The doosu! settings in osu!: the game data and six save slots, beside the Sound, Controls and display, and Support groups" width="700"></p>
+<p align="center"><img src="docs/settings.jpg" alt="The doosu! settings in osu!: the game data and six save slots, beside the Sound, Controls and display, and Support groups" width="700"></p>
 
 ## Controls
 

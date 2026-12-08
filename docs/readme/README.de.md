@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="../gameplay.png" alt="doosu! in osu!lazer: ein Doom-Level, darüber osu!s Punktzahl und Genauigkeit">
+  <img src="../gameplay.jpg" alt="doosu! in osu!lazer: ein Doom-Level, darüber osu!s Punktzahl und Genauigkeit">
 </p>
 
 ## Installation
@@ -38,7 +38,7 @@ Zum Aktualisieren ersetzt du die `.dll`, zum Entfernen löschst du sie. Deine Sp
 
 ## Punktzahl
 
-<img src="../results.png" alt="osu!s Ergebnisbildschirm mit einer doosu!-Punktzahl: Kills, Items, Secrets und die Level-Auswertung" width="100%">
+<img src="../results.jpg" alt="osu!s Ergebnisbildschirm mit einer doosu!-Punktzahl: Kills, Items, Secrets und die Level-Auswertung" width="100%">
 
 Kills, Items und Secrets ersetzen osu!s Trefferergebnisse. Ihr Durchschnitt ist deine Genauigkeit, also **bedeutet SS 100 % bei allen dreien**. Die Ergebnisse zeigen Level, Schwierigkeitsgrad, deine Zeit gegen die Par-Zeit und deine Bestleistungen für dieses Level und diesen Schwierigkeitsgrad.
 
@@ -55,7 +55,7 @@ Unter **Einstellungen > Gameplay > doosu!**:
 
 doosu! spricht jede Sprache, die osu! spricht.
 
-<p align="center"><img src="../settings.png" alt="Die doosu!-Einstellungen in osu!: Spieldaten und sechs Speicherplätze, daneben die Gruppen Ton, Steuerung und Anzeige sowie Support" width="700"></p>
+<p align="center"><img src="../settings.jpg" alt="Die doosu!-Einstellungen in osu!: Spieldaten und sechs Speicherplätze, daneben die Gruppen Ton, Steuerung und Anzeige sowie Support" width="700"></p>
 
 ## Steuerung
 

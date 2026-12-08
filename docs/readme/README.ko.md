@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="../gameplay.png" alt="osu!lazer의 doosu!: Doom 레벨 위에 osu!의 점수와 정확도가 표시된 모습">
+  <img src="../gameplay.jpg" alt="osu!lazer의 doosu!: Doom 레벨 위에 osu!의 점수와 정확도가 표시된 모습">
 </p>
 
 ## 설치
@@ -38,7 +38,7 @@
 
 ## 점수
 
-<img src="../results.png" alt="doosu! 점수가 표시된 osu! 결과 화면: 처치, 아이템, 비밀, 레벨 집계" width="100%">
+<img src="../results.jpg" alt="doosu! 점수가 표시된 osu! 결과 화면: 처치, 아이템, 비밀, 레벨 집계" width="100%">
 
 처치, 아이템, 비밀이 osu!의 판정을 대신합니다. 이 셋의 평균이 정확도이므로, **SS는 셋 모두 100%라는 뜻**입니다. 결과 화면에는 레벨, 난이도, 파 타임과 비교한 시간, 그리고 그 레벨과 난이도의 개인 최고 기록이 표시됩니다.
 
@@ -55,7 +55,7 @@
 
 doosu!는 osu!가 지원하는 모든 언어를 지원합니다.
 
-<p align="center"><img src="../settings.png" alt="osu!의 doosu! 설정: 게임 데이터와 6개의 저장 슬롯, 옆에 소리, 조작과 화면, 지원 그룹" width="700"></p>
+<p align="center"><img src="../settings.jpg" alt="osu!의 doosu! 설정: 게임 데이터와 6개의 저장 슬롯, 옆에 소리, 조작과 화면, 지원 그룹" width="700"></p>
 
 ## 조작
 

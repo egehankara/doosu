@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="../gameplay.png" alt="osu!lazer で動く doosu!：Doom のステージに osu! のスコアと精度が重なっている">
+  <img src="../gameplay.jpg" alt="osu!lazer で動く doosu!：Doom のステージに osu! のスコアと精度が重なっている">
 </p>
 
 ## インストール
@@ -38,7 +38,7 @@
 
 ## スコア
 
-<img src="../results.png" alt="osu! のリザルト画面に表示された doosu! のスコア：キル、アイテム、シークレット、ステージの集計" width="100%">
+<img src="../results.jpg" alt="osu! のリザルト画面に表示された doosu! のスコア：キル、アイテム、シークレット、ステージの集計" width="100%">
 
 キル、アイテム、シークレットが osu! のヒット判定の代わりになります。その平均が精度なので、**SS は 3 つすべて 100% という意味**です。リザルトにはステージ、難易度、パータイムと比べたタイム、そのステージと難易度での自己ベストが表示されます。
 
@@ -55,7 +55,7 @@
 
 doosu! は osu! が対応するすべての言語で表示されます。
 
-<p align="center"><img src="../settings.png" alt="osu! 内の doosu! の設定：ゲームデータと 6 つのセーブスロット、その横にサウンド、操作と表示、サポートのグループ" width="700"></p>
+<p align="center"><img src="../settings.jpg" alt="osu! 内の doosu! の設定：ゲームデータと 6 つのセーブスロット、その横にサウンド、操作と表示、サポートのグループ" width="700"></p>
 
 ## 操作
 
