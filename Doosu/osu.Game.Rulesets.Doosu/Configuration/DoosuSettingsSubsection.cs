@@ -9,6 +9,7 @@ using osu.Framework.Allocation;
 using osu.Framework.Bindables;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
+using osu.Framework.Localisation;
 using osu.Framework.Logging;
 using osu.Framework.Platform;
 using osu.Game.Graphics;
@@ -62,6 +63,26 @@ namespace osu.Game.Rulesets.Doosu.Configuration
         [Resolved]
         private GameHost host { get; set; } = null!;
 
+        [Resolved]
+        private OsuGameBase? game { get; set; }
+
+        /// <summary>The title of a group of settings.</summary>
+        private static Drawable header(LocalisableString text) => new Container
+        {
+            RelativeSizeAxes = Axes.X,
+            AutoSizeAxes = Axes.Y,
+            Padding = SettingsPanel.CONTENT_PADDING,
+            Child = new OsuSpriteText
+            {
+                Text = text,
+                Font = OsuFont.Torus.With(size: 18, weight: FontWeight.Bold),
+                Margin = new MarginPadding { Left = 2, Top = 12, Bottom = 2 },
+            },
+        };
+
+        /// <summary>What a bug report needs to know about this game, filled in for the player.</summary>
+        private string environment() => Feedback.Environment(game?.Version, iwad?.Path);
+
         /// <summary>The IWAD last looked at, and whether it is Doom II (its levels are named MAPxx rather than ExMy).</summary>
         private (string Path, bool IsDoom2)? iwad;
 
@@ -75,8 +96,11 @@ namespace osu.Game.Rulesets.Doosu.Configuration
         {
             var config = (DoosuRulesetConfigManager)Config;
 
+            LinkFlowContainer starNote;
+
             Children = new Drawable[]
             {
+                header(DoosuStrings.SectionGame),
                 gameDataItem = new SettingsItemV2(gameDataDropdown = new FormDropdown<string>
                 {
                     Caption = DoosuStrings.GameData,
@@ -137,6 +161,7 @@ namespace osu.Game.Rulesets.Doosu.Configuration
                         },
                     },
                 },
+                header(DoosuStrings.SectionSound),
                 new SettingsItemV2(new FormEnumDropdown<DoosuMusic>
                 {
                     Caption = DoosuStrings.Music,
@@ -149,6 +174,7 @@ namespace osu.Game.Rulesets.Doosu.Configuration
                     HintText = DoosuStrings.HitsoundsHint,
                     Current = config.GetBindable<bool>(DoosuRulesetSetting.Hitsounds),
                 }),
+                header(DoosuStrings.SectionControls),
                 new SettingsItemV2(new FormSliderBar<double>
                 {
                     Caption = DoosuStrings.MouseSensitivity,
@@ -176,7 +202,37 @@ namespace osu.Game.Rulesets.Doosu.Configuration
                     HintText = DoosuStrings.AspectRatioHint,
                     Current = config.GetBindable<DoosuAspectRatio>(DoosuRulesetSetting.AspectRatio),
                 }),
+                header(DoosuStrings.SectionSupport),
+                new SettingsButtonV2
+                {
+                    Text = DoosuStrings.ReportBug,
+                    TooltipText = DoosuStrings.ReportBugTooltip,
+                    Action = () => ExternalOpener.OpenUrl(host, Feedback.NewIssueUrl(Feedback.BUG_TEMPLATE, environment())),
+                },
+                new SettingsButtonV2
+                {
+                    Text = DoosuStrings.GiveFeedback,
+                    TooltipText = DoosuStrings.GiveFeedbackTooltip,
+                    Action = () => ExternalOpener.OpenUrl(host, Feedback.NewIssueUrl(Feedback.FEEDBACK_TEMPLATE, environment())),
+                },
+                new Container
+                {
+                    RelativeSizeAxes = Axes.X,
+                    AutoSizeAxes = Axes.Y,
+                    Padding = SettingsPanel.CONTENT_PADDING,
+                    Child = starNote = new LinkFlowContainer(t => t.Font = OsuFont.Torus.With(size: 14))
+                    {
+                        RelativeSizeAxes = Axes.X,
+                        AutoSizeAxes = Axes.Y,
+                        Margin = new MarginPadding { Left = 2, Vertical = 4 },
+                    },
+                },
             };
+
+            // The ask for a star, with the way to give one: the project's page.
+            starNote.AddText(DoosuStrings.StarNote);
+            starNote.NewLine();
+            starNote.AddLink(DoosuStrings.OpenGitHub, () => ExternalOpener.OpenUrl(host, DoosuRuleset.PROJECT_URL), DoosuRuleset.PROJECT_URL);
 
             foreach (var card in cards)
             {

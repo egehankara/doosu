@@ -295,7 +295,12 @@ namespace osu.Game.Rulesets.Doosu.UI
                     return;
 
                 picture.FillMode = a.NewValue == DoosuAspectRatio.Fill ? FillMode.Stretch : FillMode.Fit;
-                picture.FillAspectRatio = a.NewValue == DoosuAspectRatio.Classic ? 4f / 3 : 16f / 10;
+                picture.FillAspectRatio = a.NewValue switch
+                {
+                    DoosuAspectRatio.Classic => 4f / 3,
+                    DoosuAspectRatio.Wide => 16f / 9,
+                    _ => 16f / 10,
+                };
             }, true);
             viewSize.BindValueChanged(v =>
             {

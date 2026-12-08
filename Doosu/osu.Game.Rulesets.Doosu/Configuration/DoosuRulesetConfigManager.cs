@@ -43,6 +43,10 @@ namespace osu.Game.Rulesets.Doosu.Configuration
         /// <summary>16:10, Doom's 320×200 with square pixels.</summary>
         [LocalisableDescription(typeof(DoosuStrings), nameof(DoosuStrings.AspectSquarePixels))]
         SquarePixels,
+
+        /// <summary>16:9, as most wide screens are: Doom's picture a little wider than drawn.</summary>
+        [LocalisableDescription(typeof(DoosuStrings), nameof(DoosuStrings.AspectWide))]
+        Wide,
     }
 
     public enum DoosuMusic

@@ -51,6 +51,7 @@ namespace osu.Game.Rulesets.Doosu.Localisation
         public static LocalisableString AspectFill => get(nameof(AspectFill));
         public static LocalisableString AspectClassic => get(nameof(AspectClassic));
         public static LocalisableString AspectSquarePixels => get(nameof(AspectSquarePixels));
+        public static LocalisableString AspectWide => get(nameof(AspectWide));
         public static LocalisableString BrightnessHint => get(nameof(BrightnessHint));
         public static LocalisableString DownloadFreedoom => get(nameof(DownloadFreedoom));
         public static LocalisableString DownloadFreedoomTooltip(string version) => get(nameof(DownloadFreedoomTooltip), version);
@@ -88,6 +89,16 @@ namespace osu.Game.Rulesets.Doosu.Localisation
         public static LocalisableString DoomSkillDescription => get(nameof(DoomSkillDescription));
         public static LocalisableString NextLevelDescription => get(nameof(NextLevelDescription));
         public static LocalisableString StoryContinue => get(nameof(StoryContinue));
+        public static LocalisableString ReportBug => get(nameof(ReportBug));
+        public static LocalisableString ReportBugTooltip => get(nameof(ReportBugTooltip));
+        public static LocalisableString GiveFeedback => get(nameof(GiveFeedback));
+        public static LocalisableString GiveFeedbackTooltip => get(nameof(GiveFeedbackTooltip));
+        public static LocalisableString StarNote => get(nameof(StarNote));
+        public static LocalisableString OpenGitHub => get(nameof(OpenGitHub));
+        public static LocalisableString SectionGame => get(nameof(SectionGame));
+        public static LocalisableString SectionSound => get(nameof(SectionSound));
+        public static LocalisableString SectionControls => get(nameof(SectionControls));
+        public static LocalisableString SectionSupport => get(nameof(SectionSupport));
         public static LocalisableString BestAccuracy => get(nameof(BestAccuracy));
         public static LocalisableString BestTime => get(nameof(BestTime));
         public static LocalisableString FirstFinish => get(nameof(FirstFinish));
@@ -139,11 +150,12 @@ namespace osu.Game.Rulesets.Doosu.Localisation
                 "Doom'daki - ve + tuşları gibi: 7'ye kadar kenarlıklı daha küçük bir görüntü, 8 durum çubuğuyla tam ekran, 9 durum çubuğu olmadan tam ekran."),
             [nameof(Brightness)] = ("Brightness", "Parlaklık"),
             [nameof(AspectRatio)] = ("Aspect ratio", "Ekran oranı"),
-            [nameof(AspectRatioHint)] = ("The shape of Doom's picture. Classic and square pixels leave black bars at the sides on a wide screen.",
-                "Doom görüntüsünün şekli. Klasik ve kare piksellerde geniş ekranlarda kenarlarda siyah boşluk kalır."),
+            [nameof(AspectRatioHint)] = ("The shape of Doom's picture. On a screen of another shape, the rest is left black.",
+                "Doom görüntüsünün şekli. Ekranın şekli farklıysa kalan kısım siyah kalır."),
             [nameof(AspectFill)] = ("Fill the screen", "Ekranı doldur"),
             [nameof(AspectClassic)] = ("Classic (4:3)", "Klasik (4:3)"),
             [nameof(AspectSquarePixels)] = ("Square pixels (16:10)", "Kare pikseller (16:10)"),
+            [nameof(AspectWide)] = ("Wide (16:9)", "Geniş (16:9)"),
             [nameof(BrightnessHint)] = ("Doom's gamma correction, as its F11 key: 0 is the original picture, 10 the brightest.",
                 "Doom'un gama düzeltmesi, F11 tuşu gibi: 0 orijinal görüntü, 10 en parlak."),
             [nameof(MouseSensitivityHint)] = ("How fast the mouse turns in Doom. 1 is Doom's own speed.",
@@ -191,6 +203,19 @@ namespace osu.Game.Rulesets.Doosu.Localisation
             [nameof(DoomSkill)] = ("Doom skill", "Doom zorluğu"),
             [nameof(DoomSkillDescription)] = ("Doom skill: the map's star rating picks the skill Doom plays on.", "Doom zorluğu: haritanın yıldızı Doom'un hangi zorlukta oynanacağını belirler."),
             [nameof(NextLevelDescription)] = ("Level: the one the chosen save slot plays next, on any map.", "Bölüm: seçili kayıt slotunun sıradaki bölümü; hangi haritayı seçersen seç bu bölüm oynanır."),
+            [nameof(ReportBug)] = ("Report a bug", "Hata bildir"),
+            [nameof(ReportBugTooltip)] = ("Opens a new issue on GitHub, with your osu! and doosu! versions already filled in.",
+                "GitHub'da yeni bir hata kaydı açar; osu! ve doosu! sürümlerin hazır yazılı gelir."),
+            [nameof(GiveFeedback)] = ("Give feedback or an idea", "Geri bildirim ya da öneri gönder"),
+            [nameof(GiveFeedbackTooltip)] = ("Opens a new issue on GitHub for what you think of doosu! or what it could have.",
+                "doosu! hakkında düşündüklerin ya da eklenebilecekler için GitHub'da yeni bir kayıt açar."),
+            [nameof(StarNote)] = ("Enjoying doosu!? Would you leave it a star on GitHub? ⭐ I'd really love to hear what you think, too: every comment means a lot to me.",
+                "doosu!'yu beğendiysen GitHub'da bir yıldız bırakır mısın? ⭐ Ne düşündüğünü de çok merak ediyorum, yorumların benim için çok değerli."),
+            [nameof(OpenGitHub)] = ("doosu! on GitHub →", "GitHub'da doosu! →"),
+            [nameof(SectionGame)] = ("Game", "Oyun"),
+            [nameof(SectionSound)] = ("Sound", "Ses"),
+            [nameof(SectionControls)] = ("Controls and display", "Kontrol ve görüntü"),
+            [nameof(SectionSupport)] = ("Support", "Destek"),
             [nameof(StoryContinue)] = ("Fire or use to go on", "Devam etmek için ateş et ya da kullan"),
             [nameof(BestAccuracy)] = ("Best accuracy", "En iyi doğruluk"),
             [nameof(BestTime)] = ("Best time", "En iyi süre"),

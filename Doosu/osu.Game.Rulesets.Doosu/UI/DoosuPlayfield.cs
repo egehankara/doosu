@@ -19,16 +19,8 @@ namespace osu.Game.Rulesets.Doosu.UI
         {
             AddRangeInternal(new Drawable[]
             {
-                // Doom's 320x200 picture was made for 4:3 screens, where its pixels are taller than wide.
-                new Container
-                {
-                    RelativeSizeAxes = Axes.Both,
-                    FillMode = FillMode.Fit,
-                    FillAspectRatio = 4f / 3,
-                    Anchor = Anchor.Centre,
-                    Origin = Anchor.Centre,
-                    Child = Doom,
-                },
+                // The whole screen: the picture's shape is the Aspect ratio setting's (see DoomScreen).
+                Doom,
                 HitObjectContainer,
                 Songs,
             });
