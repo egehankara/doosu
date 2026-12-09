@@ -88,5 +88,21 @@
   "ViewSizeHint": "Ca tastele - și + din Doom: până la 7 o vedere mai mică cu margine, 8 tot ecranul cu bara de stare, 9 tot ecranul fără ea.",
   "Walk": "Mers (ține apăsat)",
   "Was": "înainte",
-  "Weapon": "Arma {0}"
+  "Weapon": "Arma {0}",
+  "ModFastMonsters": "Monștrii și proiectilele lor sunt mai rapide (-fast din Doom). Nightmare! are deja asta.",
+  "ModRespawn": "Monștrii uciși reînvie după un timp (-respawn din Doom). Nightmare! are deja asta.",
+  "ModPistolStart": "Fiecare nivel începe doar cu pistolul. Salvarea păstrează totuși ce aduni.",
+  "ModSuddenDeath": "Primul damage primit pică harta.",
+  "ModNoFail": "Moartea nu pică harta: nivelul o ia de la capăt. Nu contează pentru recordurile personale.",
+  "ModNoMonsters": "Fără monștri, doar nivelul de explorat. Nu contează pentru recordurile personale.",
+  "ModMirror": "Stânga și dreapta sunt inversate. Nu contează pentru recordurile personale.",
+  "ModMoonwalk": "Înainte și înapoi sunt inversate. Nu contează pentru recordurile personale.",
+  "ModDrunk": "Privirea ți se clatină singură. Nu contează pentru recordurile personale.",
+  "ModGodMode": "Nu primești damage. Nu contează pentru recordurile personale.",
+  "ModInfiniteAmmo": "Muniția nu ți se termină niciodată. Nu contează pentru recordurile personale.",
+  "ModAllWeapons": "Ai toate armele. Nu contează pentru recordurile personale.",
+  "ModTurbo": "Alergi de două ori mai repede. Nu contează pentru recordurile personale.",
+  "ModUnload": "Ține apăsat focul și arma trage foarte repede, dar fiecare foc consumă de trei ori mai multă muniție. Nu contează pentru recordurile personale.",
+  "NextWeapon": "Arma următoare",
+  "PreviousWeapon": "Arma anterioară"
 }

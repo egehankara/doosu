@@ -36,6 +36,24 @@ namespace osu.Game.Rulesets.Doosu.Localisation
         public static LocalisableString Weapon6 => weapon(6);
         public static LocalisableString Weapon7 => weapon(7);
         public static LocalisableString Automap => get(nameof(Automap));
+        public static LocalisableString NextWeapon => get(nameof(NextWeapon));
+        public static LocalisableString PreviousWeapon => get(nameof(PreviousWeapon));
+
+        // Mods
+        public static LocalisableString ModFastMonsters => get(nameof(ModFastMonsters));
+        public static LocalisableString ModRespawn => get(nameof(ModRespawn));
+        public static LocalisableString ModPistolStart => get(nameof(ModPistolStart));
+        public static LocalisableString ModSuddenDeath => get(nameof(ModSuddenDeath));
+        public static LocalisableString ModNoFail => get(nameof(ModNoFail));
+        public static LocalisableString ModNoMonsters => get(nameof(ModNoMonsters));
+        public static LocalisableString ModMirror => get(nameof(ModMirror));
+        public static LocalisableString ModMoonwalk => get(nameof(ModMoonwalk));
+        public static LocalisableString ModDrunk => get(nameof(ModDrunk));
+        public static LocalisableString ModGodMode => get(nameof(ModGodMode));
+        public static LocalisableString ModInfiniteAmmo => get(nameof(ModInfiniteAmmo));
+        public static LocalisableString ModAllWeapons => get(nameof(ModAllWeapons));
+        public static LocalisableString ModTurbo => get(nameof(ModTurbo));
+        public static LocalisableString ModUnload => get(nameof(ModUnload));
 
         // Settings
         public static LocalisableString Music => get(nameof(Music));

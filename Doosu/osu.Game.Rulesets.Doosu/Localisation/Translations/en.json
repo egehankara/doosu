@@ -88,5 +88,21 @@
   "ViewSizeHint": "As Doom's - and + keys: up to 7 a smaller view with a border, 8 the whole screen with the status bar, 9 the whole screen without it.",
   "Walk": "Walk (hold)",
   "Was": "was",
-  "Weapon": "Weapon {0}"
+  "Weapon": "Weapon {0}",
+  "ModFastMonsters": "Monsters and their shots are faster (Doom's -fast). Nightmare! already has this.",
+  "ModRespawn": "Killed monsters come back to life after a while (Doom's -respawn). Nightmare! already has this.",
+  "ModPistolStart": "Every level starts with only the pistol. Your save still keeps what you pick up.",
+  "ModSuddenDeath": "The first damage you take fails the map.",
+  "ModNoFail": "Dying does not fail the map: the level starts again. Does not count for personal bests.",
+  "ModNoMonsters": "No monsters, only the level to explore. Does not count for personal bests.",
+  "ModMirror": "Left and right are swapped. Does not count for personal bests.",
+  "ModMoonwalk": "Forward and backward are swapped. Does not count for personal bests.",
+  "ModDrunk": "Your view sways on its own. Does not count for personal bests.",
+  "ModGodMode": "You take no damage. Does not count for personal bests.",
+  "ModInfiniteAmmo": "Your ammo never runs out. Does not count for personal bests.",
+  "ModAllWeapons": "You have every weapon. Does not count for personal bests.",
+  "ModTurbo": "You run twice as fast. Does not count for personal bests.",
+  "ModUnload": "Hold fire and your weapon fires very fast, but each shot uses three times the ammo. Does not count for personal bests.",
+  "NextWeapon": "Next weapon",
+  "PreviousWeapon": "Previous weapon"
 }

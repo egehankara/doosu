@@ -88,5 +88,21 @@
   "ViewSizeHint": "Com les tecles - i + de Doom: fins a 7 una vista més petita amb vora, 8 tota la pantalla amb la barra d'estat, 9 tota la pantalla sense.",
   "Walk": "Caminar (mantén)",
   "Was": "abans",
-  "Weapon": "Arma {0}"
+  "Weapon": "Arma {0}",
+  "ModFastMonsters": "Els monstres i els seus trets són més ràpids (-fast de Doom). Nightmare! ja ho inclou.",
+  "ModRespawn": "Els monstres morts tornen a la vida al cap d'una estona (-respawn de Doom). Nightmare! ja ho inclou.",
+  "ModPistolStart": "Cada nivell comença només amb la pistola. La partida desada guarda igualment el que recullis.",
+  "ModSuddenDeath": "El primer dany que rebis fa fallar el mapa.",
+  "ModNoFail": "Morir no fa fallar el mapa: el nivell torna a començar. No compta per als rècords personals.",
+  "ModNoMonsters": "Sense monstres, només el nivell per explorar. No compta per als rècords personals.",
+  "ModMirror": "Esquerra i dreta estan invertides. No compta per als rècords personals.",
+  "ModMoonwalk": "Endavant i enrere estan invertits. No compta per als rècords personals.",
+  "ModDrunk": "La vista es gronxa tota sola. No compta per als rècords personals.",
+  "ModGodMode": "No reps dany. No compta per als rècords personals.",
+  "ModInfiniteAmmo": "La munició no s'acaba mai. No compta per als rècords personals.",
+  "ModAllWeapons": "Tens totes les armes. No compta per als rècords personals.",
+  "ModTurbo": "Corres el doble de ràpid. No compta per als rècords personals.",
+  "ModUnload": "Mantén el tret i l'arma dispara molt ràpid, però cada tret gasta el triple de munició. No compta per als rècords personals.",
+  "NextWeapon": "Arma següent",
+  "PreviousWeapon": "Arma anterior"
 }

@@ -75,6 +75,12 @@ namespace osu.Game.Rulesets.Doosu
         [LocalisableDescription(typeof(DoosuStrings), nameof(DoosuStrings.Automap))]
         Automap = 17,
 
+        [LocalisableDescription(typeof(DoosuStrings), nameof(DoosuStrings.NextWeapon))]
+        NextWeapon = 20,
+
+        [LocalisableDescription(typeof(DoosuStrings), nameof(DoosuStrings.PreviousWeapon))]
+        PreviousWeapon = 21,
+
         // 18 and 19 were quick save and quick load, which are gone: never use them again, as players may still have
         // bindings stored for them.
     }

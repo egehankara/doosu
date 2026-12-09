@@ -34,6 +34,7 @@ using osu.Game.Graphics.Sprites;
 using osu.Game.Rulesets.Doosu.Configuration;
 using osu.Game.Rulesets.Doosu.Engine;
 using osu.Game.Rulesets.Doosu.Localisation;
+using osu.Game.Rulesets.Doosu.Mods;
 using osu.Game.Rulesets.Doosu.Scoring;
 using osu.Game.Rulesets.Scoring;
 using osu.Game.Screens.Play;
@@ -58,6 +59,24 @@ namespace osu.Game.Rulesets.Doosu.UI
         private const int max_tics_per_frame = 5;
 
         private readonly DoomInput input = new DoomInput();
+
+        /// <summary>What the map's mods change in Doom.</summary>
+        public readonly DoosuModOptions Mods;
+
+        public DoomScreen(DoosuModOptions mods = default)
+        {
+            Mods = mods;
+            input.Mirror = mods.Mirror;
+            input.Moonwalk = mods.Moonwalk;
+            input.Drunk = mods.Drunk;
+            input.Turbo = mods.Turbo;
+        }
+
+        /// <summary>What the player carried into the level, given again when it starts over (No Fail, after dying).</summary>
+        private DoomInventory? startInventory;
+
+        /// <summary>The level as Doom has it loaded: a new one means the level started over.</summary>
+        private World? loadedWorld;
 
         private ManagedDoom.Doom? doom;
         private GameContent? content;
@@ -216,12 +235,14 @@ namespace osu.Game.Rulesets.Doosu.UI
                 Logger.Log($"doosu plays in save slot {slot} ({save.LevelName(isDoom2)})");
                 slotSave = save;
                 playTimeBefore = save.PlayTimeSeconds;
-                inventoryToGive = save.Inventory;
+                // Pistol Start: every level with only the pistol, though the save still carries on what the player has.
+                startInventory = inventoryToGive = Mods.PistolStart ? null : save.Inventory;
                 LevelName = save.LevelName(isDoom2);
                 skill = DoomSkill.ForStars(beatmap.Value.BeatmapInfo.StarRating);
                 Logger.Log($"doosu plays on skill {skill} ({DoomSkill.Name(skill)})");
 
-                var args = new CommandLineArgs(new[] { "-iwad", iwadPath, "-skill", skill.ToString() }.Concat(save.WarpArguments(isDoom2)).ToArray());
+                var args = new CommandLineArgs(new[] { "-iwad", iwadPath, "-skill", skill.ToString() }.Concat(save.WarpArguments(isDoom2)).Concat(Mods.Arguments).ToArray());
+                Logger.Log($"doosu plays with Doom options: {string.Join(' ', Mods.Arguments)}");
                 var doomConfig = new Config();
 
                 content = new GameContent(args);
@@ -267,6 +288,9 @@ namespace osu.Game.Rulesets.Doosu.UI
         protected override void LoadComplete()
         {
             base.LoadComplete();
+
+            if (healthProcessor is DoosuHealthProcessor doosuHealth)
+                doosuHealth.FailOnDamage = Mods.SuddenDeath;
 
             userInputManager = this.FindClosestParent<UserInputManager>();
             mouseHandler = host.AvailableInputHandlers.OfType<MouseHandler>().FirstOrDefault();
@@ -431,6 +455,7 @@ namespace osu.Game.Rulesets.Doosu.UI
                     updateStoryHint();
 
                 giveInventory();
+                applyCheats();
                 reportHealth();
                 reportTally();
 
@@ -590,11 +615,94 @@ namespace osu.Game.Rulesets.Doosu.UI
                 doom.Game.World.ConsolePlayer.SendMessage(DoomSkill.Name(skill).ToUpperInvariant());
             }
 
-            if (inventoryToGive == null || doom!.State != DoomState.Game || doom.Game.State != GameState.Level)
+            if (doom!.State != DoomState.Game || doom.Game.State != GameState.Level)
+                return;
+
+            // Doom loaded the level again after the player died (No Fail): they get back what they carried into it.
+            if (!ReferenceEquals(loadedWorld, doom.Game.World))
+            {
+                if (loadedWorld != null)
+                {
+                    inventoryToGive = startInventory;
+                    (healthProcessor as DoosuHealthProcessor)?.LevelRestarted();
+                }
+
+                loadedWorld = doom.Game.World;
+                unloadAmmo = null;
+            }
+
+            if (inventoryToGive == null)
                 return;
 
             inventoryToGive.ApplyTo(doom.Game.World.ConsolePlayer);
             inventoryToGive = null;
+        }
+
+        /// <summary>Ammo at the last tic, to see what Unload's shots used.</summary>
+        private int[]? unloadAmmo;
+
+        /// <summary>
+        /// Unload: while firing, the weapon goes on to its next frame every tic, and every shot uses three times the ammo.
+        /// </summary>
+        private void unload(ManagedDoom.Player player)
+        {
+            if (player.AttackDown)
+            {
+                var weapon = player.PlayerSprites[(int)PlayerSprite.Weapon];
+                if (weapon.State != null && weapon.Tics > 1)
+                    weapon.Tics = 1;
+            }
+
+            if (unloadAmmo != null && !Mods.InfiniteAmmo)
+            {
+                for (int i = 0; i < unloadAmmo.Length; i++)
+                {
+                    int used = unloadAmmo[i] - player.Ammo[i];
+                    if (used > 0)
+                        player.Ammo[i] = Math.Max(0, player.Ammo[i] - 2 * used);
+                }
+            }
+
+            unloadAmmo = (int[])player.Ammo.Clone();
+        }
+
+        /// <summary>The cheat mods, kept up every tic while the level is played.</summary>
+        private void applyCheats()
+        {
+            if (!(Mods.Cheats || Mods.Unload) || doom!.State != DoomState.Game || doom.Game.State != GameState.Level)
+                return;
+
+            var player = doom.Game.World.ConsolePlayer;
+
+            if (Mods.GodMode)
+                player.Cheats |= CheatFlags.GodMode;
+
+            if (Mods.AllWeapons)
+            {
+                var mode = doom.Options.GameMode;
+
+                for (int i = 0; i < (int)WeaponType.Count; i++)
+                {
+                    var weapon = (WeaponType)i;
+
+                    // As Doom's own weapons cheat: no plasma gun or BFG in the shareware game, no super shotgun outside Doom II.
+                    if (mode == GameMode.Shareware && (weapon == WeaponType.Plasma || weapon == WeaponType.Bfg))
+                        continue;
+                    if (mode != GameMode.Commercial && weapon == WeaponType.SuperShotgun)
+                        continue;
+
+                    player.WeaponOwned[i] = true;
+                }
+            }
+
+            if (Mods.Unload)
+                unload(player);
+
+            if (Mods.InfiniteAmmo)
+            {
+                for (int i = 0; i < (int)AmmoType.Count; i++)
+                    player.Ammo[i] = player.MaxAmmo[i];
+            }
         }
 
         /// <summary>
@@ -743,7 +851,8 @@ namespace osu.Game.Rulesets.Doosu.UI
                 {
                     Episode = options.Episode,
                     Map = options.IntermissionInfo.NextLevel + 1,
-                    Inventory = DoomInventory.From(player),
+                    // With cheats, the player carries on with what they brought into the level.
+                    Inventory = Mods.Cheats ? slotSave.Inventory : DoomInventory.From(player),
                 };
             }
 
@@ -763,6 +872,10 @@ namespace osu.Game.Rulesets.Doosu.UI
         private void recordBests()
         {
             if (doom?.State != DoomState.Game || doom.Game.World == null || iwadPath == null)
+                return;
+
+            // Easier mods (No Fail, No Monsters) do not count.
+            if (!Mods.CountsForBests)
                 return;
 
             try
@@ -819,6 +932,14 @@ namespace osu.Game.Rulesets.Doosu.UI
             {
                 // Doom opens and closes its map on the key event itself, not from the held keys.
                 doom?.PostEvent(new DoomEvent(EventType.KeyDown, DoomKey.Tab));
+                return true;
+            }
+
+            if (e.Action is DoosuAction.NextWeapon or DoosuAction.PreviousWeapon)
+            {
+                if (!StoryShowing && !LevelFinished && doom?.Game.World?.ConsolePlayer is ManagedDoom.Player player && player.Health > 0
+                    && WeaponWheel.Next(player, doom.Game.World.Options.GameMode, e.Action == DoosuAction.NextWeapon ? 1 : -1) is ManagedDoom.WeaponType weapon)
+                    player.PendingWeapon = weapon;
                 return true;
             }
 

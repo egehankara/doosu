@@ -42,6 +42,10 @@ Pour mettre à jour, remplace le `.dll` ; pour retirer doosu!, supprime-le. Tes 
 
 Les ennemis tués, les objets et les secrets remplacent les résultats de frappe d'osu!. Leur moyenne est ta précision, donc **SS veut dire 100 % pour les trois**. Les résultats affichent le niveau, la difficulté, ton temps face au temps par, et tes records pour ce niveau et cette difficulté.
 
+## Mods
+
+**Plus durs :** Fast Monsters (×1,12), Respawn (×1,06), Pistol Start (chaque niveau commence avec le pistolet seul), Sudden Death (le premier dégât fait échouer). **Plus faciles :** No Fail (mourir recommence le niveau), No Monsters (×0,1). **Triches :** God Mode, Infinite Ammo, All Weapons. **Fun :** Mirror (gauche et droite inversées), Moonwalk (avant et arrière inversés), Drunk (la vue tangue), Turbo (course deux fois plus rapide), Unload. Avec No Fail, No Monsters, les triches ou les mods fun, le score ne compte pas pour les records personnels. Nightmare! inclut déjà Fast Monsters et Respawn.
+
 ## Paramètres
 
 Dans **Paramètres > Jeu > doosu!** :
@@ -68,7 +72,7 @@ doosu! parle toutes les langues d'osu!.
 | Utiliser / ouvrir | E ou Espace |
 | Marcher | Maintenir Maj |
 | Pas de côté à la souris | Maintenir Alt |
-| Armes | 1 à 7 |
+| Armes | 1 à 7 ou molette de la souris |
 | Carte | Tab |
 
 Toutes les touches se changent dans les raccourcis d'osu!.

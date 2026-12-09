@@ -42,6 +42,10 @@ Güncellemek için `.dll` dosyasını yenisiyle değiştir; kaldırmak için sil
 
 Öldürmeler, eşyalar ve gizli bölgeler osu!'nun vuruş sonuçlarının yerini alır. Üçünün ortalaması isabet oranındır, yani **SS, üçünde de %100 demek**. Sonuç ekranı bölümü, zorluğu, süreni par süresiyle birlikte ve o bölüm ile zorluktaki kişisel rekorlarını gösterir.
 
+## Modlar
+
+**Zorlaştıranlar:** Fast Monsters (×1,12), Respawn (×1,06), Pistol Start (her seviye yalnızca tabancayla başlar), Sudden Death (ilk hasarda başarısız). **Kolaylaştıranlar:** No Fail (ölünce seviye baştan başlar), No Monsters (×0,1). **Hileler:** God Mode, Infinite Ammo, All Weapons. **Eğlence:** Mirror (sağ-sol ters), Moonwalk (ileri-geri ters), Drunk (bakış sallanır), Turbo (iki kat hızlı koşu), Unload. No Fail, No Monsters, hile ya da eğlence modlarıyla alınan skorlar kişisel rekorlara sayılmaz. Nightmare!'da Fast Monsters ve Respawn zaten var.
+
 ## Ayarlar
 
 **Ayarlar > Oynanış > doosu!** altında:
@@ -68,7 +72,7 @@ doosu!, osu!'nun konuştuğu her dili konuşur.
 | Kullan / aç | E veya Boşluk |
 | Yürüme | Shift'e basılı tut |
 | Fareyle yana kayma | Alt'a basılı tut |
-| Silahlar | 1 ile 7 arası |
+| Silahlar | 1 ile 7 arası veya fare tekerleği |
 | Otomatik harita | Tab |
 
 Tüm tuşlar osu!'nun tuş atamalarından değiştirilebilir.

@@ -42,6 +42,10 @@ Aby zaktualizować, podmień plik `.dll`; aby usunąć doosu!, skasuj go. Zapisy
 
 Zabójstwa, przedmioty i sekrety zastępują wyniki trafień z osu!. Ich średnia to twoja celność, więc **SS to 100% we wszystkich trzech**. Wyniki pokazują poziom, trudność, twój czas na tle czasu par oraz twoje rekordy na tym poziomie i trudności.
 
+## Mody
+
+**Trudniejsze:** Fast Monsters (×1,12), Respawn (×1,06), Pistol Start (każdy poziom tylko z pistoletem), Sudden Death (pierwsze obrażenia oblewają mapę). **Łatwiejsze:** No Fail (śmierć restartuje poziom), No Monsters (×0,1). **Kody:** God Mode, Infinite Ammo, All Weapons. **Zabawa:** Mirror (lewo i prawo zamienione), Moonwalk (przód i tył zamienione), Drunk (widok się kołysze), Turbo (bieg dwa razy szybszy), Unload. Wyniki z No Fail, No Monsters, kodami lub modami dla zabawy nie liczą się do rekordów osobistych. Nightmare! ma już Fast Monsters i Respawn.
+
 ## Ustawienia
 
 W **Ustawienia > Rozgrywka > doosu!**:
@@ -68,7 +72,7 @@ doosu! mówi w każdym języku, w którym mówi osu!.
 | Użyj / otwórz | E lub Spacja |
 | Chód | Przytrzymaj Shift |
 | Ruch w bok myszą | Przytrzymaj Alt |
-| Broń | 1–7 |
+| Broń | 1–7 lub kółko myszy |
 | Automapa | Tab |
 
 Wszystkie klawisze można zmienić w przypisaniach klawiszy osu!.

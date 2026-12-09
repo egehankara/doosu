@@ -88,5 +88,21 @@
   "ViewSizeHint": "Som Dooms - och + tangenter: upp till 7 en mindre vy med kant, 8 hela skärmen med statusfältet, 9 hela skärmen utan.",
   "Walk": "Gå (håll)",
   "Was": "förut",
-  "Weapon": "Vapen {0}"
+  "Weapon": "Vapen {0}",
+  "ModFastMonsters": "Monster och deras skott är snabbare (Dooms -fast). Nightmare! har redan detta.",
+  "ModRespawn": "Dödade monster vaknar till liv efter en stund (Dooms -respawn). Nightmare! har redan detta.",
+  "ModPistolStart": "Varje nivå börjar med bara pistolen. Sparningen behåller ändå det du plockar upp.",
+  "ModSuddenDeath": "Den första skadan du tar underkänner mappen.",
+  "ModNoFail": "Att dö underkänner inte mappen: nivån börjar om. Räknas inte till personliga rekord.",
+  "ModNoMonsters": "Inga monster, bara nivån att utforska. Räknas inte till personliga rekord.",
+  "ModMirror": "Vänster och höger är omkastade. Räknas inte till personliga rekord.",
+  "ModMoonwalk": "Framåt och bakåt är omkastade. Räknas inte till personliga rekord.",
+  "ModDrunk": "Din blick gungar av sig själv. Räknas inte till personliga rekord.",
+  "ModGodMode": "Du tar ingen skada. Räknas inte till personliga rekord.",
+  "ModInfiniteAmmo": "Din ammunition tar aldrig slut. Räknas inte till personliga rekord.",
+  "ModAllWeapons": "Du har alla vapen. Räknas inte till personliga rekord.",
+  "ModTurbo": "Du springer dubbelt så fort. Räknas inte till personliga rekord.",
+  "ModUnload": "Håll in eld så skjuter vapnet väldigt snabbt, men varje skott drar tre gånger så mycket ammunition. Räknas inte till personliga rekord.",
+  "NextWeapon": "Nästa vapen",
+  "PreviousWeapon": "Föregående vapen"
 }

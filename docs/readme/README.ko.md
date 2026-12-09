@@ -42,6 +42,10 @@
 
 처치, 아이템, 비밀이 osu!의 판정을 대신합니다. 이 셋의 평균이 정확도이므로, **SS는 셋 모두 100%라는 뜻**입니다. 결과 화면에는 레벨, 난이도, 파 타임과 비교한 시간, 그리고 그 레벨과 난이도의 개인 최고 기록이 표시됩니다.
 
+## 모드
+
+**어렵게:** Fast Monsters (×1.12), Respawn (×1.06), Pistol Start (모든 레벨을 권총만 들고 시작), Sudden Death (첫 피해에 실패). **쉽게:** No Fail (죽으면 레벨 재시작), No Monsters (×0.1). **치트:** God Mode, Infinite Ammo, All Weapons. **재미:** Mirror (좌우 반전), Moonwalk (앞뒤 반전), Drunk (시야가 흔들림), Turbo (두 배 빠르게 달리기), Unload. No Fail, No Monsters, 치트 또는 재미 모드 점수는 개인 최고 기록에 포함되지 않습니다. Nightmare!에는 Fast Monsters와 Respawn이 이미 포함되어 있습니다.
+
 ## 설정
 
 **설정 > 게임플레이 > doosu!** 에서:
@@ -68,7 +72,7 @@ doosu!는 osu!가 지원하는 모든 언어를 지원합니다.
 | 사용 / 열기 | E 또는 Space |
 | 걷기 | Shift 누르고 있기 |
 | 마우스로 옆걸음 | Alt 누르고 있기 |
-| 무기 | 1~7 |
+| 무기 | 1~7 또는 마우스 휠 |
 | 자동 지도 | Tab |
 
 모든 키는 osu!의 키 설정에서 바꿀 수 있습니다.

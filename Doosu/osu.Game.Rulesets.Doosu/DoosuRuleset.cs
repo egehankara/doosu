@@ -15,12 +15,15 @@ using osu.Game.Rulesets.Doosu.Configuration;
 using osu.Game.Rulesets.Doosu.Beatmaps;
 using osu.Game.Rulesets.Doosu.Engine;
 using osu.Game.Rulesets.Doosu.Localisation;
+using osu.Game.Rulesets.Doosu.Mods;
 using osu.Game.Rulesets.Doosu.Scoring;
+using osu.Game.Rulesets.Doosu.Skinning;
 using osu.Game.Rulesets.Doosu.UI;
 using osu.Game.Rulesets.Mods;
 using osu.Game.Rulesets.Scoring;
 using osu.Game.Rulesets.UI;
 using osu.Game.Scoring;
+using osu.Game.Skinning;
 using osu.Game.Screens.Ranking.Statistics;
 using osu.Framework.Localisation;
 
@@ -49,7 +52,13 @@ namespace osu.Game.Rulesets.Doosu
         // Health is the Doom player's health, not something judgements change.
         public override HealthProcessor CreateHealthProcessor(double drainStartTime) => new DoosuHealthProcessor();
 
-        public override IEnumerable<Mod> GetModsFor(ModType type) => Array.Empty<Mod>();
+        public override IEnumerable<Mod> GetModsFor(ModType type) => type switch
+        {
+            ModType.DifficultyIncrease => DoosuMods.DIFFICULTY_INCREASE,
+            ModType.DifficultyReduction => DoosuMods.DIFFICULTY_REDUCTION,
+            ModType.Fun => DoosuMods.FUN,
+            _ => Array.Empty<Mod>(),
+        };
 
         public override ScoreProcessor CreateScoreProcessor() => new DoosuScoreProcessor(this);
 
@@ -101,6 +110,8 @@ namespace osu.Game.Rulesets.Doosu
                 : Array.Empty<StatisticItem>();
 
         // Only gameplay has key bindings: doosu! has no editor, and osu! would list the gameplay ones under Editor too.
+        public override ISkin CreateSkinTransformer(ISkin skin, IBeatmap beatmap) => new DoosuSkinTransformer(skin);
+
         public override IEnumerable<KeyBinding> GetDefaultKeyBindings(int variant = 0) => variant == 0 ? gameplay_bindings : Array.Empty<KeyBinding>();
 
         private static readonly KeyBinding[] gameplay_bindings =
@@ -127,6 +138,8 @@ namespace osu.Game.Rulesets.Doosu
             new KeyBinding(InputKey.Number6, DoosuAction.Weapon6),
             new KeyBinding(InputKey.Number7, DoosuAction.Weapon7),
             new KeyBinding(InputKey.Tab, DoosuAction.Automap),
+            new KeyBinding(InputKey.MouseWheelDown, DoosuAction.NextWeapon),
+            new KeyBinding(InputKey.MouseWheelUp, DoosuAction.PreviousWeapon),
         };
 
         public override IRulesetConfigManager CreateConfig(SettingsStore? settings) => new DoosuRulesetConfigManager(settings, RulesetInfo);

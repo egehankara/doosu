@@ -88,5 +88,21 @@
   "ViewSizeHint": "Wie Dooms Tasten - und +: bis 7 eine kleinere Sicht mit Rahmen, 8 der ganze Bildschirm mit Statusleiste, 9 der ganze Bildschirm ohne.",
   "Walk": "Gehen (halten)",
   "Was": "vorher",
-  "Weapon": "Waffe {0}"
+  "Weapon": "Waffe {0}",
+  "ModFastMonsters": "Monster und ihre Geschosse sind schneller (Dooms -fast). Nightmare! hat das schon.",
+  "ModRespawn": "Getötete Monster erwachen nach einer Weile wieder (Dooms -respawn). Nightmare! hat das schon.",
+  "ModPistolStart": "Jedes Level beginnt nur mit der Pistole. Dein Spielstand behält trotzdem, was du aufsammelst.",
+  "ModSuddenDeath": "Der erste Schaden lässt die Map scheitern.",
+  "ModNoFail": "Sterben lässt die Map nicht scheitern: Das Level beginnt von vorn. Zählt nicht für persönliche Bestwerte.",
+  "ModNoMonsters": "Keine Monster, nur das Level zum Erkunden. Zählt nicht für persönliche Bestwerte.",
+  "ModMirror": "Links und rechts sind vertauscht. Zählt nicht für persönliche Bestwerte.",
+  "ModMoonwalk": "Vorwärts und rückwärts sind vertauscht. Zählt nicht für persönliche Bestwerte.",
+  "ModDrunk": "Deine Sicht schwankt von selbst. Zählt nicht für persönliche Bestwerte.",
+  "ModGodMode": "Du nimmst keinen Schaden. Zählt nicht für persönliche Bestwerte.",
+  "ModInfiniteAmmo": "Deine Munition geht nie aus. Zählt nicht für persönliche Bestwerte.",
+  "ModAllWeapons": "Du hast alle Waffen. Zählt nicht für persönliche Bestwerte.",
+  "ModTurbo": "Du rennst doppelt so schnell. Zählt nicht für persönliche Bestwerte.",
+  "ModUnload": "Halte Feuer gedrückt und deine Waffe schießt sehr schnell, aber jeder Schuss braucht dreimal so viel Munition. Zählt nicht für persönliche Bestwerte.",
+  "NextWeapon": "Nächste Waffe",
+  "PreviousWeapon": "Vorherige Waffe"
 }

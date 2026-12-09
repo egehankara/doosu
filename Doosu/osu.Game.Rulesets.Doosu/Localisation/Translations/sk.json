@@ -88,5 +88,21 @@
   "ViewSizeHint": "Ako klávesy - a + v Doome: do 7 menší pohľad s okrajom, 8 celá obrazovka so stavovým riadkom, 9 celá obrazovka bez neho.",
   "Walk": "Chôdza (drž)",
   "Was": "predtým",
-  "Weapon": "Zbraň {0}"
+  "Weapon": "Zbraň {0}",
+  "ModFastMonsters": "Príšery a ich strely sú rýchlejšie (-fast z Doomu). Nightmare! to už má.",
+  "ModRespawn": "Zabité príšery po chvíli ožijú (-respawn z Doomu). Nightmare! to už má.",
+  "ModPistolStart": "Každý level začína len s pištoľou. Uložená hra si aj tak pamätá, čo zoberieš.",
+  "ModSuddenDeath": "Prvé utrpené zranenie mapu nesplní.",
+  "ModNoFail": "Smrť mapu nepokazí: level začne znova. Nepočíta sa do osobných rekordov.",
+  "ModNoMonsters": "Žiadne príšery, len level na preskúmanie. Nepočíta sa do osobných rekordov.",
+  "ModMirror": "Vľavo a vpravo sú vymenené. Nepočíta sa do osobných rekordov.",
+  "ModMoonwalk": "Dopredu a dozadu sú vymenené. Nepočíta sa do osobných rekordov.",
+  "ModDrunk": "Pohľad sa sám kolíše. Nepočíta sa do osobných rekordov.",
+  "ModGodMode": "Nedostávaš žiadne zranenie. Nepočíta sa do osobných rekordov.",
+  "ModInfiniteAmmo": "Náboje ti nikdy nedôjdu. Nepočíta sa do osobných rekordov.",
+  "ModAllWeapons": "Máš všetky zbrane. Nepočíta sa do osobných rekordov.",
+  "ModTurbo": "Bežíš dvakrát rýchlejšie. Nepočíta sa do osobných rekordov.",
+  "ModUnload": "Drž streľbu a zbraň strieľa veľmi rýchlo, ale každý výstrel minie trojnásobok nábojov. Nepočíta sa do osobných rekordov.",
+  "NextWeapon": "Ďalšia zbraň",
+  "PreviousWeapon": "Predchádzajúca zbraň"
 }

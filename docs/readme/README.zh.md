@@ -42,6 +42,10 @@
 
 击杀、物品和秘密取代了 osu! 的打击判定。三者的平均值就是你的准确率，所以 **SS 意味着三项都是 100%**。结算会显示关卡、难度、你的用时与标准时间（par）的对比，以及你在该关卡和难度下的个人最佳。
 
+## 模组
+
+**更难：** Fast Monsters（×1.12）、Respawn（×1.06）、Pistol Start（每关只带手枪开始）、Sudden Death（第一次受伤即失败）。**更易：** No Fail（死亡后重开关卡）、No Monsters（×0.1）。**作弊：** God Mode、Infinite Ammo、All Weapons。**娱乐：** Mirror（左右互换）、Moonwalk（前后互换）、Drunk（视角摇晃）、Turbo（奔跑速度翻倍）、Unload。使用 No Fail、No Monsters、作弊或娱乐模组的成绩不计入个人最佳。Nightmare! 已包含 Fast Monsters 和 Respawn。
+
 ## 设置
 
 在 **设置 > 游戏 > doosu!** 中：
@@ -68,7 +72,7 @@ doosu! 支持 osu! 的所有语言。
 | 使用 / 打开 | E 或 空格 |
 | 慢走 | 按住 Shift |
 | 用鼠标平移 | 按住 Alt |
-| 武器 | 1 到 7 |
+| 武器 | 1 到 7 或鼠标滚轮 |
 | 自动地图 | Tab |
 
 所有按键都可以在 osu! 的按键绑定中修改。

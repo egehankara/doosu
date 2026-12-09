@@ -88,5 +88,21 @@
   "ViewSizeHint": "Kaip Doom klavišai - ir +: iki 7 – mažesnis vaizdas su rėmeliu, 8 – visas ekranas su būsenos juosta, 9 – visas ekranas be jos.",
   "Walk": "Eiti (laikyk)",
   "Was": "anksčiau",
-  "Weapon": "Ginklas {0}"
+  "Weapon": "Ginklas {0}",
+  "ModFastMonsters": "Monstrai ir jų šūviai greitesni (Doom -fast). Nightmare! tai jau turi.",
+  "ModRespawn": "Nužudyti monstrai po kurio laiko atgyja (Doom -respawn). Nightmare! tai jau turi.",
+  "ModPistolStart": "Kiekvienas lygis prasideda tik su pistoletu. Išsaugojimas vis tiek išlaiko, ką surenki.",
+  "ModSuddenDeath": "Pirmoji gauta žala sužlugdo žemėlapį.",
+  "ModNoFail": "Mirtis nesužlugdo žemėlapio: lygis prasideda iš naujo. Neįskaičiuojama į asmeninius rekordus.",
+  "ModNoMonsters": "Jokių monstrų, tik lygis tyrinėti. Neįskaičiuojama į asmeninius rekordus.",
+  "ModMirror": "Kairė ir dešinė sukeistos. Neįskaičiuojama į asmeninius rekordus.",
+  "ModMoonwalk": "Pirmyn ir atgal sukeisti. Neįskaičiuojama į asmeninius rekordus.",
+  "ModDrunk": "Žvilgsnis pats siūbuoja. Neįskaičiuojama į asmeninius rekordus.",
+  "ModGodMode": "Negauni žalos. Neįskaičiuojama į asmeninius rekordus.",
+  "ModInfiniteAmmo": "Šaudmenys niekada nesibaigia. Neįskaičiuojama į asmeninius rekordus.",
+  "ModAllWeapons": "Turi visus ginklus. Neįskaičiuojama į asmeninius rekordus.",
+  "ModTurbo": "Bėgi dvigubai greičiau. Neįskaičiuojama į asmeninius rekordus.",
+  "ModUnload": "Laikyk šūvį ir ginklas šaudo labai greitai, bet kiekvienas šūvis sunaudoja triskart daugiau šaudmenų. Neįskaičiuojama į asmeninius rekordus.",
+  "NextWeapon": "Kitas ginklas",
+  "PreviousWeapon": "Ankstesnis ginklas"
 }

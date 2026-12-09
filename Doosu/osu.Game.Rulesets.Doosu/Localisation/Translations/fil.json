@@ -88,5 +88,21 @@
   "ViewSizeHint": "Tulad ng - at + keys ng Doom: hanggang 7 mas maliit na view na may border, 8 buong screen na may status bar, 9 buong screen nang wala nito.",
   "Walk": "Maglakad (pindutin nang matagal)",
   "Was": "dati",
-  "Weapon": "Armas {0}"
+  "Weapon": "Armas {0}",
+  "ModFastMonsters": "Mas mabilis ang mga halimaw at ang kanilang mga tira (-fast ng Doom). Mayroon na nito ang Nightmare!.",
+  "ModRespawn": "Nabubuhay muli ang mga napatay na halimaw pagkaraan ng ilang sandali (-respawn ng Doom). Mayroon na nito ang Nightmare!.",
+  "ModPistolStart": "Bawat level ay nagsisimula sa pistol lamang. Itinatago pa rin ng save mo ang mga napulot mo.",
+  "ModSuddenDeath": "Ang unang pinsalang matanggap mo ay magpapabagsak sa map.",
+  "ModNoFail": "Hindi pinababagsak ng pagkamatay ang map: magsisimula muli ang level. Hindi binibilang sa personal bests.",
+  "ModNoMonsters": "Walang halimaw, ang level lang na tutuklasin. Hindi binibilang sa personal bests.",
+  "ModMirror": "Nagpalit ang kaliwa at kanan. Hindi binibilang sa personal bests.",
+  "ModMoonwalk": "Nagpalit ang harap at likod. Hindi binibilang sa personal bests.",
+  "ModDrunk": "Kusang umuuga ang tingin mo. Hindi binibilang sa personal bests.",
+  "ModGodMode": "Hindi ka tinatamaan ng pinsala. Hindi binibilang sa personal bests.",
+  "ModInfiniteAmmo": "Hindi nauubos ang bala mo. Hindi binibilang sa personal bests.",
+  "ModAllWeapons": "Nasa iyo ang lahat ng armas. Hindi binibilang sa personal bests.",
+  "ModTurbo": "Dalawang beses kang mas mabilis tumakbo. Hindi binibilang sa personal bests.",
+  "ModUnload": "Pindutin nang matagal ang pagbaril at napakabilis bumaril ng armas mo, pero triple ang balang nagagamit sa bawat putok. Hindi binibilang sa personal bests.",
+  "NextWeapon": "Susunod na armas",
+  "PreviousWeapon": "Nakaraang armas"
 }

@@ -88,5 +88,21 @@
   "ViewSizeHint": "Seperti tombol - dan + di Doom: sampai 7 tampilan lebih kecil dengan bingkai, 8 layar penuh dengan bilah status, 9 layar penuh tanpanya.",
   "Walk": "Jalan (tahan)",
   "Was": "sebelumnya",
-  "Weapon": "Senjata {0}"
+  "Weapon": "Senjata {0}",
+  "ModFastMonsters": "Monster dan tembakannya lebih cepat (-fast Doom). Nightmare! sudah memilikinya.",
+  "ModRespawn": "Monster yang dibunuh hidup kembali setelah beberapa saat (-respawn Doom). Nightmare! sudah memilikinya.",
+  "ModPistolStart": "Setiap level dimulai hanya dengan pistol. Simpananmu tetap menyimpan apa yang kamu ambil.",
+  "ModSuddenDeath": "Kerusakan pertama yang kamu terima menggagalkan map.",
+  "ModNoFail": "Mati tidak menggagalkan map: level dimulai ulang. Tidak dihitung untuk rekor pribadi.",
+  "ModNoMonsters": "Tanpa monster, hanya level untuk dijelajahi. Tidak dihitung untuk rekor pribadi.",
+  "ModMirror": "Kiri dan kanan tertukar. Tidak dihitung untuk rekor pribadi.",
+  "ModMoonwalk": "Maju dan mundur tertukar. Tidak dihitung untuk rekor pribadi.",
+  "ModDrunk": "Pandanganmu bergoyang sendiri. Tidak dihitung untuk rekor pribadi.",
+  "ModGodMode": "Kamu tidak menerima kerusakan. Tidak dihitung untuk rekor pribadi.",
+  "ModInfiniteAmmo": "Amunisimu tidak pernah habis. Tidak dihitung untuk rekor pribadi.",
+  "ModAllWeapons": "Kamu punya semua senjata. Tidak dihitung untuk rekor pribadi.",
+  "ModTurbo": "Kamu berlari dua kali lebih cepat. Tidak dihitung untuk rekor pribadi.",
+  "ModUnload": "Tahan tembak dan senjatamu menembak sangat cepat, tetapi tiap tembakan memakai amunisi tiga kali lipat. Tidak dihitung untuk rekor pribadi.",
+  "NextWeapon": "Senjata berikutnya",
+  "PreviousWeapon": "Senjata sebelumnya"
 }

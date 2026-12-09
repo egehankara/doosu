@@ -88,5 +88,21 @@
   "ViewSizeHint": "Jak klawisze - i + w Doomie: do 7 mniejszy widok z ramką, 8 cały ekran z paskiem stanu, 9 cały ekran bez niego.",
   "Walk": "Chód (przytrzymaj)",
   "Was": "było",
-  "Weapon": "Broń {0}"
+  "Weapon": "Broń {0}",
+  "ModFastMonsters": "Potwory i ich pociski są szybsze (-fast z Dooma). Nightmare! już to ma.",
+  "ModRespawn": "Zabite potwory po chwili wracają do życia (-respawn z Dooma). Nightmare! już to ma.",
+  "ModPistolStart": "Każdy poziom zaczynasz tylko z pistoletem. Zapis nadal zachowuje to, co podniesiesz.",
+  "ModSuddenDeath": "Pierwsze otrzymane obrażenia oblewają mapę.",
+  "ModNoFail": "Śmierć nie oblewa mapy: poziom zaczyna się od nowa. Nie liczy się do rekordów osobistych.",
+  "ModNoMonsters": "Bez potworów, tylko poziom do zwiedzania. Nie liczy się do rekordów osobistych.",
+  "ModMirror": "Lewo i prawo są zamienione. Nie liczy się do rekordów osobistych.",
+  "ModMoonwalk": "Przód i tył są zamienione. Nie liczy się do rekordów osobistych.",
+  "ModDrunk": "Widok sam się kołysze. Nie liczy się do rekordów osobistych.",
+  "ModGodMode": "Nie otrzymujesz obrażeń. Nie liczy się do rekordów osobistych.",
+  "ModInfiniteAmmo": "Amunicja nigdy się nie kończy. Nie liczy się do rekordów osobistych.",
+  "ModAllWeapons": "Masz każdą broń. Nie liczy się do rekordów osobistych.",
+  "ModTurbo": "Biegasz dwa razy szybciej. Nie liczy się do rekordów osobistych.",
+  "ModUnload": "Przytrzymaj strzał, a broń strzela bardzo szybko, ale każdy strzał zużywa trzy razy więcej amunicji. Nie liczy się do rekordów osobistych.",
+  "NextWeapon": "Następna broń",
+  "PreviousWeapon": "Poprzednia broń"
 }

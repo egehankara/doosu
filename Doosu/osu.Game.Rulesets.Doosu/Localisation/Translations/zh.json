@@ -88,5 +88,21 @@
   "ViewSizeHint": "同 Doom 的 - 和 + 键：7 及以下为带边框的较小画面，8 为带状态栏的全屏，9 为不带状态栏的全屏。",
   "Walk": "步行（按住）",
   "Was": "之前",
-  "Weapon": "武器 {0}"
+  "Weapon": "武器 {0}",
+  "ModFastMonsters": "怪物及其攻击更快（Doom 的 -fast）。Nightmare! 已包含此效果。",
+  "ModRespawn": "被杀死的怪物会在一段时间后复活（Doom 的 -respawn）。Nightmare! 已包含此效果。",
+  "ModPistolStart": "每个关卡都只带手枪开始。你捡到的东西仍会保留在存档中。",
+  "ModSuddenDeath": "受到第一次伤害即判定谱面失败。",
+  "ModNoFail": "死亡不会导致谱面失败：关卡会重新开始。不计入个人最佳。",
+  "ModNoMonsters": "没有怪物，只有关卡可供探索。不计入个人最佳。",
+  "ModMirror": "左右互换。不计入个人最佳。",
+  "ModMoonwalk": "前后互换。不计入个人最佳。",
+  "ModDrunk": "视角会自己摇晃。不计入个人最佳。",
+  "ModGodMode": "你不会受到伤害。不计入个人最佳。",
+  "ModInfiniteAmmo": "弹药永不耗尽。不计入个人最佳。",
+  "ModAllWeapons": "你拥有所有武器。不计入个人最佳。",
+  "ModTurbo": "你的奔跑速度翻倍。不计入个人最佳。",
+  "ModUnload": "按住开火，武器会极速射击，但每一发消耗三倍弹药。不计入个人最佳。",
+  "NextWeapon": "下一把武器",
+  "PreviousWeapon": "上一把武器"
 }

@@ -4,6 +4,7 @@
 using osu.Framework.Allocation;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
+using osu.Game.Rulesets.Doosu.Mods;
 using osu.Game.Rulesets.UI;
 
 namespace osu.Game.Rulesets.Doosu.UI
@@ -11,12 +12,14 @@ namespace osu.Game.Rulesets.Doosu.UI
     [Cached]
     public partial class DoosuPlayfield : Playfield
     {
-        public readonly DoomScreen Doom = new DoomScreen { RelativeSizeAxes = Axes.Both };
+        public readonly DoomScreen Doom;
 
         public readonly SongPlayer Songs = new SongPlayer();
 
-        public DoosuPlayfield()
+        public DoosuPlayfield(DoosuModOptions mods = default)
         {
+            Doom = new DoomScreen(mods) { RelativeSizeAxes = Axes.Both };
+
             AddRangeInternal(new Drawable[]
             {
                 // The whole screen: the picture's shape is the Aspect ratio setting's (see DoomScreen).

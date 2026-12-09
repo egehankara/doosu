@@ -88,5 +88,21 @@
   "ViewSizeHint": "Kao Doomove tipke - i +: do 7 manji pogled s obrubom, 8 cijeli zaslon s trakom stanja, 9 cijeli zaslon bez nje.",
   "Walk": "Hodanje (drži)",
   "Was": "prije",
-  "Weapon": "Oružje {0}"
+  "Weapon": "Oružje {0}",
+  "ModFastMonsters": "Čudovišta i njihovi projektili su brži (-fast u Doomu). Nightmare! to već ima.",
+  "ModRespawn": "Ubijena čudovišta nakon nekog vremena ožive (-respawn u Doomu). Nightmare! to već ima.",
+  "ModPistolStart": "Svaka razina počinje samo s pištoljem. Spremljena igra ipak čuva ono što pokupiš.",
+  "ModSuddenDeath": "Prva primljena šteta ruši mapu.",
+  "ModNoFail": "Smrt ne ruši mapu: razina počinje ispočetka. Ne računa se u osobne rekorde.",
+  "ModNoMonsters": "Bez čudovišta, samo razina za istraživanje. Ne računa se u osobne rekorde.",
+  "ModMirror": "Lijevo i desno su zamijenjeni. Ne računa se u osobne rekorde.",
+  "ModMoonwalk": "Naprijed i natrag su zamijenjeni. Ne računa se u osobne rekorde.",
+  "ModDrunk": "Pogled ti se sam njiše. Ne računa se u osobne rekorde.",
+  "ModGodMode": "Ne primaš štetu. Ne računa se u osobne rekorde.",
+  "ModInfiniteAmmo": "Streljivo ti nikad ne nestaje. Ne računa se u osobne rekorde.",
+  "ModAllWeapons": "Imaš sva oružja. Ne računa se u osobne rekorde.",
+  "ModTurbo": "Trčiš dvostruko brže. Ne računa se u osobne rekorde.",
+  "ModUnload": "Drži pucanje i oružje puca vrlo brzo, ali svaki hitac troši triput više streljiva. Ne računa se u osobne rekorde.",
+  "NextWeapon": "Sljedeće oružje",
+  "PreviousWeapon": "Prethodno oružje"
 }

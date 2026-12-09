@@ -88,5 +88,21 @@
   "ViewSizeHint": "Kā Doom taustiņi - un +: līdz 7 mazāks skats ar apmali, 8 viss ekrāns ar statusa joslu, 9 viss ekrāns bez tās.",
   "Walk": "Iet (turi)",
   "Was": "iepriekš",
-  "Weapon": "Ierocis {0}"
+  "Weapon": "Ierocis {0}",
+  "ModFastMonsters": "Briesmoņi un to šāviņi ir ātrāki (Doom -fast). Nightmare! to jau ietver.",
+  "ModRespawn": "Nogalinātie briesmoņi pēc laika atdzīvojas (Doom -respawn). Nightmare! to jau ietver.",
+  "ModPistolStart": "Katrs līmenis sākas tikai ar pistoli. Saglabājums tomēr patur to, ko savāc.",
+  "ModSuddenDeath": "Pirmais saņemtais bojājums izgāž mapi.",
+  "ModNoFail": "Nāve neizgāž mapi: līmenis sākas no jauna. Neskaitās personīgajos rekordos.",
+  "ModNoMonsters": "Nav briesmoņu, tikai līmenis izpētei. Neskaitās personīgajos rekordos.",
+  "ModMirror": "Pa kreisi un pa labi ir samainīti. Neskaitās personīgajos rekordos.",
+  "ModMoonwalk": "Uz priekšu un atpakaļ ir samainīti. Neskaitās personīgajos rekordos.",
+  "ModDrunk": "Skats pats šūpojas. Neskaitās personīgajos rekordos.",
+  "ModGodMode": "Tu nesaņem bojājumus. Neskaitās personīgajos rekordos.",
+  "ModInfiniteAmmo": "Munīcija nekad nebeidzas. Neskaitās personīgajos rekordos.",
+  "ModAllWeapons": "Tev ir visi ieroči. Neskaitās personīgajos rekordos.",
+  "ModTurbo": "Tu skrien divreiz ātrāk. Neskaitās personīgajos rekordos.",
+  "ModUnload": "Turi šaušanu, un ierocis šauj ļoti ātri, bet katrs šāviens patērē trīsreiz vairāk munīcijas. Neskaitās personīgajos rekordos.",
+  "NextWeapon": "Nākamais ierocis",
+  "PreviousWeapon": "Iepriekšējais ierocis"
 }

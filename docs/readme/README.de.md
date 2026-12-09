@@ -42,6 +42,10 @@ Zum Aktualisieren ersetzt du die `.dll`, zum Entfernen löschst du sie. Deine Sp
 
 Kills, Items und Secrets ersetzen osu!s Trefferergebnisse. Ihr Durchschnitt ist deine Genauigkeit, also **bedeutet SS 100 % bei allen dreien**. Die Ergebnisse zeigen Level, Schwierigkeitsgrad, deine Zeit gegen die Par-Zeit und deine Bestleistungen für dieses Level und diesen Schwierigkeitsgrad.
 
+## Mods
+
+**Schwerer:** Fast Monsters (×1,12), Respawn (×1,06), Pistol Start (jedes Level beginnt nur mit der Pistole), Sudden Death (der erste Schaden lässt scheitern). **Leichter:** No Fail (Sterben startet das Level neu), No Monsters (×0,1). **Cheats:** God Mode, Infinite Ammo, All Weapons. **Spaß:** Mirror (links und rechts vertauscht), Moonwalk (vor und zurück vertauscht), Drunk (die Sicht schwankt), Turbo (doppelt so schnell rennen), Unload. Mit No Fail, No Monsters, Cheats oder Spaß-Mods zählen Scores nicht für persönliche Bestwerte. Nightmare! hat Fast Monsters und Respawn schon.
+
 ## Einstellungen
 
 Unter **Einstellungen > Gameplay > doosu!**:
@@ -68,7 +72,7 @@ doosu! spricht jede Sprache, die osu! spricht.
 | Benutzen / öffnen | E oder Leertaste |
 | Gehen | Umschalt halten |
 | Seitwärts mit der Maus | Alt halten |
-| Waffen | 1 bis 7 |
+| Waffen | 1 bis 7 oder Mausrad |
 | Automap | Tab |
 
 Alle Tasten lassen sich in osu!s Tastenbelegung ändern.

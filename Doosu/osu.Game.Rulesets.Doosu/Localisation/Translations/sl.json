@@ -88,5 +88,21 @@
   "ViewSizeHint": "Kot Doomovi tipki - in +: do 7 manjši pogled z robom, 8 cel zaslon z vrstico stanja, 9 cel zaslon brez nje.",
   "Walk": "Hoja (drži)",
   "Was": "prej",
-  "Weapon": "Orožje {0}"
+  "Weapon": "Orožje {0}",
+  "ModFastMonsters": "Pošasti in njihovi izstrelki so hitrejši (-fast v Doomu). Nightmare! to že ima.",
+  "ModRespawn": "Ubite pošasti čez čas oživijo (-respawn v Doomu). Nightmare! to že ima.",
+  "ModPistolStart": "Vsaka stopnja se začne samo s pištolo. Shranjena igra vseeno obdrži, kar pobereš.",
+  "ModSuddenDeath": "Prva prejeta škoda podre mapo.",
+  "ModNoFail": "Smrt ne podre mape: stopnja se začne znova. Ne šteje za osebne rekorde.",
+  "ModNoMonsters": "Brez pošasti, samo stopnja za raziskovanje. Ne šteje za osebne rekorde.",
+  "ModMirror": "Levo in desno sta zamenjana. Ne šteje za osebne rekorde.",
+  "ModMoonwalk": "Naprej in nazaj sta zamenjana. Ne šteje za osebne rekorde.",
+  "ModDrunk": "Pogled se sam ziblje. Ne šteje za osebne rekorde.",
+  "ModGodMode": "Ne prejemaš škode. Ne šteje za osebne rekorde.",
+  "ModInfiniteAmmo": "Strelivo ti nikoli ne zmanjka. Ne šteje za osebne rekorde.",
+  "ModAllWeapons": "Imaš vsa orožja. Ne šteje za osebne rekorde.",
+  "ModTurbo": "Tečeš dvakrat hitreje. Ne šteje za osebne rekorde.",
+  "ModUnload": "Drži streljanje in orožje strelja zelo hitro, a vsak strel porabi trikrat več streliva. Ne šteje za osebne rekorde.",
+  "NextWeapon": "Naslednje orožje",
+  "PreviousWeapon": "Prejšnje orožje"
 }

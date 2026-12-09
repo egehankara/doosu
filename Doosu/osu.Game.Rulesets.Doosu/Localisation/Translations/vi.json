@@ -88,5 +88,21 @@
   "ViewSizeHint": "Như phím - và + của Doom: đến 7 là khung nhìn nhỏ hơn có viền, 8 là toàn màn hình có thanh trạng thái, 9 là toàn màn hình không có.",
   "Walk": "Đi bộ (giữ)",
   "Was": "trước",
-  "Weapon": "Vũ khí {0}"
+  "Weapon": "Vũ khí {0}",
+  "ModFastMonsters": "Quái vật và đạn của chúng nhanh hơn (-fast của Doom). Nightmare! đã có sẵn điều này.",
+  "ModRespawn": "Quái vật bị giết sẽ sống lại sau một lúc (-respawn của Doom). Nightmare! đã có sẵn điều này.",
+  "ModPistolStart": "Mỗi màn bắt đầu chỉ với khẩu súng lục. Bản lưu vẫn giữ những gì bạn nhặt được.",
+  "ModSuddenDeath": "Sát thương đầu tiên bạn nhận sẽ khiến map thất bại.",
+  "ModNoFail": "Chết không khiến map thất bại: màn chơi bắt đầu lại. Không tính vào kỷ lục cá nhân.",
+  "ModNoMonsters": "Không có quái vật, chỉ có màn chơi để khám phá. Không tính vào kỷ lục cá nhân.",
+  "ModMirror": "Trái và phải bị đảo ngược. Không tính vào kỷ lục cá nhân.",
+  "ModMoonwalk": "Tiến và lùi bị đảo ngược. Không tính vào kỷ lục cá nhân.",
+  "ModDrunk": "Góc nhìn tự lắc lư. Không tính vào kỷ lục cá nhân.",
+  "ModGodMode": "Bạn không nhận sát thương. Không tính vào kỷ lục cá nhân.",
+  "ModInfiniteAmmo": "Đạn của bạn không bao giờ hết. Không tính vào kỷ lục cá nhân.",
+  "ModAllWeapons": "Bạn có mọi vũ khí. Không tính vào kỷ lục cá nhân.",
+  "ModTurbo": "Bạn chạy nhanh gấp đôi. Không tính vào kỷ lục cá nhân.",
+  "ModUnload": "Giữ bắn và vũ khí bắn rất nhanh, nhưng mỗi phát tốn gấp ba lần đạn. Không tính vào kỷ lục cá nhân.",
+  "NextWeapon": "Vũ khí tiếp theo",
+  "PreviousWeapon": "Vũ khí trước"
 }

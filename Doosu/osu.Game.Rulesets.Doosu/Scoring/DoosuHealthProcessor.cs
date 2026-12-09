@@ -15,6 +15,11 @@ namespace osu.Game.Rulesets.Doosu.Scoring
         /// <summary>Doom's starting (and normal maximum) health.</summary>
         private const double full_health = 100;
 
+        /// <summary>Sudden Death: the first damage taken fails the map.</summary>
+        public bool FailOnDamage { get; set; }
+
+        private int? lastDoomHealth;
+
         public void SetFromDoom(int doomHealth)
         {
             if (HasFailed)
@@ -22,9 +27,16 @@ namespace osu.Game.Rulesets.Doosu.Scoring
 
             Health.Value = Math.Clamp(doomHealth / full_health, 0, 1);
 
-            if (doomHealth <= 0)
+            bool damaged = lastDoomHealth is int last && doomHealth < last;
+            lastDoomHealth = doomHealth;
+
+            // With No Fail, osu! does not fail the map, and Doom starts the level again.
+            if (doomHealth <= 0 || (FailOnDamage && damaged))
                 TriggerFailure();
         }
+
+        /// <summary>The level starts again (No Fail, after dying): health from now on is not damage.</summary>
+        public void LevelRestarted() => lastDoomHealth = null;
 
         protected override double GetHealthIncreaseFor(JudgementResult result) => 0;
 

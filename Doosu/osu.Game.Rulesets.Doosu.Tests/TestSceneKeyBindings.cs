@@ -39,7 +39,7 @@ namespace osu.Game.Rulesets.Doosu.Tests
                 RelativeSizeAxes = Axes.Both,
                 Child = new VariantBindingsSubsection(new DoosuRuleset().RulesetInfo, 0),
             });
-            AddUntilStep("rows for every action", () => this.ChildrenOfType<KeyBindingRow>().Count(), () => Is.EqualTo(18));
+            AddUntilStep("rows for every action", () => this.ChildrenOfType<KeyBindingRow>().Count(), () => Is.EqualTo(20));
         }
     }
 }

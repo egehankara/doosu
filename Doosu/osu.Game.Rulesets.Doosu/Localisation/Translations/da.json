@@ -88,5 +88,21 @@
   "ViewSizeHint": "Som Dooms - og + taster: op til 7 en mindre visning med kant, 8 hele skærmen med statuslinjen, 9 hele skærmen uden.",
   "Walk": "Gå (hold)",
   "Was": "før",
-  "Weapon": "Våben {0}"
+  "Weapon": "Våben {0}",
+  "ModFastMonsters": "Monstre og deres skud er hurtigere (Dooms -fast). Nightmare! har det allerede.",
+  "ModRespawn": "Dræbte monstre vågner til live efter et stykke tid (Dooms -respawn). Nightmare! har det allerede.",
+  "ModPistolStart": "Hvert niveau starter kun med pistolen. Dit gemte spil beholder alligevel det, du samler op.",
+  "ModSuddenDeath": "Den første skade, du tager, får mappet til at fejle.",
+  "ModNoFail": "At dø får ikke mappet til at fejle: niveauet starter forfra. Tæller ikke med i personlige rekorder.",
+  "ModNoMonsters": "Ingen monstre, kun niveauet at udforske. Tæller ikke med i personlige rekorder.",
+  "ModMirror": "Venstre og højre er byttet om. Tæller ikke med i personlige rekorder.",
+  "ModMoonwalk": "Fremad og bagud er byttet om. Tæller ikke med i personlige rekorder.",
+  "ModDrunk": "Dit syn svajer af sig selv. Tæller ikke med i personlige rekorder.",
+  "ModGodMode": "Du tager ingen skade. Tæller ikke med i personlige rekorder.",
+  "ModInfiniteAmmo": "Din ammunition slipper aldrig op. Tæller ikke med i personlige rekorder.",
+  "ModAllWeapons": "Du har alle våben. Tæller ikke med i personlige rekorder.",
+  "ModTurbo": "Du løber dobbelt så hurtigt. Tæller ikke med i personlige rekorder.",
+  "ModUnload": "Hold skud inde, så skyder våbnet meget hurtigt, men hvert skud bruger tre gange så meget ammunition. Tæller ikke med i personlige rekorder.",
+  "NextWeapon": "Næste våben",
+  "PreviousWeapon": "Forrige våben"
 }

@@ -88,5 +88,21 @@
   "ViewSizeHint": "Como as teclas - e + do Doom: até 7 uma vista menor com moldura, 8 o ecrã inteiro com a barra de estado, 9 o ecrã inteiro sem ela.",
   "Walk": "Andar (manter)",
   "Was": "antes",
-  "Weapon": "Arma {0}"
+  "Weapon": "Arma {0}",
+  "ModFastMonsters": "Os monstros e os seus disparos são mais rápidos (-fast do Doom). Nightmare! já inclui isto.",
+  "ModRespawn": "Os monstros mortos voltam à vida após algum tempo (-respawn do Doom). Nightmare! já inclui isto.",
+  "ModPistolStart": "Cada nível começa só com a pistola. O teu jogo guardado mantém o que apanhares.",
+  "ModSuddenDeath": "O primeiro dano que sofreres faz falhar o mapa.",
+  "ModNoFail": "Morrer não faz falhar o mapa: o nível recomeça. Não conta para os recordes pessoais.",
+  "ModNoMonsters": "Sem monstros, só o nível para explorar. Não conta para os recordes pessoais.",
+  "ModMirror": "Esquerda e direita estão trocadas. Não conta para os recordes pessoais.",
+  "ModMoonwalk": "Frente e trás estão trocadas. Não conta para os recordes pessoais.",
+  "ModDrunk": "A tua vista oscila sozinha. Não conta para os recordes pessoais.",
+  "ModGodMode": "Não sofres dano. Não conta para os recordes pessoais.",
+  "ModInfiniteAmmo": "As tuas munições nunca acabam. Não conta para os recordes pessoais.",
+  "ModAllWeapons": "Tens todas as armas. Não conta para os recordes pessoais.",
+  "ModTurbo": "Corres duas vezes mais rápido. Não conta para os recordes pessoais.",
+  "ModUnload": "Mantém o disparo e a tua arma dispara muito depressa, mas cada tiro gasta o triplo das munições. Não conta para os recordes pessoais.",
+  "NextWeapon": "Arma seguinte",
+  "PreviousWeapon": "Arma anterior"
 }

@@ -88,5 +88,21 @@
   "ViewSizeHint": "Mint a Doom - és + billentyűi: 7-ig kisebb nézet kerettel, 8 teljes képernyő állapotsorral, 9 teljes képernyő nélküle.",
   "Walk": "Séta (tartsd)",
   "Was": "korábban",
-  "Weapon": "{0}. fegyver"
+  "Weapon": "{0}. fegyver",
+  "ModFastMonsters": "A szörnyek és lövedékeik gyorsabbak (a Doom -fast kapcsolója). A Nightmare!-ben ez már benne van.",
+  "ModRespawn": "A megölt szörnyek egy idő után feltámadnak (a Doom -respawn kapcsolója). A Nightmare!-ben ez már benne van.",
+  "ModPistolStart": "Minden pálya csak a pisztollyal indul. A mentés így is megtartja, amit felveszel.",
+  "ModSuddenDeath": "Az első sebzés elbuktatja a mapot.",
+  "ModNoFail": "A halál nem buktatja el a mapot: a pálya újraindul. Nem számít a személyes rekordokba.",
+  "ModNoMonsters": "Nincsenek szörnyek, csak a felfedezendő pálya. Nem számít a személyes rekordokba.",
+  "ModMirror": "A bal és a jobb fel van cserélve. Nem számít a személyes rekordokba.",
+  "ModMoonwalk": "Az előre és a hátra fel van cserélve. Nem számít a személyes rekordokba.",
+  "ModDrunk": "A nézeted magától imbolyog. Nem számít a személyes rekordokba.",
+  "ModGodMode": "Nem szenvedsz sebzést. Nem számít a személyes rekordokba.",
+  "ModInfiniteAmmo": "A lőszered sosem fogy el. Nem számít a személyes rekordokba.",
+  "ModAllWeapons": "Minden fegyvered megvan. Nem számít a személyes rekordokba.",
+  "ModTurbo": "Kétszer olyan gyorsan futsz. Nem számít a személyes rekordokba.",
+  "ModUnload": "Tartsd lenyomva a tüzelést, és a fegyver nagyon gyorsan lő, de minden lövés háromszor annyi lőszert visz el. Nem számít a személyes rekordokba.",
+  "NextWeapon": "Következő fegyver",
+  "PreviousWeapon": "Előző fegyver"
 }

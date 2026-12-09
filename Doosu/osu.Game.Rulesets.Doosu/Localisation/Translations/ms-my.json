@@ -88,5 +88,21 @@
   "ViewSizeHint": "Seperti kekunci - dan + Doom: hingga 7 paparan lebih kecil dengan sempadan, 8 skrin penuh dengan bar status, 9 skrin penuh tanpanya.",
   "Walk": "Berjalan (tahan)",
   "Was": "sebelum",
-  "Weapon": "Senjata {0}"
+  "Weapon": "Senjata {0}",
+  "ModFastMonsters": "Raksasa dan tembakan mereka lebih pantas (-fast Doom). Nightmare! sudah ada ini.",
+  "ModRespawn": "Raksasa yang dibunuh hidup semula selepas seketika (-respawn Doom). Nightmare! sudah ada ini.",
+  "ModPistolStart": "Setiap tahap bermula dengan pistol sahaja. Simpanan anda tetap menyimpan apa yang anda kutip.",
+  "ModSuddenDeath": "Kerosakan pertama yang anda terima menggagalkan peta.",
+  "ModNoFail": "Mati tidak menggagalkan peta: tahap bermula semula. Tidak dikira untuk rekod peribadi.",
+  "ModNoMonsters": "Tiada raksasa, hanya tahap untuk diterokai. Tidak dikira untuk rekod peribadi.",
+  "ModMirror": "Kiri dan kanan bertukar. Tidak dikira untuk rekod peribadi.",
+  "ModMoonwalk": "Depan dan belakang bertukar. Tidak dikira untuk rekod peribadi.",
+  "ModDrunk": "Pandangan anda bergoyang sendiri. Tidak dikira untuk rekod peribadi.",
+  "ModGodMode": "Anda tidak menerima kerosakan. Tidak dikira untuk rekod peribadi.",
+  "ModInfiniteAmmo": "Peluru anda tidak pernah habis. Tidak dikira untuk rekod peribadi.",
+  "ModAllWeapons": "Anda ada semua senjata. Tidak dikira untuk rekod peribadi.",
+  "ModTurbo": "Anda berlari dua kali lebih laju. Tidak dikira untuk rekod peribadi.",
+  "ModUnload": "Tahan tembak dan senjata anda menembak sangat laju, tetapi setiap tembakan guna peluru tiga kali ganda. Tidak dikira untuk rekod peribadi.",
+  "NextWeapon": "Senjata seterusnya",
+  "PreviousWeapon": "Senjata sebelumnya"
 }

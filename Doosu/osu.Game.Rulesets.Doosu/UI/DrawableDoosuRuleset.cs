@@ -4,6 +4,7 @@
 using System.Collections.Generic;
 using osu.Framework.Input;
 using osu.Game.Beatmaps;
+using osu.Game.Rulesets.Doosu.Mods;
 using osu.Game.Rulesets.Doosu.Objects;
 using osu.Game.Rulesets.Doosu.Objects.Drawables;
 using osu.Game.Rulesets.Mods;
@@ -19,7 +20,7 @@ namespace osu.Game.Rulesets.Doosu.UI
         {
         }
 
-        protected override Playfield CreatePlayfield() => new DoosuPlayfield();
+        protected override Playfield CreatePlayfield() => new DoosuPlayfield(DoosuModOptions.From(Mods));
 
         protected override PassThroughInputManager CreateInputManager() => new DoosuInputManager(Ruleset.RulesetInfo);
 

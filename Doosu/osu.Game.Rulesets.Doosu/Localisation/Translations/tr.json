@@ -88,5 +88,21 @@
   "ViewSizeHint": "Doom'daki - ve + tuşları gibi: 7'ye kadar kenarlıklı daha küçük bir görüntü, 8 durum çubuğuyla tam ekran, 9 durum çubuğu olmadan tam ekran.",
   "Walk": "Yürü (basılı tut)",
   "Was": "önceki",
-  "Weapon": "Silah {0}"
+  "Weapon": "Silah {0}",
+  "ModFastMonsters": "Canavarlar ve atışları daha hızlı (Doom'un -fast ayarı). Nightmare!'da bu zaten var.",
+  "ModRespawn": "Öldürülen canavarlar bir süre sonra dirilir (Doom'un -respawn ayarı). Nightmare!'da bu zaten var.",
+  "ModPistolStart": "Her seviye yalnızca tabancayla başlar. Kayıt, topladıklarını yine saklar.",
+  "ModSuddenDeath": "Aldığın ilk hasar haritayı başarısız kılar.",
+  "ModNoFail": "Ölmek haritayı başarısız kılmaz: seviye baştan başlar. Kişisel rekorlara sayılmaz.",
+  "ModNoMonsters": "Canavar yok, sadece keşfedilecek seviye. Kişisel rekorlara sayılmaz.",
+  "ModMirror": "Sağ ve sol yer değiştirir. Kişisel rekorlara sayılmaz.",
+  "ModMoonwalk": "İleri ve geri yer değiştirir. Kişisel rekorlara sayılmaz.",
+  "ModDrunk": "Bakışın kendi kendine sallanır. Kişisel rekorlara sayılmaz.",
+  "ModGodMode": "Hasar almazsın. Kişisel rekorlara sayılmaz.",
+  "ModInfiniteAmmo": "Mermin hiç bitmez. Kişisel rekorlara sayılmaz.",
+  "ModAllWeapons": "Bütün silahlar sende. Kişisel rekorlara sayılmaz.",
+  "ModTurbo": "İki kat hızlı koşarsın. Kişisel rekorlara sayılmaz.",
+  "ModUnload": "Ateşe basılı tutunca silahın çok hızlı sıkar ama her atış üç kat mermi harcar. Kişisel rekorlara sayılmaz.",
+  "NextWeapon": "Sonraki silah",
+  "PreviousWeapon": "Önceki silah"
 }

@@ -3,6 +3,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using ManagedDoom;
 using osu.Game.Rulesets.Scoring;
 using osu.Game.Scoring;
@@ -32,6 +33,9 @@ namespace osu.Game.Rulesets.Doosu.Engine
 
         /// <summary>Up to a million, as osu!'s scores go. The time does not count, as on Doom's tally screen.</summary>
         public long TotalScore => (long)Math.Round(Accuracy * ScoreProcessor.MAX_SCORE);
+
+        /// <summary>The total score with the mods' score multiplier.</summary>
+        public long TotalScoreWith(double modMultiplier) => (long)Math.Round(TotalScore * modMultiplier);
 
         public double Seconds => Tics / 35.0;
 
@@ -102,7 +106,8 @@ namespace osu.Game.Rulesets.Doosu.Engine
                 [secrets_result] = TotalSecrets,
             };
             score.Accuracy = Accuracy;
-            score.TotalScore = score.TotalScoreWithoutMods = TotalScore;
+            score.TotalScoreWithoutMods = TotalScore;
+            score.TotalScore = TotalScoreWith(score.Mods.Aggregate(1.0, (m, mod) => m * mod.ScoreMultiplier));
             score.MaxCombo = 0;
 
             if (score.Rank != ScoreRank.F)

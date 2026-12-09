@@ -88,5 +88,21 @@
   "ViewSizeHint": "Kuten Doomin - ja + näppäimet: 7 asti pienempi näkymä reunuksella, 8 koko näyttö tilapalkin kanssa, 9 koko näyttö ilman sitä.",
   "Walk": "Kävele (pidä)",
   "Was": "ennen",
-  "Weapon": "Ase {0}"
+  "Weapon": "Ase {0}",
+  "ModFastMonsters": "Hirviöt ja niiden ammukset ovat nopeampia (Doomin -fast). Nightmare!-tasolla tämä on jo.",
+  "ModRespawn": "Tapetut hirviöt heräävät henkiin hetken päästä (Doomin -respawn). Nightmare!-tasolla tämä on jo.",
+  "ModPistolStart": "Jokainen taso alkaa pelkällä pistoolilla. Tallennus säilyttää silti, mitä keräät.",
+  "ModSuddenDeath": "Ensimmäinen saamasi vahinko hylkää mapin.",
+  "ModNoFail": "Kuolema ei hylkää mappia: taso alkaa alusta. Ei lasketa henkilökohtaisiin ennätyksiin.",
+  "ModNoMonsters": "Ei hirviöitä, vain taso tutkittavaksi. Ei lasketa henkilökohtaisiin ennätyksiin.",
+  "ModMirror": "Vasen ja oikea ovat vaihtaneet paikkaa. Ei lasketa henkilökohtaisiin ennätyksiin.",
+  "ModMoonwalk": "Eteen ja taakse ovat vaihtaneet paikkaa. Ei lasketa henkilökohtaisiin ennätyksiin.",
+  "ModDrunk": "Näkymäsi huojuu itsestään. Ei lasketa henkilökohtaisiin ennätyksiin.",
+  "ModGodMode": "Et ota vahinkoa. Ei lasketa henkilökohtaisiin ennätyksiin.",
+  "ModInfiniteAmmo": "Ammuksesi eivät lopu koskaan. Ei lasketa henkilökohtaisiin ennätyksiin.",
+  "ModAllWeapons": "Sinulla on kaikki aseet. Ei lasketa henkilökohtaisiin ennätyksiin.",
+  "ModTurbo": "Juokset kaksi kertaa nopeammin. Ei lasketa henkilökohtaisiin ennätyksiin.",
+  "ModUnload": "Pidä tulitus pohjassa, niin ase ampuu hyvin nopeasti, mutta jokainen laukaus vie kolminkertaisesti ammuksia. Ei lasketa henkilökohtaisiin ennätyksiin.",
+  "NextWeapon": "Seuraava ase",
+  "PreviousWeapon": "Edellinen ase"
 }

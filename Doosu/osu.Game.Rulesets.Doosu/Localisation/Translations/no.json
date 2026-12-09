@@ -88,5 +88,21 @@
   "ViewSizeHint": "Som Dooms - og + taster: opptil 7 en mindre visning med kant, 8 hele skjermen med statuslinjen, 9 hele skjermen uten.",
   "Walk": "Gå (hold)",
   "Was": "før",
-  "Weapon": "Våpen {0}"
+  "Weapon": "Våpen {0}",
+  "ModFastMonsters": "Monstre og skuddene deres er raskere (Dooms -fast). Nightmare! har dette allerede.",
+  "ModRespawn": "Drepte monstre våkner til live etter en stund (Dooms -respawn). Nightmare! har dette allerede.",
+  "ModPistolStart": "Hvert nivå starter med bare pistolen. Lagringen beholder likevel det du plukker opp.",
+  "ModSuddenDeath": "Den første skaden du tar gjør at mappet feiler.",
+  "ModNoFail": "Å dø gjør ikke at mappet feiler: nivået starter på nytt. Teller ikke for personlige rekorder.",
+  "ModNoMonsters": "Ingen monstre, bare nivået å utforske. Teller ikke for personlige rekorder.",
+  "ModMirror": "Venstre og høyre er byttet om. Teller ikke for personlige rekorder.",
+  "ModMoonwalk": "Fremover og bakover er byttet om. Teller ikke for personlige rekorder.",
+  "ModDrunk": "Synet ditt svaier av seg selv. Teller ikke for personlige rekorder.",
+  "ModGodMode": "Du tar ingen skade. Teller ikke for personlige rekorder.",
+  "ModInfiniteAmmo": "Ammunisjonen din tar aldri slutt. Teller ikke for personlige rekorder.",
+  "ModAllWeapons": "Du har alle våpen. Teller ikke for personlige rekorder.",
+  "ModTurbo": "Du løper dobbelt så fort. Teller ikke for personlige rekorder.",
+  "ModUnload": "Hold inne skyting så skyter våpenet veldig raskt, men hvert skudd bruker tre ganger så mye ammunisjon. Teller ikke for personlige rekorder.",
+  "NextWeapon": "Neste våpen",
+  "PreviousWeapon": "Forrige våpen"
 }

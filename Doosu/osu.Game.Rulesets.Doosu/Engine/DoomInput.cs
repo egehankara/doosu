@@ -22,6 +22,20 @@ namespace osu.Game.Rulesets.Doosu.Engine
         /// </summary>
         public double Sensitivity { get; set; } = 1;
 
+        /// <summary>Mirror mod: left and right swap.</summary>
+        public bool Mirror { get; set; }
+
+        /// <summary>Moonwalk mod: forward and backward swap.</summary>
+        public bool Moonwalk { get; set; }
+
+        /// <summary>Drunk mod: the view sways on its own.</summary>
+        public bool Drunk { get; set; }
+
+        /// <summary>Turbo mod: the player runs twice as fast.</summary>
+        public bool Turbo { get; set; }
+
+        private int drunkTic;
+
         /// <summary>Horizontal mouse movement in pixels not yet turned into a tic command.</summary>
         private float mouseX;
 
@@ -94,8 +108,30 @@ namespace osu.Game.Rulesets.Doosu.Engine
             else
                 cmd.AngleTurn = (short)Math.Clamp(cmd.AngleTurn - mx * 0x8, short.MinValue, short.MaxValue);
 
-            forward = Math.Clamp(forward, -PlayerBehavior.MaxMove, PlayerBehavior.MaxMove);
-            side = Math.Clamp(side, -PlayerBehavior.MaxMove, PlayerBehavior.MaxMove);
+            if (Mirror)
+            {
+                side = -side;
+                cmd.AngleTurn = (short)Math.Clamp(-cmd.AngleTurn, short.MinValue, short.MaxValue);
+            }
+
+            if (Moonwalk)
+                forward = -forward;
+
+            // About one sway every four seconds (Doom runs at 35 tics a second).
+            if (Drunk)
+                cmd.AngleTurn = (short)Math.Clamp(cmd.AngleTurn + Math.Sin(++drunkTic * 2 * Math.PI / 140) * 160, short.MinValue, short.MaxValue);
+
+            int maxMove = PlayerBehavior.MaxMove;
+
+            if (Turbo)
+            {
+                forward *= 2;
+                side *= 2;
+                maxMove *= 2;
+            }
+
+            forward = Math.Clamp(forward, -maxMove, maxMove);
+            side = Math.Clamp(side, -maxMove, maxMove);
 
             cmd.ForwardMove += (sbyte)forward;
             cmd.SideMove += (sbyte)side;

@@ -2,6 +2,7 @@
 // See the LICENCE file in the repository root for full licence text.
 
 using System.Collections.Generic;
+using System.Linq;
 using osu.Game.Rulesets.Doosu.Engine;
 using osu.Game.Rulesets.Scoring;
 using osu.Game.Scoring;
@@ -40,10 +41,13 @@ namespace osu.Game.Rulesets.Doosu.Scoring
                 return;
 
             Accuracy.Value = tally.Accuracy;
-            TotalScore.Value = TotalScoreWithoutMods.Value = tally.TotalScore;
+            TotalScoreWithoutMods.Value = tally.TotalScore;
+            TotalScore.Value = tally.TotalScoreWith(modMultiplier);
         }
 
-        protected override double ComputeTotalScore(double comboProgress, double accuracyProgress, double bonusPortion) => Tally?.TotalScore ?? 0;
+        protected override double ComputeTotalScore(double comboProgress, double accuracyProgress, double bonusPortion) => Tally?.TotalScoreWith(modMultiplier) ?? 0;
+
+        private double modMultiplier => Mods.Value.Aggregate(1.0, (m, mod) => m * mod.ScoreMultiplier);
 
         public override ScoreRank RankFromScore(double accuracy, IReadOnlyDictionary<HitResult, int> results) => DoomTally.RankFor(Tally?.Accuracy ?? accuracy);
 

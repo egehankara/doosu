@@ -88,5 +88,21 @@
   "ViewSizeHint": "Zoals de - en + toetsen van Doom: tot 7 een kleiner beeld met rand, 8 het hele scherm met de statusbalk, 9 het hele scherm zonder.",
   "Walk": "Lopen (vasthouden)",
   "Was": "was",
-  "Weapon": "Wapen {0}"
+  "Weapon": "Wapen {0}",
+  "ModFastMonsters": "Monsters en hun schoten zijn sneller (Dooms -fast). Nightmare! heeft dit al.",
+  "ModRespawn": "Gedode monsters komen na een tijdje weer tot leven (Dooms -respawn). Nightmare! heeft dit al.",
+  "ModPistolStart": "Elk level begint met alleen het pistool. Je opslag bewaart wel wat je oppakt.",
+  "ModSuddenDeath": "De eerste schade die je oploopt laat de map mislukken.",
+  "ModNoFail": "Doodgaan laat de map niet mislukken: het level begint opnieuw. Telt niet voor persoonlijke records.",
+  "ModNoMonsters": "Geen monsters, alleen het level om te verkennen. Telt niet voor persoonlijke records.",
+  "ModMirror": "Links en rechts zijn omgewisseld. Telt niet voor persoonlijke records.",
+  "ModMoonwalk": "Vooruit en achteruit zijn omgewisseld. Telt niet voor persoonlijke records.",
+  "ModDrunk": "Je zicht zwaait vanzelf. Telt niet voor persoonlijke records.",
+  "ModGodMode": "Je krijgt geen schade. Telt niet voor persoonlijke records.",
+  "ModInfiniteAmmo": "Je munitie raakt nooit op. Telt niet voor persoonlijke records.",
+  "ModAllWeapons": "Je hebt elk wapen. Telt niet voor persoonlijke records.",
+  "ModTurbo": "Je rent twee keer zo snel. Telt niet voor persoonlijke records.",
+  "ModUnload": "Houd vuren ingedrukt en je wapen schiet heel snel, maar elk schot kost drie keer zoveel munitie. Telt niet voor persoonlijke records.",
+  "NextWeapon": "Volgend wapen",
+  "PreviousWeapon": "Vorig wapen"
 }
