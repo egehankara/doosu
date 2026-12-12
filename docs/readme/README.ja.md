@@ -44,7 +44,7 @@
 
 ## Mod
 
-**難しくする：** Fast Monsters（×1.12）、Respawn（×1.06）、Pistol Start（どのレベルもピストルだけで開始）、Sudden Death（最初のダメージで失敗）。Double Time と Nightcore（Doom も曲と同じ速さで動く、1.5×で×1.12）。Perfect（キル、アイテム、シークレットをすべて取らずに出口に着くと失敗）。**変換：** Difficulty Adjust（Doom の難易度を自分で選ぶ）。**易しくする：** No Fail（死ぬとレベルをやり直し）、No Monsters（×0.1）。**チート：** God Mode、Infinite Ammo、All Weapons。**お楽しみ：** Mirror（左右反転）、Moonwalk（前後反転）、Drunk（視点が揺れる）、Turbo（2倍の速さで走る）、Unload。Turbo、Drunk、Unload には設定があります：走る速さ、揺れの強さと速さ、1発ごとの弾数。No Fail、No Monsters、チート、お楽しみ Mod のスコアは自己ベストに記録されません。Nightmare! には Fast Monsters と Respawn が最初から含まれています。
+**難しくする：** Fast Monsters（×1.12）、Respawn（×1.06）、Pistol Start（どのレベルもピストルだけで開始）、Sudden Death（最初のダメージで失敗）。Double Time と Nightcore（Doom も曲と同じ速さで動く、1.5×で×1.12）。Perfect（キル、アイテム、シークレットをすべて取らずに出口に着くと失敗）。**変換：** Difficulty Adjust（Doom の難易度を自分で選ぶ。譜面本来の難易度より 1 段低いごとにスコア ×0.8）。**易しくする：** No Fail（死ぬとレベルをやり直し）、No Monsters（×0.1）。**チート：** God Mode、Infinite Ammo、All Weapons。**お楽しみ：** Mirror（左右反転）、Moonwalk（前後反転）、Drunk（視点が揺れる）、Turbo（2倍の速さで走る）、Unload。Turbo、Drunk、Unload には設定があります：走る速さ、揺れの強さと速さ、1発ごとの弾数。No Fail、No Monsters、チート、お楽しみ Mod のスコアは自己ベストに記録されません。Nightmare! には Fast Monsters と Respawn が最初から含まれています。
 
 ## 設定
 

@@ -89,7 +89,8 @@ namespace osu.Game.Rulesets.Doosu.Engine
         public static HitResult SecretsResult => secrets_result;
 
         /// <summary>Puts the tally in a score, for the results screen and the leaderboard.</summary>
-        public void WriteTo(ScoreInfo score)
+        /// <param name="skillMultiplier">Difficulty Adjust's cost (<see cref="DoomSkill.ScoreMultiplier"/>).</param>
+        public void WriteTo(ScoreInfo score, double skillMultiplier = 1)
         {
             score.Statistics = new Dictionary<HitResult, int>
             {
@@ -107,7 +108,7 @@ namespace osu.Game.Rulesets.Doosu.Engine
             };
             score.Accuracy = Accuracy;
             score.TotalScoreWithoutMods = TotalScore;
-            score.TotalScore = TotalScoreWith(score.Mods.Aggregate(1.0, (m, mod) => m * mod.ScoreMultiplier));
+            score.TotalScore = TotalScoreWith(score.Mods.Aggregate(skillMultiplier, (m, mod) => m * mod.ScoreMultiplier));
             score.MaxCombo = 0;
 
             if (score.Rank != ScoreRank.F)

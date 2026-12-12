@@ -3,6 +3,7 @@
 
 using System.Collections.Generic;
 using System.Linq;
+using osu.Game.Beatmaps;
 using osu.Game.Rulesets.Doosu.Engine;
 using osu.Game.Rulesets.Scoring;
 using osu.Game.Scoring;
@@ -17,12 +18,21 @@ namespace osu.Game.Rulesets.Doosu.Scoring
     {
         public DoomTally? Tally { get; private set; }
 
+        /// <summary>The skill the map's star rating picks, against which Difficulty Adjust's skill costs score.</summary>
+        private int? naturalSkill;
+
         public DoosuScoreProcessor(Ruleset ruleset)
             : base(ruleset)
         {
             // osu! works the accuracy out again from the judgements after each one (reaching the exit): the tally's is put back.
             NewJudgement += _ => show();
             JudgementReverted += _ => show();
+        }
+
+        public override void ApplyBeatmap(IBeatmap beatmap)
+        {
+            base.ApplyBeatmap(beatmap);
+            naturalSkill = DoomSkill.ForStars(beatmap.BeatmapInfo.StarRating);
         }
 
         /// <summary>Called by the Doom screen as the level goes on.</summary>
@@ -47,7 +57,9 @@ namespace osu.Game.Rulesets.Doosu.Scoring
 
         protected override double ComputeTotalScore(double comboProgress, double accuracyProgress, double bonusPortion) => Tally?.TotalScoreWith(modMultiplier) ?? 0;
 
-        private double modMultiplier => Mods.Value.Aggregate(1.0, (m, mod) => m * mod.ScoreMultiplier);
+        private double modMultiplier => Mods.Value.Aggregate(skillMultiplier, (m, mod) => m * mod.ScoreMultiplier);
+
+        private double skillMultiplier => Tally is DoomTally tally && naturalSkill is int natural ? DoomSkill.ScoreMultiplier(tally.Skill, natural) : 1;
 
         public override ScoreRank RankFromScore(double accuracy, IReadOnlyDictionary<HitResult, int> results) => DoomTally.RankFor(Tally?.Accuracy ?? accuracy);
 
@@ -56,7 +68,7 @@ namespace osu.Game.Rulesets.Doosu.Scoring
         public override void PopulateScore(ScoreInfo score)
         {
             base.PopulateScore(score);
-            Tally?.WriteTo(score);
+            Tally?.WriteTo(score, skillMultiplier);
         }
     }
 }

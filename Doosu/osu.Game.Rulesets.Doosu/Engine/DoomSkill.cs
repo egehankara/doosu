@@ -1,6 +1,8 @@
 // Copyright (c) 2026 Egehan Kara. Licensed under the GNU General Public License, version 2 or later.
 // See the LICENCE file in the repository root for full licence text.
 
+using System;
+
 namespace osu.Game.Rulesets.Doosu.Engine
 {
     /// <summary>
@@ -27,6 +29,12 @@ namespace osu.Game.Rulesets.Doosu.Engine
             < 6.5 => 4,
             _ => 5,
         };
+
+        /// <summary>
+        /// Difficulty Adjust's cost: each skill below the map's own (<paramref name="naturalSkill"/>) is ×0.8 score, the
+        /// same or above ×1. A tally without a skill (below <see cref="MIN"/>) is ×1.
+        /// </summary>
+        public static double ScoreMultiplier(int skill, int naturalSkill) => skill < MIN ? 1 : Math.Pow(0.8, Math.Max(0, naturalSkill - skill));
 
         /// <summary>The skill's name as Doom's menu has it, kept in English everywhere.</summary>
         public static string Name(int skill) => skill switch

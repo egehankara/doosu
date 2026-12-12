@@ -117,6 +117,28 @@ namespace osu.Game.Rulesets.Doosu.Tests
             Assert.That(processor.TotalScore.Value, Is.EqualTo(1_120_000));
         }
 
+        [Test]
+        public void TestEasierSkillCostsScore()
+        {
+            // 7 stars is Nightmare (5): Difficulty Adjust's I'm Too Young to Die (1) is 4 skills below, ×0.8⁴.
+            var processor = new DoosuScoreProcessor(new DoosuRuleset());
+            processor.ApplyBeatmap(new osu.Game.Beatmaps.Beatmap<Objects.DoomRun>
+            {
+                BeatmapInfo = { StarRating = 7 },
+                HitObjects = { new Objects.DoomRun() },
+            });
+            processor.SetTally(new DoomTally(1, 1, false, 10, 10, 10, 10, 1, 1, 35 * 60, 1));
+            Assert.That(processor.TotalScore.Value, Is.EqualTo(409_600));
+
+            var score = new osu.Game.Scoring.ScoreInfo();
+            processor.PopulateScore(score);
+            Assert.That(score.TotalScore, Is.EqualTo(409_600));
+
+            Assert.That(DoomSkill.ScoreMultiplier(3, 3), Is.EqualTo(1));
+            Assert.That(DoomSkill.ScoreMultiplier(5, 3), Is.EqualTo(1));
+            Assert.That(DoomSkill.ScoreMultiplier(2, 3), Is.EqualTo(0.8));
+        }
+
         private static TicCmd tic(DoomInput input, params DoosuAction[] held)
         {
             foreach (var a in held)

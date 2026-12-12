@@ -44,7 +44,7 @@
 
 ## 모드
 
-**어렵게:** Fast Monsters (×1.12), Respawn (×1.06), Pistol Start (모든 레벨을 권총만 들고 시작), Sudden Death (첫 피해에 실패). Double Time과 Nightcore (Doom도 노래와 같은 속도로 진행, 1.5×에서 ×1.12). Perfect (킬, 아이템, 시크릿을 모두 채우지 않고 출구에 도착하면 실패). **변환:** Difficulty Adjust (Doom 난이도를 직접 선택). **쉽게:** No Fail (죽으면 레벨 재시작), No Monsters (×0.1). **치트:** God Mode, Infinite Ammo, All Weapons. **재미:** Mirror (좌우 반전), Moonwalk (앞뒤 반전), Drunk (시야가 흔들림), Turbo (두 배 빠르게 달리기), Unload. Turbo, Drunk, Unload에는 설정이 있습니다: 달리기 속도, 흔들림 세기와 속도, 발당 탄약. No Fail, No Monsters, 치트 또는 재미 모드 점수는 개인 최고 기록에 포함되지 않습니다. Nightmare!에는 Fast Monsters와 Respawn이 이미 포함되어 있습니다.
+**어렵게:** Fast Monsters (×1.12), Respawn (×1.06), Pistol Start (모든 레벨을 권총만 들고 시작), Sudden Death (첫 피해에 실패). Double Time과 Nightcore (Doom도 노래와 같은 속도로 진행, 1.5×에서 ×1.12). Perfect (킬, 아이템, 시크릿을 모두 채우지 않고 출구에 도착하면 실패). **변환:** Difficulty Adjust (Doom 난이도를 직접 선택, 맵 본래 난이도보다 한 단계 낮을 때마다 점수 ×0.8). **쉽게:** No Fail (죽으면 레벨 재시작), No Monsters (×0.1). **치트:** God Mode, Infinite Ammo, All Weapons. **재미:** Mirror (좌우 반전), Moonwalk (앞뒤 반전), Drunk (시야가 흔들림), Turbo (두 배 빠르게 달리기), Unload. Turbo, Drunk, Unload에는 설정이 있습니다: 달리기 속도, 흔들림 세기와 속도, 발당 탄약. No Fail, No Monsters, 치트 또는 재미 모드 점수는 개인 최고 기록에 포함되지 않습니다. Nightmare!에는 Fast Monsters와 Respawn이 이미 포함되어 있습니다.
 
 ## 설정
 
