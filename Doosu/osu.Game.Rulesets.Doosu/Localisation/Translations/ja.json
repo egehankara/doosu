@@ -94,7 +94,7 @@
   "ModPistolStart": "どのレベルもピストルだけで始まります。拾ったものはセーブに残ります。",
   "ModSuddenDeath": "最初にダメージを受けた時点でマップ失敗になります。",
   "ModPerfect": "キル、アイテム、シークレットをすべて取って出口に着かないと失敗。",
-  "ModDifficultyAdjust": "スター数に関係なく、選んだ Doom の難易度で遊ぶ。",
+  "ModDifficultyAdjust": "スター数に関係なく、選んだ Doom の難易度で遊ぶ。譜面本来の難易度より 1 段低いごとにスコア ×0.8。",
   "SkillSetting": "難易度",
   "RunningSpeed": "走る速さ",
   "SwayStrength": "揺れの強さ",

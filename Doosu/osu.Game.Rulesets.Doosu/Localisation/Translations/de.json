@@ -94,7 +94,7 @@
   "ModPistolStart": "Jedes Level beginnt nur mit der Pistole. Dein Spielstand behält trotzdem, was du aufsammelst.",
   "ModSuddenDeath": "Der erste Schaden lässt die Map scheitern.",
   "ModPerfect": "Erreiche den Ausgang mit allen Kills, Items und Secrets, sonst scheitert die Map.",
-  "ModDifficultyAdjust": "Spiele auf dem gewählten Doom-Schwierigkeitsgrad, egal wie viele Sterne.",
+  "ModDifficultyAdjust": "Spiele auf dem gewählten Doom-Schwierigkeitsgrad, egal wie viele Sterne. Jede Stufe unter dem Schwierigkeitsgrad der Map gibt ×0,8 Punkte.",
   "SkillSetting": "Schwierigkeit",
   "RunningSpeed": "Laufgeschwindigkeit",
   "SwayStrength": "Schwankstärke",

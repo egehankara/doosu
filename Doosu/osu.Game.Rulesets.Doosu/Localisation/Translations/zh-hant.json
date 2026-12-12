@@ -94,7 +94,7 @@
   "ModPistolStart": "每個關卡都只帶手槍開始。你撿到的東西仍會保留在存檔中。",
   "ModSuddenDeath": "受到第一次傷害即判定圖譜失敗。",
   "ModPerfect": "必須拿到全部擊殺、物品和秘密再抵達出口，否則失敗。",
-  "ModDifficultyAdjust": "無論星數多少，都以你選擇的 Doom 難度遊玩。",
+  "ModDifficultyAdjust": "無論星數多少，都以你選擇的 Doom 難度遊玩。每比譜面本身的難度低一級，分數 ×0.8。",
   "SkillSetting": "難度",
   "RunningSpeed": "奔跑速度",
   "SwayStrength": "搖晃強度",

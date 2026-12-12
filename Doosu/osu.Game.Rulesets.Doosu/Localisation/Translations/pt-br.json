@@ -94,7 +94,7 @@
   "ModPistolStart": "Cada nível começa só com a pistola. Seu save ainda guarda o que você pegar.",
   "ModSuddenDeath": "O primeiro dano que você sofrer faz o mapa falhar.",
   "ModPerfect": "Chegue à saída com todas as mortes, itens e segredos, ou o mapa falha.",
-  "ModDifficultyAdjust": "Jogue na dificuldade de Doom que você escolher, seja qual for a classificação em estrelas.",
+  "ModDifficultyAdjust": "Jogue na dificuldade de Doom que você escolher, seja qual for a classificação em estrelas. Cada nível abaixo da dificuldade do mapa dá ×0,8 de pontuação.",
   "SkillSetting": "Dificuldade",
   "RunningSpeed": "Velocidade de corrida",
   "SwayStrength": "Força do balanço",

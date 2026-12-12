@@ -94,7 +94,7 @@
   "ModPistolStart": "Hvert niveau starter kun med pistolen. Dit gemte spil beholder alligevel det, du samler op.",
   "ModSuddenDeath": "Den første skade, du tager, får mappet til at fejle.",
   "ModPerfect": "Nå udgangen med alle drab, genstande og hemmeligheder, ellers fejler mappet.",
-  "ModDifficultyAdjust": "Spil på den Doom-sværhedsgrad, du vælger, uanset stjernerne.",
+  "ModDifficultyAdjust": "Spil på den Doom-sværhedsgrad, du vælger, uanset stjernerne. Hvert trin under mappets egen sværhedsgrad giver ×0,8 point.",
   "SkillSetting": "Sværhedsgrad",
   "RunningSpeed": "Løbehastighed",
   "SwayStrength": "Svajestyrke",

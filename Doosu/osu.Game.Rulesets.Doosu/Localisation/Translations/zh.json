@@ -94,7 +94,7 @@
   "ModPistolStart": "每个关卡都只带手枪开始。你捡到的东西仍会保留在存档中。",
   "ModSuddenDeath": "受到第一次伤害即判定谱面失败。",
   "ModPerfect": "必须拿到全部击杀、物品和秘密再到达出口，否则失败。",
-  "ModDifficultyAdjust": "无论星数多少，都以你选择的 Doom 难度游玩。",
+  "ModDifficultyAdjust": "无论星数多少，都以你选择的 Doom 难度游玩。每比谱面本身的难度低一级，分数 ×0.8。",
   "SkillSetting": "难度",
   "RunningSpeed": "奔跑速度",
   "SwayStrength": "摇晃强度",

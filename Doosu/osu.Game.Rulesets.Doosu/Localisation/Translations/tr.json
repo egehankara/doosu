@@ -94,7 +94,7 @@
   "ModPistolStart": "Her seviye yalnızca tabancayla başlar. Kayıt, topladıklarını yine saklar.",
   "ModSuddenDeath": "Aldığın ilk hasar haritayı başarısız kılar.",
   "ModPerfect": "Çıkışa tüm kill, item ve secret'larla ulaş, yoksa harita başarısız olur.",
-  "ModDifficultyAdjust": "Yıldız sayısı ne olursa olsun, seçtiğin Doom zorluğunda oyna.",
+  "ModDifficultyAdjust": "Yıldız sayısı ne olursa olsun, seçtiğin Doom zorluğunda oyna. Haritanın kendi zorluğunun altındaki her kademe puanı ×0,8 yapar.",
   "SkillSetting": "Zorluk",
   "RunningSpeed": "Koşu hızı",
   "SwayStrength": "Sallanma gücü",

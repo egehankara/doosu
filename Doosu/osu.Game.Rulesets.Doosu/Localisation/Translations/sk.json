@@ -94,7 +94,7 @@
   "ModPistolStart": "Každý level začína len s pištoľou. Uložená hra si aj tak pamätá, čo zoberieš.",
   "ModSuddenDeath": "Prvé utrpené zranenie mapu nesplní.",
   "ModPerfect": "Dostaň sa k východu so všetkými zabitiami, predmetmi a tajomstvami, inak mapa zlyhá.",
-  "ModDifficultyAdjust": "Hraj na zvolenej obtiažnosti Doomu bez ohľadu na počet hviezd.",
+  "ModDifficultyAdjust": "Hraj na zvolenej obtiažnosti Doomu bez ohľadu na počet hviezd. Každý stupeň pod obtiažnosťou mapy dáva skóre ×0,8.",
   "SkillSetting": "Obtiažnosť",
   "RunningSpeed": "Rýchlosť behu",
   "SwayStrength": "Sila kolísania",

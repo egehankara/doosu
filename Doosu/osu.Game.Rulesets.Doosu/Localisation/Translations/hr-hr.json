@@ -94,7 +94,7 @@
   "ModPistolStart": "Svaka razina počinje samo s pištoljem. Spremljena igra ipak čuva ono što pokupiš.",
   "ModSuddenDeath": "Prva primljena šteta ruši mapu.",
   "ModPerfect": "Dođi do izlaza sa svim ubojstvima, predmetima i tajnama, inače mapa ne uspijeva.",
-  "ModDifficultyAdjust": "Igraj na odabranoj Doom težini, bez obzira na zvjezdice.",
+  "ModDifficultyAdjust": "Igraj na odabranoj Doom težini, bez obzira na zvjezdice. Svaka razina ispod težine mape daje ×0,8 bodova.",
   "SkillSetting": "Težina",
   "RunningSpeed": "Brzina trčanja",
   "SwayStrength": "Jačina njihanja",

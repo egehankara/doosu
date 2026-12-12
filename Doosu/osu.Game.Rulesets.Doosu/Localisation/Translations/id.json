@@ -94,7 +94,7 @@
   "ModPistolStart": "Setiap level dimulai hanya dengan pistol. Simpananmu tetap menyimpan apa yang kamu ambil.",
   "ModSuddenDeath": "Kerusakan pertama yang kamu terima menggagalkan map.",
   "ModPerfect": "Capai pintu keluar dengan semua kill, item, dan secret, atau map gagal.",
-  "ModDifficultyAdjust": "Main di tingkat kesulitan Doom pilihanmu, berapa pun bintangnya.",
+  "ModDifficultyAdjust": "Main di tingkat kesulitan Doom pilihanmu, berapa pun bintangnya. Setiap tingkat di bawah tingkat kesulitan map memberi skor ×0,8.",
   "SkillSetting": "Kesulitan",
   "RunningSpeed": "Kecepatan lari",
   "SwayStrength": "Kekuatan goyangan",

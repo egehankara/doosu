@@ -94,7 +94,7 @@
   "ModPistolStart": "Every level starts with only the pistol. Your save still keeps what you pick up.",
   "ModSuddenDeath": "The first damage you take fails the map.",
   "ModPerfect": "Reach the exit with every kill, item and secret, or the map fails.",
-  "ModDifficultyAdjust": "Play on the Doom skill you choose, whatever the star rating.",
+  "ModDifficultyAdjust": "Play on the Doom skill you choose, whatever the star rating. Each skill below the map's own gives ×0.8 score.",
   "SkillSetting": "Skill",
   "RunningSpeed": "Running speed",
   "SwayStrength": "Sway strength",

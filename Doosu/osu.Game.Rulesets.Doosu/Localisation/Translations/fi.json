@@ -94,7 +94,7 @@
   "ModPistolStart": "Jokainen taso alkaa pelkällä pistoolilla. Tallennus säilyttää silti, mitä keräät.",
   "ModSuddenDeath": "Ensimmäinen saamasi vahinko hylkää mapin.",
   "ModPerfect": "Pääse uloskäynnille kaikkien tappojen, esineiden ja salaisuuksien kanssa, tai kartta epäonnistuu.",
-  "ModDifficultyAdjust": "Pelaa valitsemallasi Doomin vaikeustasolla tähtiluokituksesta riippumatta.",
+  "ModDifficultyAdjust": "Pelaa valitsemallasi Doomin vaikeustasolla tähtiluokituksesta riippumatta. Jokainen taso mapin omaa vaikeustasoa alempana antaa pisteet ×0,8.",
   "SkillSetting": "Vaikeustaso",
   "RunningSpeed": "Juoksunopeus",
   "SwayStrength": "Huojunnan voimakkuus",

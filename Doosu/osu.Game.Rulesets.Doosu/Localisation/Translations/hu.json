@@ -94,7 +94,7 @@
   "ModPistolStart": "Minden pálya csak a pisztollyal indul. A mentés így is megtartja, amit felveszel.",
   "ModSuddenDeath": "Az első sebzés elbuktatja a mapot.",
   "ModPerfect": "Érd el a kijáratot minden öléssel, tárggyal és titokkal, különben a pálya elbukik.",
-  "ModDifficultyAdjust": "Játssz a választott Doom nehézségen, a csillagszámtól függetlenül.",
+  "ModDifficultyAdjust": "Játssz a választott Doom nehézségen, a csillagszámtól függetlenül. A map nehézsége alatti minden fokozat ×0,8 pontot ad.",
   "SkillSetting": "Nehézség",
   "RunningSpeed": "Futási sebesség",
   "SwayStrength": "Imbolygás erőssége",

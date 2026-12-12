@@ -94,7 +94,7 @@
   "ModPistolStart": "Varje nivå börjar med bara pistolen. Sparningen behåller ändå det du plockar upp.",
   "ModSuddenDeath": "Den första skadan du tar underkänner mappen.",
   "ModPerfect": "Nå utgången med alla dödanden, föremål och hemligheter, annars misslyckas kartan.",
-  "ModDifficultyAdjust": "Spela på den Doom-svårighetsgrad du väljer, oavsett stjärnor.",
+  "ModDifficultyAdjust": "Spela på den Doom-svårighetsgrad du väljer, oavsett stjärnor. Varje steg under mappens egen svårighetsgrad ger ×0,8 poäng.",
   "SkillSetting": "Svårighetsgrad",
   "RunningSpeed": "Springhastighet",
   "SwayStrength": "Gungningens styrka",

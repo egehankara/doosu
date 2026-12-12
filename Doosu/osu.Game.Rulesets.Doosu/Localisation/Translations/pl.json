@@ -94,7 +94,7 @@
   "ModPistolStart": "Każdy poziom zaczynasz tylko z pistoletem. Zapis nadal zachowuje to, co podniesiesz.",
   "ModSuddenDeath": "Pierwsze otrzymane obrażenia oblewają mapę.",
   "ModPerfect": "Dotrzyj do wyjścia ze wszystkimi zabójstwami, przedmiotami i sekretami, inaczej mapa jest oblana.",
-  "ModDifficultyAdjust": "Graj na wybranym poziomie trudności Dooma, niezależnie od gwiazdek.",
+  "ModDifficultyAdjust": "Graj na wybranym poziomie trudności Dooma, niezależnie od gwiazdek. Każdy poziom poniżej poziomu trudności mapy to wynik ×0,8.",
   "SkillSetting": "Poziom trudności",
   "RunningSpeed": "Prędkość biegu",
   "SwayStrength": "Siła kołysania",

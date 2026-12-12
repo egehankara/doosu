@@ -94,7 +94,7 @@
   "ModPistolStart": "Vsaka stopnja se začne samo s pištolo. Shranjena igra vseeno obdrži, kar pobereš.",
   "ModSuddenDeath": "Prva prejeta škoda podre mapo.",
   "ModPerfect": "Pridi do izhoda z vsemi uboji, predmeti in skrivnostmi, sicer mapa ne uspe.",
-  "ModDifficultyAdjust": "Igraj na izbrani težavnosti Dooma, ne glede na zvezdice.",
+  "ModDifficultyAdjust": "Igraj na izbrani težavnosti Dooma, ne glede na zvezdice. Vsaka stopnja pod težavnostjo mape da točke ×0,8.",
   "SkillSetting": "Težavnost",
   "RunningSpeed": "Hitrost teka",
   "SwayStrength": "Moč zibanja",

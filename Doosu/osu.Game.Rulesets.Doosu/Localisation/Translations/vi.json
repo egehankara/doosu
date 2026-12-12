@@ -94,7 +94,7 @@
   "ModPistolStart": "Mỗi màn bắt đầu chỉ với khẩu súng lục. Bản lưu vẫn giữ những gì bạn nhặt được.",
   "ModSuddenDeath": "Sát thương đầu tiên bạn nhận sẽ khiến map thất bại.",
   "ModPerfect": "Đến lối ra với đủ mọi lần giết, vật phẩm và bí mật, nếu không map sẽ thất bại.",
-  "ModDifficultyAdjust": "Chơi ở độ khó Doom bạn chọn, bất kể số sao.",
+  "ModDifficultyAdjust": "Chơi ở độ khó Doom bạn chọn, bất kể số sao. Mỗi bậc thấp hơn độ khó của map cho điểm ×0,8.",
   "SkillSetting": "Độ khó",
   "RunningSpeed": "Tốc độ chạy",
   "SwayStrength": "Độ mạnh lắc lư",

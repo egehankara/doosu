@@ -94,7 +94,7 @@
   "ModPistolStart": "Cada nivell comença només amb la pistola. La partida desada guarda igualment el que recullis.",
   "ModSuddenDeath": "El primer dany que rebis fa fallar el mapa.",
   "ModPerfect": "Arriba a la sortida amb totes les morts, objectes i secrets, o el mapa falla.",
-  "ModDifficultyAdjust": "Juga a la dificultat de Doom que triïs, sigui quina sigui la valoració d'estrelles.",
+  "ModDifficultyAdjust": "Juga a la dificultat de Doom que triïs, sigui quina sigui la valoració d'estrelles. Cada nivell per sota de la dificultat del mapa dona ×0,8 de puntuació.",
   "SkillSetting": "Dificultat",
   "RunningSpeed": "Velocitat de carrera",
   "SwayStrength": "Força del balanceig",

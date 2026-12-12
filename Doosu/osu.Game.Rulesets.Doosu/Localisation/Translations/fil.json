@@ -94,7 +94,7 @@
   "ModPistolStart": "Bawat level ay nagsisimula sa pistol lamang. Itinatago pa rin ng save mo ang mga napulot mo.",
   "ModSuddenDeath": "Ang unang pinsalang matanggap mo ay magpapabagsak sa map.",
   "ModPerfect": "Abutin ang exit nang kumpleto ang kills, items at secrets, o babagsak ang map.",
-  "ModDifficultyAdjust": "Maglaro sa Doom skill na pinili mo, anuman ang star rating.",
+  "ModDifficultyAdjust": "Maglaro sa Doom skill na pinili mo, anuman ang star rating. Bawat skill na mas mababa sa sariling skill ng map ay ×0.8 sa score.",
   "SkillSetting": "Skill",
   "RunningSpeed": "Bilis ng pagtakbo",
   "SwayStrength": "Lakas ng pag-ugoy",

@@ -94,7 +94,7 @@
   "ModPistolStart": "Kiekvienas lygis prasideda tik su pistoletu. Išsaugojimas vis tiek išlaiko, ką surenki.",
   "ModSuddenDeath": "Pirmoji gauta žala sužlugdo žemėlapį.",
   "ModPerfect": "Pasiek išėjimą su visais nužudymais, daiktais ir paslaptimis, kitaip žemėlapis nepavyks.",
-  "ModDifficultyAdjust": "Žaisk pasirinktu Doom sunkumu, nesvarbu, kiek žvaigždžių.",
+  "ModDifficultyAdjust": "Žaisk pasirinktu Doom sunkumu, nesvarbu, kiek žvaigždžių. Kiekvienas lygis žemiau mapo sunkumo duoda ×0,8 taškų.",
   "SkillSetting": "Sunkumas",
   "RunningSpeed": "Bėgimo greitis",
   "SwayStrength": "Siūbavimo stiprumas",

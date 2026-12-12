@@ -94,7 +94,7 @@
   "ModPistolStart": "Katrs līmenis sākas tikai ar pistoli. Saglabājums tomēr patur to, ko savāc.",
   "ModSuddenDeath": "Pirmais saņemtais bojājums izgāž mapi.",
   "ModPerfect": "Sasniedz izeju ar visiem nogalinājumiem, priekšmetiem un noslēpumiem, citādi karte neizdodas.",
-  "ModDifficultyAdjust": "Spēlē izvēlētajā Doom grūtībā neatkarīgi no zvaigznēm.",
+  "ModDifficultyAdjust": "Spēlē izvēlētajā Doom grūtībā neatkarīgi no zvaigznēm. Katra pakāpe zem mapa grūtības dod ×0,8 punktu.",
   "SkillSetting": "Grūtība",
   "RunningSpeed": "Skriešanas ātrums",
   "SwayStrength": "Šūpošanās stiprums",

@@ -94,7 +94,7 @@
   "ModPistolStart": "Setiap tahap bermula dengan pistol sahaja. Simpanan anda tetap menyimpan apa yang anda kutip.",
   "ModSuddenDeath": "Kerosakan pertama yang anda terima menggagalkan peta.",
   "ModPerfect": "Sampai ke pintu keluar dengan semua bunuhan, item dan rahsia, atau peta gagal.",
-  "ModDifficultyAdjust": "Main pada tahap kesukaran Doom pilihan anda, walau berapa pun bintangnya.",
+  "ModDifficultyAdjust": "Main pada tahap kesukaran Doom pilihan anda, walau berapa pun bintangnya. Setiap tahap di bawah tahap kesukaran map itu sendiri memberi skor ×0.8.",
   "SkillSetting": "Kesukaran",
   "RunningSpeed": "Kelajuan berlari",
   "SwayStrength": "Kekuatan hayunan",
