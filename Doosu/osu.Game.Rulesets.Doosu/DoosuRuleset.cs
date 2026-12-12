@@ -56,6 +56,7 @@ namespace osu.Game.Rulesets.Doosu
         {
             ModType.DifficultyIncrease => DoosuMods.DIFFICULTY_INCREASE,
             ModType.DifficultyReduction => DoosuMods.DIFFICULTY_REDUCTION,
+            ModType.Conversion => DoosuMods.CONVERSION,
             ModType.Fun => DoosuMods.FUN,
             _ => Array.Empty<Mod>(),
         };
@@ -84,7 +85,7 @@ namespace osu.Game.Rulesets.Doosu
         // shows on hover).
         public override IEnumerable<RulesetBeatmapAttribute> GetBeatmapAttributesForDisplay(IBeatmapInfo beatmapInfo, IReadOnlyCollection<Mod> mods)
         {
-            int skill = DoomSkill.ForStars(beatmapInfo.StarRating);
+            int skill = DoosuModOptions.From(mods).Skill ?? DoomSkill.ForStars(beatmapInfo.StarRating);
 
             yield return new RulesetBeatmapAttribute(DoomSkill.Name(skill), "DS", skill, skill, DoomSkill.MAX)
             {

@@ -3,11 +3,15 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
+using osu.Framework.Bindables;
 using osu.Framework.Graphics.Sprites;
 using osu.Framework.Localisation;
+using osu.Game.Configuration;
 using osu.Game.Graphics;
 using osu.Game.Rulesets.Doosu.Localisation;
+using osu.Game.Rulesets.Doosu.Objects;
 using osu.Game.Rulesets.Judgements;
 using osu.Game.Rulesets.Mods;
 using osu.Game.Rulesets.Scoring;
@@ -25,6 +29,9 @@ namespace osu.Game.Rulesets.Doosu.Mods
             new DoosuModRespawn(),
             new DoosuModPistolStart(),
             new DoosuModSuddenDeath(),
+            new DoosuModPerfect(),
+            new DoosuModDoubleTime(),
+            new DoosuModNightcore(),
         };
 
         public static readonly Mod[] DIFFICULTY_REDUCTION =
@@ -34,6 +41,11 @@ namespace osu.Game.Rulesets.Doosu.Mods
             new DoosuModGodMode(),
             new DoosuModInfiniteAmmo(),
             new DoosuModAllWeapons(),
+        };
+
+        public static readonly Mod[] CONVERSION =
+        {
+            new DoosuModDifficultyAdjust(),
         };
 
         public static readonly Mod[] FUN =
@@ -47,7 +59,7 @@ namespace osu.Game.Rulesets.Doosu.Mods
     }
 
     /// <summary>What the mods of a map change in Doom.</summary>
-    public readonly record struct DoosuModOptions(bool FastMonsters, bool Respawn, bool NoMonsters, bool PistolStart, bool SuddenDeath, bool NoFail, bool Mirror = false, bool Moonwalk = false, bool Drunk = false, bool GodMode = false, bool InfiniteAmmo = false, bool AllWeapons = false, bool Turbo = false, bool Unload = false)
+    public readonly record struct DoosuModOptions(bool FastMonsters, bool Respawn, bool NoMonsters, bool PistolStart, bool SuddenDeath, bool NoFail, bool Mirror = false, bool Moonwalk = false, bool Drunk = false, bool GodMode = false, bool InfiniteAmmo = false, bool AllWeapons = false, bool Turbo = false, bool Unload = false, bool Perfect = false, int? Skill = null, double TurboSpeed = 2, double DrunkStrength = 1, double DrunkSpeed = 1, int UnloadAmmo = 3)
     {
         /// <summary>Easier and fun mods: a level finished with them does not count towards personal bests.</summary>
         public bool CountsForBests => !NoFail && !NoMonsters && !Mirror && !Moonwalk && !Drunk && !Cheats && !Turbo && !Unload;
@@ -70,6 +82,9 @@ namespace osu.Game.Rulesets.Doosu.Mods
         {
             var list = mods?.ToArray() ?? Array.Empty<Mod>();
 
+            var turbo = list.OfType<DoosuModTurbo>().FirstOrDefault();
+            var drunk = list.OfType<DoosuModDrunk>().FirstOrDefault();
+
             return new DoosuModOptions(
                 list.OfType<DoosuModFastMonsters>().Any(),
                 list.OfType<DoosuModRespawn>().Any(),
@@ -84,7 +99,13 @@ namespace osu.Game.Rulesets.Doosu.Mods
                 list.OfType<DoosuModInfiniteAmmo>().Any(),
                 list.OfType<DoosuModAllWeapons>().Any(),
                 list.OfType<DoosuModTurbo>().Any(),
-                list.OfType<DoosuModUnload>().Any());
+                list.OfType<DoosuModUnload>().Any(),
+                list.OfType<DoosuModPerfect>().Any(),
+                (int?)list.OfType<DoosuModDifficultyAdjust>().FirstOrDefault()?.Skill.Value,
+                turbo?.Speed.Value ?? 2,
+                drunk?.Strength.Value ?? 1,
+                drunk?.Speed.Value ?? 1,
+                list.OfType<DoosuModUnload>().FirstOrDefault()?.AmmoPerShot.Value ?? 3);
         }
     }
 
@@ -134,6 +155,50 @@ namespace osu.Game.Rulesets.Doosu.Mods
         protected override bool FailCondition(HealthProcessor healthProcessor, JudgementResult result) => false;
     }
 
+    /// <summary>"SS or fail": reaching the exit without all kills, items and secrets fails the map (see <see cref="UI.DoomScreen"/>).</summary>
+    public class DoosuModPerfect : ModPerfect
+    {
+        public override LocalisableString Description => DoosuStrings.ModPerfect;
+        public override Type[] IncompatibleMods => base.IncompatibleMods.Append(typeof(DoosuModGodMode)).Append(typeof(DoosuModNoMonsters)).ToArray();
+        public override double ScoreMultiplier => 1;
+
+        protected override bool FailCondition(HealthProcessor healthProcessor, JudgementResult result) => false;
+    }
+
+    /// <summary>Plays on the Doom skill chosen here, not the one the star rating picks.</summary>
+    public class DoosuModDifficultyAdjust : Mod, IApplicableMod
+    {
+        public override string Name => "Difficulty Adjust";
+        public override string Acronym => "DA";
+        public override IconUsage? Icon => OsuIcon.ModDifficultyAdjust;
+        public override ModType Type => ModType.Conversion;
+        public override LocalisableString Description => DoosuStrings.ModDifficultyAdjust;
+        public override double ScoreMultiplier => 1;
+        public override bool Ranked => true;
+
+        [SettingSource(typeof(DoosuStrings), nameof(DoosuStrings.SkillSetting))]
+        public Bindable<DoosuSkillChoice> Skill { get; } = new Bindable<DoosuSkillChoice>(DoosuSkillChoice.HurtMePlenty);
+    }
+
+    /// <summary>Doom's skills by their menu names, numbered as Doom's -skill (see <see cref="Engine.DoomSkill"/>).</summary>
+    public enum DoosuSkillChoice
+    {
+        [Description("I'm Too Young to Die")]
+        TooYoungToDie = 1,
+
+        [Description("Hey, Not Too Rough")]
+        NotTooRough = 2,
+
+        [Description("Hurt Me Plenty")]
+        HurtMePlenty = 3,
+
+        [Description("Ultra-Violence")]
+        UltraViolence = 4,
+
+        [Description("Nightmare!")]
+        Nightmare = 5,
+    }
+
     /// <summary>Dying does not fail the map: Doom starts the level again, with what the player carried into it.</summary>
     public class DoosuModNoFail : ModNoFail
     {
@@ -152,6 +217,24 @@ namespace osu.Game.Rulesets.Doosu.Mods
         public override double ScoreMultiplier => 0.1;
         public override bool Ranked => true;
         public override Type[] IncompatibleMods => new[] { typeof(DoosuModFastMonsters), typeof(DoosuModRespawn) };
+    }
+
+    /// <summary>The song and Doom both run faster (see <see cref="UI.DoomScreen"/>, which follows osu!'s gameplay rate).</summary>
+    public class DoosuModDoubleTime : ModDoubleTime
+    {
+        public override double ScoreMultiplier => DoosuRateScore.For(SpeedChange.Value);
+    }
+
+    /// <summary>Double Time with the pitch raised and a drum beat over the song.</summary>
+    public class DoosuModNightcore : ModNightcore<DoomRun>
+    {
+        public override double ScoreMultiplier => DoosuRateScore.For(SpeedChange.Value);
+    }
+
+    public static class DoosuRateScore
+    {
+        /// <summary>×1.12 at the default 1.5×, more at faster speeds, nearly nothing just above 1×.</summary>
+        public static double For(double rate) => 1 + (rate - 1) * 0.24;
     }
 
     public class DoosuModMirror : Mod, IApplicableMod
@@ -182,6 +265,12 @@ namespace osu.Game.Rulesets.Doosu.Mods
         public override ModType Type => ModType.Fun;
         public override LocalisableString Description => DoosuStrings.ModDrunk;
         public override double ScoreMultiplier => 1;
+
+        [SettingSource(typeof(DoosuStrings), nameof(DoosuStrings.SwayStrength))]
+        public BindableDouble Strength { get; } = new BindableDouble(1) { MinValue = 0.25, MaxValue = 3, Precision = 0.05 };
+
+        [SettingSource(typeof(DoosuStrings), nameof(DoosuStrings.SwaySpeed))]
+        public BindableDouble Speed { get; } = new BindableDouble(1) { MinValue = 0.25, MaxValue = 3, Precision = 0.05 };
     }
 
     public class DoosuModGodMode : Mod, IApplicableMod
@@ -223,6 +312,10 @@ namespace osu.Game.Rulesets.Doosu.Mods
         public override ModType Type => ModType.Fun;
         public override LocalisableString Description => DoosuStrings.ModTurbo;
         public override double ScoreMultiplier => 1;
+
+        // Doom keeps a move in a signed byte: 2.5 times the running speed (50) is as far as it goes.
+        [SettingSource(typeof(DoosuStrings), nameof(DoosuStrings.RunningSpeed))]
+        public BindableDouble Speed { get; } = new BindableDouble(2) { MinValue = 1.25, MaxValue = 2.5, Precision = 0.05 };
     }
 
     public class DoosuModUnload : Mod, IApplicableMod
@@ -233,5 +326,8 @@ namespace osu.Game.Rulesets.Doosu.Mods
         public override ModType Type => ModType.Fun;
         public override LocalisableString Description => DoosuStrings.ModUnload;
         public override double ScoreMultiplier => 1;
+
+        [SettingSource(typeof(DoosuStrings), nameof(DoosuStrings.AmmoPerShot))]
+        public BindableInt AmmoPerShot { get; } = new BindableInt(3) { MinValue = 1, MaxValue = 5 };
     }
 }

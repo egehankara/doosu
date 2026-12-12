@@ -2,6 +2,7 @@
 // See the LICENCE file in the repository root for full licence text.
 
 using System;
+using System.Linq;
 using osu.Framework.Allocation;
 using osu.Framework.Audio;
 using osu.Framework.Audio.Track;
@@ -13,6 +14,7 @@ using osu.Framework.Platform;
 using osu.Game.Beatmaps;
 using osu.Game.Rulesets.Doosu.Configuration;
 using osu.Game.Rulesets.Doosu.Engine;
+using osu.Game.Rulesets.Mods;
 using osu.Game.Screens.Play;
 using osu.Game.Skinning;
 
@@ -143,6 +145,11 @@ namespace osu.Game.Rulesets.Doosu.UI
                 trackStore = audio.GetTrackStore(new StorageBackedResourceStore(storage.GetStorageForDirectory("files")), audio.TrackMixer);
                 repeat = trackStore.Get(path);
                 repeat.Looping = true;
+
+                // Double Time and Nightcore: the song played again keeps their speed and pitch.
+                foreach (var mod in gameplayState?.Mods.OfType<IApplicableToTrack>() ?? Enumerable.Empty<IApplicableToTrack>())
+                    mod.ApplyToTrack(repeat);
+
                 repeat.Start();
 
                 Logger.Log("doosu: the song ended, playing it again");

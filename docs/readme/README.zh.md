@@ -44,7 +44,7 @@
 
 ## 模组
 
-**更难：** Fast Monsters（×1.12）、Respawn（×1.06）、Pistol Start（每关只带手枪开始）、Sudden Death（第一次受伤即失败）。**更易：** No Fail（死亡后重开关卡）、No Monsters（×0.1）。**作弊：** God Mode、Infinite Ammo、All Weapons。**娱乐：** Mirror（左右互换）、Moonwalk（前后互换）、Drunk（视角摇晃）、Turbo（奔跑速度翻倍）、Unload。使用 No Fail、No Monsters、作弊或娱乐模组的成绩不计入个人最佳。Nightmare! 已包含 Fast Monsters 和 Respawn。
+**更难：** Fast Monsters（×1.12）、Respawn（×1.06）、Pistol Start（每关只带手枪开始）、Sudden Death（第一次受伤即失败）。Double Time 和 Nightcore（Doom 与歌曲同速运行，1.5× 时 ×1.12）。Perfect（未拿到全部击杀、物品和秘密就到达出口即失败）。**转换：** Difficulty Adjust（自己选择 Doom 难度）。**更易：** No Fail（死亡后重开关卡）、No Monsters（×0.1）。**作弊：** God Mode、Infinite Ammo、All Weapons。**娱乐：** Mirror（左右互换）、Moonwalk（前后互换）、Drunk（视角摇晃）、Turbo（奔跑速度翻倍）、Unload。Turbo、Drunk 和 Unload 可以调整：奔跑速度、摇晃强度和速度、每发弹药。使用 No Fail、No Monsters、作弊或娱乐模组的成绩不计入个人最佳。Nightmare! 已包含 Fast Monsters 和 Respawn。
 
 ## 设置
 

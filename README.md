@@ -50,7 +50,7 @@ Kills, items and secrets replace osu!'s hit results. Their average is your accur
 
 ## Mods
 
-**Harder:** Fast Monsters (×1.12), Respawn (×1.06), Pistol Start (every level starts with only the pistol), Sudden Death (the first damage fails). **Easier:** No Fail (dying restarts the level), No Monsters (×0.1). **Cheats:** God Mode, Infinite Ammo, All Weapons. **Fun:** Mirror (left and right swapped), Moonwalk (forward and backward swapped), Drunk (the view sways), Turbo (run twice as fast), Unload. Scores with No Fail, No Monsters, cheats or fun mods do not count for personal bests. Nightmare! already has Fast Monsters and Respawn.
+**Harder:** Fast Monsters (×1.12), Respawn (×1.06), Pistol Start (every level starts with only the pistol), Sudden Death (the first damage fails). Double Time and Nightcore (Doom runs as fast as the song, ×1.12 at 1.5×). Perfect (reaching the exit without every kill, item and secret fails). **Conversion:** Difficulty Adjust (choose the Doom skill yourself). **Easier:** No Fail (dying restarts the level), No Monsters (×0.1). **Cheats:** God Mode, Infinite Ammo, All Weapons. **Fun:** Mirror (left and right swapped), Moonwalk (forward and backward swapped), Drunk (the view sways), Turbo (run twice as fast), Unload. Turbo, Drunk and Unload have settings: running speed, sway strength and speed, ammo per shot. Scores with No Fail, No Monsters, cheats or fun mods do not count for personal bests. Nightmare! already has Fast Monsters and Respawn.
 
 ## Settings
 

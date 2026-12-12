@@ -35,6 +35,13 @@ namespace osu.Game.Rulesets.Doosu.Scoring
                 TriggerFailure();
         }
 
+        /// <summary>Perfect: the level was finished without everything in it.</summary>
+        public void Fail()
+        {
+            if (!HasFailed)
+                TriggerFailure();
+        }
+
         /// <summary>The level starts again (No Fail, after dying): health from now on is not damage.</summary>
         public void LevelRestarted() => lastDoomHealth = null;
 

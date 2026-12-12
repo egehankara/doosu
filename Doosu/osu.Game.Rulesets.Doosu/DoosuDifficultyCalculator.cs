@@ -9,6 +9,7 @@ using osu.Game.Rulesets.Difficulty;
 using osu.Game.Rulesets.Difficulty.Preprocessing;
 using osu.Game.Rulesets.Difficulty.Skills;
 using osu.Game.Rulesets.Doosu.Engine;
+using osu.Game.Rulesets.Doosu.Mods;
 using osu.Game.Rulesets.Mods;
 
 namespace osu.Game.Rulesets.Doosu
@@ -28,7 +29,7 @@ namespace osu.Game.Rulesets.Doosu
         }
 
         protected override DifficultyAttributes CreateDifficultyAttributes(IBeatmap beatmap, Mod[] mods, Skill[] skills) =>
-            new DifficultyAttributes(mods, DoomSkill.ForStars(workingBeatmap.BeatmapInfo.StarRating)) { MaxCombo = beatmap.HitObjects.Count };
+            new DifficultyAttributes(mods, DoosuModOptions.From(mods).Skill ?? DoomSkill.ForStars(workingBeatmap.BeatmapInfo.StarRating)) { MaxCombo = beatmap.HitObjects.Count };
 
         protected override IEnumerable<DifficultyHitObject> CreateDifficultyHitObjects(IBeatmap beatmap, Mod[] mods) =>
             Enumerable.Empty<DifficultyHitObject>();

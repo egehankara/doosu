@@ -63,7 +63,7 @@ namespace osu.Game.Rulesets.Doosu.Tests
             base.SetUpSteps();
         }
 
-        private static Mod[] allMods => DoosuMods.DIFFICULTY_INCREASE.Concat(DoosuMods.DIFFICULTY_REDUCTION).Concat(DoosuMods.FUN).ToArray();
+        private static Mod[] allMods => DoosuMods.DIFFICULTY_INCREASE.Concat(DoosuMods.DIFFICULTY_REDUCTION).Concat(DoosuMods.FUN).Concat(DoosuMods.CONVERSION).ToArray();
 
         [TestCaseSource(nameof(modNames))]
         public void TestEachModPlays(string acronym)
@@ -76,7 +76,18 @@ namespace osu.Game.Rulesets.Doosu.Tests
             AddAssert("saved at E1M2", () => DoomSave.Load(storage, wadPath, 1) is { Episode: 1, Map: 2 });
         }
 
-        private static string[] modNames => allMods.Select(m => m.Acronym).ToArray();
+        // Perfect fails this exit on purpose: TestPerfect covers it.
+        private static string[] modNames => allMods.Where(m => m is not DoosuModPerfect).Select(m => m.Acronym).ToArray();
+
+        [Test]
+        public void TestPerfect()
+        {
+            playWith(new DoosuModPerfect());
+            AddUntilStep("Doom runs a few seconds", () => doom.Game.World.LevelTime > 35 * 2);
+            AddStep("reach the exit with nothing", () => doom.Game.World.ExitLevel());
+            AddUntilStep("map failed", () => Player.GameplayState.HasFailed);
+            AddAssert("not completed, not saved at E1M2", () => !Player.ScoreProcessor.HasCompleted.Value && DoomSave.Load(storage, wadPath, 1) is not { Map: 2 });
+        }
 
         [Test]
         public void TestAllWeaponsAreNotKept()

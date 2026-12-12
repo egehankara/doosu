@@ -44,6 +44,13 @@ namespace osu.Game.Rulesets.Doosu.Localisation
         public static LocalisableString ModRespawn => get(nameof(ModRespawn));
         public static LocalisableString ModPistolStart => get(nameof(ModPistolStart));
         public static LocalisableString ModSuddenDeath => get(nameof(ModSuddenDeath));
+        public static LocalisableString ModPerfect => get(nameof(ModPerfect));
+        public static LocalisableString ModDifficultyAdjust => get(nameof(ModDifficultyAdjust));
+        public static LocalisableString SkillSetting => get(nameof(SkillSetting));
+        public static LocalisableString RunningSpeed => get(nameof(RunningSpeed));
+        public static LocalisableString SwayStrength => get(nameof(SwayStrength));
+        public static LocalisableString SwaySpeed => get(nameof(SwaySpeed));
+        public static LocalisableString AmmoPerShot => get(nameof(AmmoPerShot));
         public static LocalisableString ModNoFail => get(nameof(ModNoFail));
         public static LocalisableString ModNoMonsters => get(nameof(ModNoMonsters));
         public static LocalisableString ModMirror => get(nameof(ModMirror));

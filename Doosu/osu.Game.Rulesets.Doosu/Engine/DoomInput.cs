@@ -34,6 +34,14 @@ namespace osu.Game.Rulesets.Doosu.Engine
         /// <summary>Turbo mod: the player runs twice as fast.</summary>
         public bool Turbo { get; set; }
 
+        /// <summary>Turbo's running speed, 2 (twice as fast) unless the mod's setting says otherwise.</summary>
+        public double TurboSpeed { get; set; } = 2;
+
+        /// <summary>Drunk's sway: how far and how fast, 1 as it always was.</summary>
+        public double DrunkStrength { get; set; } = 1;
+
+        public double DrunkSpeed { get; set; } = 1;
+
         private int drunkTic;
 
         /// <summary>Horizontal mouse movement in pixels not yet turned into a tic command.</summary>
@@ -119,15 +127,15 @@ namespace osu.Game.Rulesets.Doosu.Engine
 
             // About one sway every four seconds (Doom runs at 35 tics a second).
             if (Drunk)
-                cmd.AngleTurn = (short)Math.Clamp(cmd.AngleTurn + Math.Sin(++drunkTic * 2 * Math.PI / 140) * 160, short.MinValue, short.MaxValue);
+                cmd.AngleTurn = (short)Math.Clamp(cmd.AngleTurn + Math.Sin(++drunkTic * 2 * Math.PI * DrunkSpeed / 140) * 160 * DrunkStrength, short.MinValue, short.MaxValue);
 
             int maxMove = PlayerBehavior.MaxMove;
 
             if (Turbo)
             {
-                forward *= 2;
-                side *= 2;
-                maxMove *= 2;
+                forward = (int)(forward * TurboSpeed);
+                side = (int)(side * TurboSpeed);
+                maxMove = (int)(maxMove * TurboSpeed);
             }
 
             forward = Math.Clamp(forward, -maxMove, maxMove);

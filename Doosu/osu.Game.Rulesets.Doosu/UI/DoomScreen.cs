@@ -70,6 +70,9 @@ namespace osu.Game.Rulesets.Doosu.UI
             input.Moonwalk = mods.Moonwalk;
             input.Drunk = mods.Drunk;
             input.Turbo = mods.Turbo;
+            input.TurboSpeed = mods.TurboSpeed;
+            input.DrunkStrength = mods.DrunkStrength;
+            input.DrunkSpeed = mods.DrunkSpeed;
         }
 
         /// <summary>What the player carried into the level, given again when it starts over (No Fail, after dying).</summary>
@@ -238,7 +241,7 @@ namespace osu.Game.Rulesets.Doosu.UI
                 // Pistol Start: every level with only the pistol, though the save still carries on what the player has.
                 startInventory = inventoryToGive = Mods.PistolStart ? null : save.Inventory;
                 LevelName = save.LevelName(isDoom2);
-                skill = DoomSkill.ForStars(beatmap.Value.BeatmapInfo.StarRating);
+                skill = Mods.Skill ?? DoomSkill.ForStars(beatmap.Value.BeatmapInfo.StarRating);
                 Logger.Log($"doosu plays on skill {skill} ({DoomSkill.Name(skill)})");
 
                 var args = new CommandLineArgs(new[] { "-iwad", iwadPath, "-skill", skill.ToString() }.Concat(save.WarpArguments(isDoom2)).Concat(Mods.Arguments).ToArray());
@@ -423,7 +426,8 @@ namespace osu.Game.Rulesets.Doosu.UI
             }
 
             double elapsed = elapsedWhilePlaying();
-            untilNextTic += elapsed;
+            // Rate mods (Double Time, Nightcore) speed Doom up with the song; play time stays real time.
+            untilNextTic += elapsed * (gameplayClock?.GetTrueGameplayRate() ?? 1);
             playedMilliseconds += elapsed;
 
             // Paused or failed: Doom stands still, and so does its picture, which is not drawn again.
@@ -659,7 +663,7 @@ namespace osu.Game.Rulesets.Doosu.UI
                 {
                     int used = unloadAmmo[i] - player.Ammo[i];
                     if (used > 0)
-                        player.Ammo[i] = Math.Max(0, player.Ammo[i] - 2 * used);
+                        player.Ammo[i] = Math.Max(0, player.Ammo[i] - (Mods.UnloadAmmo - 1) * used);
                 }
             }
 
@@ -719,6 +723,13 @@ namespace osu.Game.Rulesets.Doosu.UI
             input.ReleaseAll();
             lastMousePosition = null;
             restoreRelativeMode();
+
+            // Perfect: an exit without everything is a fail, and the slot stays at this level.
+            if (Mods.Perfect && DoomTally.From(doom, isDoom2).Accuracy < 1)
+            {
+                (healthProcessor as DoosuHealthProcessor)?.Fail();
+                return;
+            }
 
             // The level's tally, for osu!'s results; Doom's own tally screen is left out.
             reportTally();
