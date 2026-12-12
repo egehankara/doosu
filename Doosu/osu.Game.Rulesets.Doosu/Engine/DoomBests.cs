@@ -56,32 +56,47 @@ namespace osu.Game.Rulesets.Doosu.Engine
         }
 
         /// <summary>Every level's bests for this game data, by <see cref="DoomTally.BestsKey"/> (level and skill).</summary>
-        public static Dictionary<string, LevelBest> LoadAll(Storage storage, string iwadPath)
+        public static Dictionary<string, LevelBest> LoadAll(Storage storage, string iwadPath) => tryLoadAll(storage, iwadPath) ?? new Dictionary<string, LevelBest>();
+
+        /// <summary>
+        /// Every level's bests; a file that cannot be read is kept aside as .bad and counts as none. Null if it could not
+        /// even be kept aside: it must not be written over.
+        /// </summary>
+        private static Dictionary<string, LevelBest>? tryLoadAll(Storage storage, string iwadPath)
         {
             string path = pathFor(storage, iwadPath);
 
+            if (!File.Exists(path))
+                return new Dictionary<string, LevelBest>();
+
             try
             {
-                if (File.Exists(path))
+                var all = JsonSerializer.Deserialize<Dictionary<string, LevelBest>>(File.ReadAllText(path)) ?? new Dictionary<string, LevelBest>();
+
+                // Bests from before skills were kept by level alone, and were all played on Hurt Me Plenty.
+                foreach (string key in all.Keys.Where(k => !k.Contains(' ')).ToArray())
                 {
-                    var all = JsonSerializer.Deserialize<Dictionary<string, LevelBest>>(File.ReadAllText(path)) ?? new Dictionary<string, LevelBest>();
-
-                    // Bests from before skills were kept by level alone, and were all played on Hurt Me Plenty.
-                    foreach (string key in all.Keys.Where(k => !k.Contains(' ')).ToArray())
-                    {
-                        all.TryAdd($"{key} skill {DoomSkill.DEFAULT}", all[key]);
-                        all.Remove(key);
-                    }
-
-                    return all;
+                    all.TryAdd($"{key} skill {DoomSkill.DEFAULT}", all[key]);
+                    all.Remove(key);
                 }
+
+                return all;
             }
             catch (Exception e)
             {
-                Logger.Error(e, $"doosu could not read its bests {path}");
-            }
+                Logger.Error(e, $"doosu could not read its bests {path}, kept as {path}.bad");
 
-            return new Dictionary<string, LevelBest>();
+                try
+                {
+                    File.Move(path, path + ".bad", true);
+                    return new Dictionary<string, LevelBest>();
+                }
+                catch (Exception moveError)
+                {
+                    Logger.Error(moveError, $"doosu could not keep its bests {path} aside");
+                    return null;
+                }
+            }
         }
 
         /// <summary>The level's bests, or null if it was never finished.</summary>
@@ -93,7 +108,7 @@ namespace osu.Game.Rulesets.Doosu.Engine
         {
             lock (write_lock)
             {
-                var all = LoadAll(storage, iwadPath);
+                var all = tryLoadAll(storage, iwadPath) ?? throw new IOException("doosu could not read its bests, and does not write over them");
                 all.TryGetValue(tally.BestsKey, out var previous);
 
                 all[tally.BestsKey] = new LevelBest

@@ -3,6 +3,7 @@
 
 using System;
 using System.IO;
+using System.Linq;
 using NUnit.Framework;
 using osu.Framework.Platform;
 using osu.Game.Rulesets.Doosu.Engine;
@@ -77,6 +78,19 @@ namespace osu.Game.Rulesets.Doosu.Tests
             var result = DoomBests.Record(storage, iwad, tally(5, 3500, skill: 4));
             Assert.That(result.Previous, Is.Null);
             Assert.That(DoomBests.Load(storage, iwad, "E1M1 skill 4")!.Tics, Is.EqualTo(3500));
+        }
+
+        [Test]
+        public void TestUnreadableBestsAreKeptAside()
+        {
+            DoomBests.Record(storage, iwad, tally(5, 3500));
+            string path = Directory.GetFiles(Path.Combine(WadLocator.GetFolder(storage), "bests"), "*.json").Single();
+            File.WriteAllText(path, "{ not json");
+
+            DoomBests.Record(storage, iwad, tally(8, 7000, map: 2));
+
+            Assert.That(File.ReadAllText(path + ".bad"), Is.EqualTo("{ not json"));
+            Assert.That(DoomBests.Load(storage, iwad, "E1M2 skill 3"), Is.Not.Null);
         }
 
         [Test]
