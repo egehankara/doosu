@@ -51,7 +51,7 @@ Zabójstwa, przedmioty i sekrety zastępują wyniki trafień z osu!. Ich średni
 W **Ustawienia > doosu!**:
 
 - **Gra:** dane gry i sześć slotów zapisu do wyboru, nazwania lub usunięcia
-- **Dźwięk:** piosenka z beatmapy lub muzyka Dooma, oraz hitsoundy
+- **Dźwięk:** piosenka z beatmapy lub muzyka Dooma, oraz hitsoundy (tylko z piosenką: przy muzyce Dooma są wyłączone)
 - **Sterowanie i obraz:** czułość myszy, rozmiar widoku, jasność i proporcje obrazu
 - **Wsparcie:** zgłoś błąd lub podziel się pomysłem
 

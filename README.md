@@ -57,7 +57,7 @@ Kills, items and secrets replace osu!'s hit results. Their average is your accur
 Under **Settings > doosu!**:
 
 - **Game:** the game data, and six save slots to pick, name or delete
-- **Sound:** the beatmap's song or Doom's music, and hitsounds
+- **Sound:** the beatmap's song or Doom's music, and hitsounds (only with the song: with Doom's music they are off)
 - **Controls and display:** mouse speed, view size, brightness and aspect ratio
 - **Support:** report a bug or share an idea
 

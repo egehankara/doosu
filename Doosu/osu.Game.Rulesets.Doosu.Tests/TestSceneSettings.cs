@@ -134,6 +134,43 @@ namespace osu.Game.Rulesets.Doosu.Tests
             });
         }
 
+        /// <summary>(The settings' own config is read through their controls: it is not always the test scene's.)</summary>
+        [TestCase(true)]
+        [TestCase(false)]
+        public void TestHitsoundsLockedOffWithDoomMusic(bool chosen)
+        {
+            AddStep("show settings", () => Child = new BasicScrollContainer
+            {
+                RelativeSizeAxes = Axes.Both,
+                Child = new DoosuSettingsSubsection(new DoosuRuleset()),
+            });
+            AddUntilStep("loaded", () => this.ChildrenOfType<FormCheckBox>().Any());
+            AddStep($"the song as the music, hitsounds {(chosen ? "on" : "off")}", () =>
+            {
+                musicDropdown.Current.Value = DoosuMusic.BeatmapSong;
+                hitsoundsBox.Current.Value = chosen;
+            });
+            AddAssert("unlocked", () => hitsoundsBox.Current.Disabled, () => Is.False);
+
+            AddStep("Doom's music", () => musicDropdown.Current.Value = DoosuMusic.DoomMusic);
+            AddUntilStep("checkbox off and locked", () => !hitsoundsBox.Current.Value && hitsoundsBox.Current.Disabled);
+
+            AddStep("settings opened again", () => Child = new BasicScrollContainer
+            {
+                RelativeSizeAxes = Axes.Both,
+                Child = new DoosuSettingsSubsection(new DoosuRuleset()),
+            });
+            AddUntilStep("still off and locked", () => this.ChildrenOfType<FormCheckBox>().Any() && !hitsoundsBox.Current.Value && hitsoundsBox.Current.Disabled);
+
+            AddStep("the song again", () => musicDropdown.Current.Value = DoosuMusic.BeatmapSong);
+            AddUntilStep("the choice is back, unlocked", () => hitsoundsBox.Current.Value == chosen && !hitsoundsBox.Current.Disabled);
+            AddStep("back to the default", () => hitsoundsBox.Current.Value = true);
+        }
+
+        private FormCheckBox hitsoundsBox => this.ChildrenOfType<FormCheckBox>().Single(c => c.Caption.ToString() == "Hitsounds");
+
+        private FormEnumDropdown<DoosuMusic> musicDropdown => this.ChildrenOfType<FormEnumDropdown<DoosuMusic>>().Single();
+
         private DoosuRulesetConfigManager config => (DoosuRulesetConfigManager)configs.GetConfigFor(new DoosuRuleset())!;
 
         [Test]

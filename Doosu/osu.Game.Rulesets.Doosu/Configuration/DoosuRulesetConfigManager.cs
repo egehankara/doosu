@@ -85,5 +85,11 @@ namespace osu.Game.Rulesets.Doosu.Configuration
             SetDefault(DoosuRulesetSetting.AspectRatio, DoosuAspectRatio.Fill);
             SetDefault(DoosuRulesetSetting.CheckForUpdates, true);
         }
+
+        /// <summary>
+        /// Whether the song's hitsounds play: only with the song as the music. The Hitsounds setting keeps the player's
+        /// choice either way, for when the song is the music again.
+        /// </summary>
+        public bool HitsoundsPlay => Get<bool>(DoosuRulesetSetting.Hitsounds) && Get<DoosuMusic>(DoosuRulesetSetting.Music) == DoosuMusic.BeatmapSong;
     }
 }

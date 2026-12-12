@@ -85,7 +85,7 @@ namespace osu.Game.Rulesets.Doosu.UI
             // With Doom's music the song is silent: neither its hitsounds nor playing it again.
             songAudible = config?.Get<DoosuMusic>(DoosuRulesetSetting.Music) != DoosuMusic.DoomMusic;
 
-            if (songAudible && (config?.Get<bool>(DoosuRulesetSetting.Hitsounds) ?? true))
+            if (songAudible && (config?.HitsoundsPlay ?? true))
                 hitsounds = new HitsoundSchedule(beatmap.Value.Beatmap);
         }
 

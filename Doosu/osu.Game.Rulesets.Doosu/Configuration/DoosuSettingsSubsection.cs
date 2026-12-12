@@ -48,6 +48,17 @@ namespace osu.Game.Rulesets.Doosu.Configuration
         private OsuSpriteText savedGamesHeader = null!;
         private SaveSlotCard[] cards = null!;
 
+        /// <summary>The Hitsounds setting and the music, kept here: the config holds only weak references to them.</summary>
+        private Bindable<bool> hitsounds = null!;
+
+        private Bindable<DoosuMusic> music = null!;
+
+        /// <summary>The Hitsounds checkbox: the setting, or off and locked with Doom's music (the setting itself is kept).</summary>
+        private readonly BindableBool shownHitsounds = new BindableBool(true);
+
+        /// <summary>Whether the checkbox is being set from the setting and the music, rather than by the player.</summary>
+        private bool showingHitsounds;
+
         /// <summary>The slot maps play in.</summary>
         private readonly Bindable<int> chosenSlot = new Bindable<int>(1);
 
@@ -172,7 +183,7 @@ namespace osu.Game.Rulesets.Doosu.Configuration
                 {
                     Caption = DoosuStrings.Hitsounds,
                     HintText = DoosuStrings.HitsoundsHint,
-                    Current = config.GetBindable<bool>(DoosuRulesetSetting.Hitsounds),
+                    Current = shownHitsounds,
                 }),
                 header(DoosuStrings.SectionControls),
                 new SettingsItemV2(new FormSliderBar<double>
@@ -259,6 +270,16 @@ namespace osu.Game.Rulesets.Doosu.Configuration
                 card.Action = () => chosenSlot.Value = slot;
             }
 
+            hitsounds = config.GetBindable<bool>(DoosuRulesetSetting.Hitsounds);
+            music = config.GetBindable<DoosuMusic>(DoosuRulesetSetting.Music);
+            hitsounds.BindValueChanged(_ => showHitsounds());
+            music.BindValueChanged(_ => showHitsounds(), true);
+            shownHitsounds.BindValueChanged(h =>
+            {
+                if (!showingHitsounds)
+                    hitsounds.Value = h.NewValue;
+            });
+
             config.BindWith(DoosuRulesetSetting.SaveSlot, chosenSlot);
             chosenSlot.BindValueChanged(_ => showState());
 
@@ -276,6 +297,18 @@ namespace osu.Game.Rulesets.Doosu.Configuration
             // Keeps up with WADs and saves added or deleted while osu! runs (so a deleted WAD can be downloaded again).
             Scheduler.AddDelayed(showState, 1000, true);
             showState();
+        }
+
+        private void showHitsounds()
+        {
+            bool locked = music.Value == DoosuMusic.DoomMusic;
+
+            // A disabled bindable cannot be set: unlocked first, then locked again.
+            showingHitsounds = true;
+            shownHitsounds.Disabled = false;
+            shownHitsounds.Value = hitsounds.Value && !locked;
+            shownHitsounds.Disabled = locked;
+            showingHitsounds = false;
         }
 
         private static Drawable note(Bindable<SettingsNote.Data?> data) => new Container
