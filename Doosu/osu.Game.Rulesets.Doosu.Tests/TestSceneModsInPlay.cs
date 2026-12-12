@@ -2,6 +2,7 @@
 // See the LICENCE file in the repository root for full licence text.
 
 using System;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using ManagedDoom;
@@ -88,6 +89,42 @@ namespace osu.Game.Rulesets.Doosu.Tests
             AddStep("reach the exit with nothing", () => doom.Game.World.ExitLevel());
             AddUntilStep("map failed", () => Player.GameplayState.HasFailed);
             AddAssert("not completed, not saved at E1M2", () => !Player.ScoreProcessor.HasCompleted.Value && DoomSave.Load(storage, wadPath, 1) is not { Map: 2 });
+        }
+
+        [Test]
+        public void TestPerfectPasses()
+        {
+            playWith(new DoosuModPerfect());
+            AddUntilStep("Doom runs", () => doom.Game.World.LevelTime > 35);
+            AddStep("kill every monster, take every item, find every secret", () =>
+            {
+                var world = doom.Game.World;
+                player.KillCount = world.TotalKills;
+                player.ItemCount = world.TotalItems;
+                player.SecretCount = world.TotalSecrets;
+            });
+            AddStep("reach the exit", () => doom.Game.World.ExitLevel());
+            AddUntilStep("map completed", () => Player.ScoreProcessor.HasCompleted.Value);
+            AddAssert("not failed, saved at E1M2", () => !Player.GameplayState.HasFailed && DoomSave.Load(storage, wadPath, 1) is { Map: 2 });
+        }
+
+        [Test]
+        public void TestDoubleTimeSpeedsUpDoom()
+        {
+            Stopwatch? watch = null;
+            int startTic = 0;
+
+            playWith(new DoosuModDoubleTime());
+            AddUntilStep("Doom runs", () => doom.Game.World.LevelTime > 35);
+            AddStep("start timing", () =>
+            {
+                startTic = doom.Game.World.LevelTime;
+                watch = Stopwatch.StartNew();
+            });
+            AddUntilStep("two seconds pass", () => watch!.Elapsed.TotalSeconds >= 2);
+            // Generous: frames in tests are uneven.
+            AddAssert("about 1.5 times Doom's 35 tics a second", () => (doom.Game.World.LevelTime - startTic) / (watch!.Elapsed.TotalSeconds * 35),
+                () => Is.EqualTo(1.5).Within(0.3));
         }
 
         [Test]
