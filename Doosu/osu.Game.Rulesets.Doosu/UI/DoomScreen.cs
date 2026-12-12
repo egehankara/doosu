@@ -152,6 +152,9 @@ namespace osu.Game.Rulesets.Doosu.UI
         /// <summary>The running Doom, for tests.</summary>
         internal ManagedDoom.Doom? Engine => doom;
 
+        /// <summary>Doom's music, if it is the one playing, for tests.</summary>
+        internal DoomMusic? Music => music;
+
         /// <summary>doosu!'s settings as this map has them, for tests.</summary>
         internal DoosuRulesetConfigManager? Config => config;
 
@@ -166,6 +169,9 @@ namespace osu.Game.Rulesets.Doosu.UI
 
         [Resolved]
         private IGameplayClock? gameplayClock { get; set; }
+
+        [Resolved]
+        private GameplayState? gameplayState { get; set; }
 
         [Resolved]
         private GameHost host { get; set; } = null!;
@@ -256,7 +262,7 @@ namespace osu.Game.Rulesets.Doosu.UI
                 if (config?.Get<DoosuMusic>(DoosuRulesetSetting.Music) == DoosuMusic.DoomMusic)
                 {
                     // Double Time and Nightcore: Doom's music keeps their speed and pitch, as the song would.
-                    music = new DoomMusic(content, audio) { TrackMods = osuPlayer?.GameplayState?.Mods.OfType<IApplicableToTrack>().ToArray() ?? Array.Empty<IApplicableToTrack>() };
+                    music = new DoomMusic(content, audio) { TrackMods = gameplayState?.Mods.OfType<IApplicableToTrack>().ToArray() ?? Array.Empty<IApplicableToTrack>() };
                     beatmap.Value.Track.AddAdjustment(AdjustableProperty.Volume, songMuted);
                 }
 

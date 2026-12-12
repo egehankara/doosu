@@ -213,6 +213,9 @@ namespace osu.Game.Rulesets.Doosu.Engine
         /// <summary>Where in the song playback is, in milliseconds.</summary>
         public double CurrentTime => track?.CurrentTime ?? 0;
 
+        /// <summary>The song playing, for tests.</summary>
+        internal Track? Track => track;
+
         private void play(RenderedSong song)
         {
             // The whole song continues from where its beginning got to (the two are the same up to there).

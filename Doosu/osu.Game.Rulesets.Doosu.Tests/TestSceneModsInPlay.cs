@@ -7,6 +7,7 @@ using System.Linq;
 using ManagedDoom;
 using NUnit.Framework;
 using osu.Framework.Allocation;
+using osu.Framework.Audio.Track;
 using osu.Framework.Platform;
 using osu.Framework.Testing;
 using osu.Game.Beatmaps;
@@ -87,6 +88,17 @@ namespace osu.Game.Rulesets.Doosu.Tests
             AddStep("reach the exit with nothing", () => doom.Game.World.ExitLevel());
             AddUntilStep("map failed", () => Player.GameplayState.HasFailed);
             AddAssert("not completed, not saved at E1M2", () => !Player.ScoreProcessor.HasCompleted.Value && DoomSave.Load(storage, wadPath, 1) is not { Map: 2 });
+        }
+
+        [Test]
+        public void TestDoubleTimeSpeedsUpDoomMusic()
+        {
+            // The settings osu!'s player uses (the test's own config cache is another one).
+            AddStep("Doom's music", () => screen.Config!.SetValue(DoosuRulesetSetting.Music, DoosuMusic.DoomMusic));
+            playWith(new DoosuModDoubleTime());
+            AddUntilStep("Doom's music plays 1.5 times as fast", () => screen.Music?.Track is Track track ? track.AggregateTempo.Value * track.AggregateFrequency.Value : 0,
+                () => Is.EqualTo(1.5).Within(0.001));
+            AddStep("the beatmap's song again", () => screen.Config!.SetValue(DoosuRulesetSetting.Music, DoosuMusic.BeatmapSong));
         }
 
         [Test]
