@@ -3,6 +3,7 @@
 
 using System;
 using System.IO;
+using System.Linq;
 using NUnit.Framework;
 using osu.Framework.Platform;
 using osu.Game.Rulesets.Doosu.Engine;
@@ -87,6 +88,18 @@ namespace osu.Game.Rulesets.Doosu.Tests
             Assert.That(save!.LevelName(false), Is.EqualTo("E1M2"));
             Assert.That(save.Inventory!.Health, Is.EqualTo(57));
             Assert.That(File.Exists(Path.Combine(saves, "freedoom1.json")), Is.False);
+        }
+
+        [Test]
+        public void TestUnreadableSaveIsKeptAside()
+        {
+            new DoomSave { Episode = 1, Map = 3 }.Write(storage, iwad, 1);
+            string path = Directory.GetFiles(WadLocator.GetFolder(storage), "slot1.json", SearchOption.AllDirectories).Single();
+            File.WriteAllText(path, "{ not json");
+
+            Assert.That(DoomSave.Load(storage, iwad, 1), Is.Null);
+            Assert.That(File.ReadAllText(path + ".bad"), Is.EqualTo("{ not json"));
+            Assert.That(File.Exists(path), Is.False);
         }
 
         [TestCase(0)]

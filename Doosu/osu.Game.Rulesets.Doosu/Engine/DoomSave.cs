@@ -129,7 +129,18 @@ namespace osu.Game.Rulesets.Doosu.Engine
             }
             catch (Exception e)
             {
-                Logger.Error(e, $"doosu could not read its save {path}");
+                // Kept aside, so the slot's next save does not write over what may still be saved in it.
+                Logger.Error(e, $"doosu could not read its save {path}, kept as {path}.bad");
+
+                try
+                {
+                    File.Move(path, path + ".bad", true);
+                }
+                catch (Exception moveError)
+                {
+                    Logger.Error(moveError, $"doosu could not keep its save {path} aside");
+                }
+
                 return null;
             }
         }
