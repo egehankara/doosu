@@ -11,6 +11,7 @@ using Texture = osu.Framework.Graphics.Textures.Texture;
 using OsuPlayer = osu.Game.Screens.Play.Player;
 using osu.Framework.Allocation;
 using osu.Framework.Audio;
+using osu.Framework.Audio.Track;
 using osu.Game.Beatmaps;
 using osu.Game.Beatmaps.Timing;
 using osu.Framework.Bindables;
@@ -90,6 +91,9 @@ namespace osu.Game.Rulesets.Doosu.UI
 
         /// <summary>Silences the beatmap's song while Doom's music plays.</summary>
         private readonly BindableDouble songMuted = new BindableDouble(0);
+
+        /// <summary>The song <see cref="songMuted"/> silences, which the beatmap may no longer have when the map is left.</summary>
+        private Track? mutedSong;
 
         [Resolved]
         private IBindable<WorkingBeatmap> beatmap { get; set; } = null!;
@@ -263,7 +267,8 @@ namespace osu.Game.Rulesets.Doosu.UI
                 {
                     // Double Time and Nightcore: Doom's music keeps their speed and pitch, as the song would.
                     music = new DoomMusic(content, audio) { TrackMods = gameplayState?.Mods.OfType<IApplicableToTrack>().ToArray() ?? Array.Empty<IApplicableToTrack>() };
-                    beatmap.Value.Track.AddAdjustment(AdjustableProperty.Volume, songMuted);
+                    mutedSong = beatmap.Value.Track;
+                    mutedSong.AddAdjustment(AdjustableProperty.Volume, songMuted);
                 }
 
                 // Without Doom's music (null), the music is the beatmap's song.
@@ -999,11 +1004,8 @@ namespace osu.Game.Rulesets.Doosu.UI
             restoreRelativeMode();
             sound?.Dispose();
 
-            if (music != null)
-            {
-                music.Dispose();
-                beatmap.Value.Track.RemoveAdjustment(AdjustableProperty.Volume, songMuted);
-            }
+            music?.Dispose();
+            mutedSong?.RemoveAdjustment(AdjustableProperty.Volume, songMuted);
 
             texture?.Dispose();
             content?.Dispose();
