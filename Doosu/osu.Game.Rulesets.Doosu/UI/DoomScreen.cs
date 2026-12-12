@@ -457,6 +457,10 @@ namespace osu.Game.Rulesets.Doosu.UI
                     }
 
                     doom.Update();
+                    // Every tic: Unload's quicker firing and ammo, and health damage, are per tic.
+                    giveInventory();
+                    applyCheats();
+                    reportHealth();
                     checkLevelFinished();
 
                     if (LevelFinished)
@@ -466,9 +470,6 @@ namespace osu.Game.Rulesets.Doosu.UI
                 if (StoryShowing)
                     updateStoryHint();
 
-                giveInventory();
-                applyCheats();
-                reportHealth();
                 reportTally();
 
                 // Draw between the last two tics, so movement stays smooth at any frame rate.
