@@ -12,6 +12,7 @@ using ManagedDoom.Audio;
 using MeltySynth;
 using osu.Framework.Audio;
 using osu.Framework.Audio.Track;
+using osu.Game.Rulesets.Mods;
 using osu.Framework.IO.Stores;
 using osu.Framework.Logging;
 
@@ -94,6 +95,9 @@ namespace osu.Game.Rulesets.Doosu.Engine
         private bool playingBeginning;
 
         private bool paused;
+
+        /// <summary>osu!'s mods that change the song's speed, applied to every song.</summary>
+        public IReadOnlyList<IApplicableToTrack> TrackMods { get; init; } = Array.Empty<IApplicableToTrack>();
 
         public DoomMusic(GameContent content, AudioManager audio)
         {
@@ -221,6 +225,9 @@ namespace osu.Game.Rulesets.Doosu.Engine
             songs.Clear();
 
             track.Looping = song.Loop;
+
+            foreach (var mod in TrackMods)
+                mod.ApplyToTrack(track);
             playingBeginning = song.IsBeginning;
 
             if (continueFrom > 0)

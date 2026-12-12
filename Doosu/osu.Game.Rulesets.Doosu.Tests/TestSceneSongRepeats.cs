@@ -5,6 +5,7 @@ using System;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using NUnit.Framework;
 using osu.Framework.Allocation;
@@ -13,10 +14,14 @@ using osu.Framework.Platform;
 using osu.Framework.Testing;
 using osu.Game.Beatmaps;
 using osu.Game.Database;
+using osu.Game.Graphics.Containers;
 using osu.Game.Rulesets.Configuration;
 using osu.Game.Rulesets.Doosu.Configuration;
 using osu.Game.Rulesets.Doosu.Engine;
+using osu.Game.Rulesets.Doosu.Mods;
+using osu.Game.Rulesets.Doosu.Objects;
 using osu.Game.Rulesets.Doosu.UI;
+using osu.Game.Rulesets.Mods;
 using osu.Game.Storyboards;
 using osu.Game.Tests.Visual;
 
@@ -79,6 +84,19 @@ namespace osu.Game.Rulesets.Doosu.Tests
             AddUntilStep("with its hitsounds again", () => songs!.HitsoundsReached, () => Is.GreaterThanOrEqualTo(6));
             AddAssert("osu!'s clock left at the end, not sought back", () => Player.GameplayClockContainer.CurrentTime, () => Is.GreaterThanOrEqualTo(gameplayTimeAtEnd));
             AddAssert("map not over", () => !Player.ScoreProcessor.HasCompleted.Value && !Player.GameplayState.HasFailed);
+        }
+
+        [Test]
+        public void TestNightcoreBeatFollowsTheSongPlayedAgain()
+        {
+            AddStep("play with Nightcore", () => LoadPlayer(new Mod[] { new DoosuModNightcore() }));
+            AddUntilStep("the song ends and plays again", () => songs?.Repeating == true);
+            AddAssert("the beat follows it", () =>
+            {
+                var beat = Player.ChildrenOfType<ModNightcore<DoomRun>.NightcoreBeatContainer>().Single();
+                var source = (IBeatSyncProvider)typeof(BeatSyncedContainer).GetProperty("BeatSyncSource", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(beat)!;
+                return source.Clock == songs!.RepeatTrack;
+            });
         }
 
         private SongPlayer? songs => Player?.IsLoaded == true ? Player.ChildrenOfType<SongPlayer>().SingleOrDefault() : null;

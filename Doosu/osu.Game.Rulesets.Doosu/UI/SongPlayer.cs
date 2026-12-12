@@ -65,6 +65,9 @@ namespace osu.Game.Rulesets.Doosu.UI
         /// <summary>Whether the song is playing again on doosu!'s own track, for tests.</summary>
         internal bool Repeating => repeat != null;
 
+        /// <summary>The song playing again once it has ended, if it is: Nightcore's beat follows it (see <see cref="DrawableDoosuRuleset"/>).</summary>
+        public Track? RepeatTrack => repeat;
+
         /// <summary>The hitsounds reached so far, for tests.</summary>
         internal int HitsoundsReached => hitsounds?.Reached ?? 0;
 

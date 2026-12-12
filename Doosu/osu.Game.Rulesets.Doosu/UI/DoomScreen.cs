@@ -36,6 +36,7 @@ using osu.Game.Rulesets.Doosu.Engine;
 using osu.Game.Rulesets.Doosu.Localisation;
 using osu.Game.Rulesets.Doosu.Mods;
 using osu.Game.Rulesets.Doosu.Scoring;
+using osu.Game.Rulesets.Mods;
 using osu.Game.Rulesets.Scoring;
 using osu.Game.Screens.Play;
 using osu.Game.Screens.Play.HUD;
@@ -254,7 +255,8 @@ namespace osu.Game.Rulesets.Doosu.UI
 
                 if (config?.Get<DoosuMusic>(DoosuRulesetSetting.Music) == DoosuMusic.DoomMusic)
                 {
-                    music = new DoomMusic(content, audio);
+                    // Double Time and Nightcore: Doom's music keeps their speed and pitch, as the song would.
+                    music = new DoomMusic(content, audio) { TrackMods = osuPlayer?.GameplayState?.Mods.OfType<IApplicableToTrack>().ToArray() ?? Array.Empty<IApplicableToTrack>() };
                     beatmap.Value.Track.AddAdjustment(AdjustableProperty.Volume, songMuted);
                 }
 
