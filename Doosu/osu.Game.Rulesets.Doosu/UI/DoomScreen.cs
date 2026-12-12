@@ -729,7 +729,8 @@ namespace osu.Game.Rulesets.Doosu.UI
         /// </summary>
         private void checkLevelFinished()
         {
-            if (LevelFinished || StoryShowing || doom!.State != DoomState.Game || doom.Game.State == GameState.Level)
+            // A fail (Perfect's, or health that ran out) ends the map: no later tic of this frame saves an exit.
+            if (LevelFinished || StoryShowing || healthProcessor?.HasFailed == true || doom!.State != DoomState.Game || doom.Game.State == GameState.Level)
                 return;
 
             // Nothing more reaches Doom, so its tally screen is never pressed past into the next level. The mouse is the
