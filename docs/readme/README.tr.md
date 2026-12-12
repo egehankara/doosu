@@ -48,7 +48,7 @@ Güncellemek için `.dll` dosyasını yenisiyle değiştir; kaldırmak için sil
 
 ## Ayarlar
 
-**Ayarlar > Oynanış > doosu!** altında:
+**Ayarlar > doosu!** altında:
 
 - **Oyun:** oyun verisi ve seçilip adlandırılabilen ya da silinebilen altı kayıt slotu
 - **Ses:** beatmap'in şarkısı ya da Doom'un müziği, ve hitsound'lar

@@ -48,7 +48,7 @@ Los enemigos abatidos, los objetos y los secretos sustituyen los resultados de g
 
 ## Ajustes
 
-En **Ajustes > Jugabilidad > doosu!**:
+En **Ajustes > doosu!**:
 
 - **Juego:** los datos del juego y seis ranuras de guardado para elegir, nombrar o borrar
 - **Sonido:** la canción del beatmap o la música de Doom, y los hitsounds

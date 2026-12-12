@@ -48,7 +48,7 @@ Inimigos, itens e segredos substituem os resultados de acerto do osu!. A média 
 
 ## Configurações
 
-Em **Configurações > Jogabilidade > doosu!**:
+Em **Configurações > doosu!**:
 
 - **Jogo:** os dados do jogo e seis espaços de salvamento para escolher, nomear ou apagar
 - **Som:** a música do beatmap ou a música do Doom, e os hitsounds

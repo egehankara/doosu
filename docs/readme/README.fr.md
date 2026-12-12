@@ -48,7 +48,7 @@ Les ennemis tués, les objets et les secrets remplacent les résultats de frappe
 
 ## Paramètres
 
-Dans **Paramètres > Jeu > doosu!** :
+Dans **Paramètres > doosu!** :
 
 - **Jeu :** les données de jeu, et six emplacements de sauvegarde à choisir, nommer ou supprimer
 - **Son :** la chanson de la beatmap ou la musique de Doom, et les hitsounds

@@ -48,7 +48,7 @@ Kills, Items und Secrets ersetzen osu!s Trefferergebnisse. Ihr Durchschnitt ist 
 
 ## Einstellungen
 
-Unter **Einstellungen > Gameplay > doosu!**:
+Unter **Einstellungen > doosu!**:
 
 - **Spiel:** die Spieldaten und sechs Speicherplätze zum Auswählen, Benennen oder Löschen
 - **Ton:** der Song der Beatmap oder Dooms Musik, und Hitsounds
