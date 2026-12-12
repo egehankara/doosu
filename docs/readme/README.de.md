@@ -38,13 +38,13 @@ Zum Aktualisieren ersetzt du die `.dll`, zum Entfernen löschst du sie. Deine Sp
 
 ## Punktzahl
 
-<img src="../results.jpg" alt="osu!s Ergebnisbildschirm mit einer doosu!-Punktzahl: Kills, Items, Secrets und die Level-Auswertung" width="100%">
+<img src="../results.jpg" alt="osu!s Ergebnisbildschirm mit einer doosu!-Punktzahl: Kills, Items, Geheimnisse und die Level-Auswertung" width="100%">
 
-Kills, Items und Secrets ersetzen osu!s Trefferergebnisse. Ihr Durchschnitt ist deine Genauigkeit, also **bedeutet SS 100 % bei allen dreien**. Die Ergebnisse zeigen Level, Schwierigkeitsgrad, deine Zeit gegen die Par-Zeit und deine Bestleistungen für dieses Level und diesen Schwierigkeitsgrad.
+Kills, Items und Geheimnisse ersetzen osu!s Trefferergebnisse. Ihr Durchschnitt ist deine Genauigkeit, also **bedeutet SS 100 % bei allen dreien**. Die Ergebnisse zeigen Level, Schwierigkeitsgrad, deine Zeit gegen die Par-Zeit und deine Bestleistungen für dieses Level und diesen Schwierigkeitsgrad.
 
 ## Mods
 
-**Schwerer:** Fast Monsters (×1,12), Respawn (×1,06), Pistol Start (jedes Level beginnt nur mit der Pistole), Sudden Death (der erste Schaden lässt scheitern). Double Time und Nightcore (Doom läuft so schnell wie der Song, ×1,12 bei 1,5×). Perfect (den Ausgang ohne alle Kills, Items und Secrets zu erreichen lässt scheitern). **Umwandlung:** Difficulty Adjust (den Doom-Schwierigkeitsgrad selbst wählen; jede Stufe unter der der Map gibt ×0,8 Punkte). **Leichter:** No Fail (Sterben startet das Level neu), No Monsters (×0,1). **Cheats:** God Mode, Infinite Ammo, All Weapons. **Spaß:** Mirror (links und rechts vertauscht), Moonwalk (vor und zurück vertauscht), Drunk (die Sicht schwankt), Turbo (doppelt so schnell rennen), Unload. Turbo, Drunk und Unload haben Einstellungen: Laufgeschwindigkeit, Schwankstärke und -tempo, Munition pro Schuss. Mit No Fail, No Monsters, Cheats oder Spaß-Mods zählen Scores nicht für persönliche Bestwerte. Nightmare! hat Fast Monsters und Respawn schon.
+**Schwerer:** Fast Monsters (×1,12), Respawn (×1,06), Pistol Start (jedes Level beginnt nur mit der Pistole), Sudden Death (der erste Schaden lässt scheitern). Double Time und Nightcore (Doom läuft so schnell wie der Song, ×1,12 bei 1,5×). Perfect (den Ausgang ohne alle Kills, Items und Geheimnisse zu erreichen lässt scheitern). **Umwandlung:** Difficulty Adjust (den Doom-Schwierigkeitsgrad selbst wählen; jede Stufe unter dem Schwierigkeitsgrad der Map gibt ×0,8 Punkte). **Leichter:** No Fail (Sterben startet das Level neu), No Monsters (×0,1). **Cheats:** God Mode, Infinite Ammo, All Weapons. **Spaß:** Mirror (links und rechts vertauscht), Moonwalk (vor und zurück vertauscht), Drunk (die Sicht schwankt), Turbo (doppelt so schnell rennen), Unload. Turbo, Drunk und Unload haben Einstellungen: Laufgeschwindigkeit, Schwankstärke und -tempo, Munition pro Schuss. Mit No Fail, No Monsters, Cheats oder Spaß-Mods zählen Scores nicht für persönliche Bestwerte. Nightmare! hat Fast Monsters und Respawn schon.
 
 ## Einstellungen
 
