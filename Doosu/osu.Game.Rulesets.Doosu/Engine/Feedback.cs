@@ -20,7 +20,7 @@ namespace osu.Game.Rulesets.Doosu.Engine
 
         /// <summary>The versions and the game data, as a bug report needs them.</summary>
         public static string Environment(string? osuVersion, string? iwadPath) =>
-            $"doosu!: {typeof(Feedback).Assembly.GetName().Version}\n"
+            $"doosu!: {DoosuRuleset.VERSION}\n"
             + $"osu!: {osuVersion ?? "?"}\n"
             + $"OS: {RuntimeInformation.OSDescription}\n"
             + $"Game data: {(iwadPath == null ? "none" : Path.GetFileName(iwadPath))}";

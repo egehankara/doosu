@@ -36,6 +36,9 @@ namespace osu.Game.Rulesets.Doosu
         /// <summary>Where "Learn more" leads.</summary>
         public const string PROJECT_URL = "https://github.com/egehankara/doosu";
 
+        /// <summary>doosu!'s version, such as "1.2.0" (the csproj's Version).</summary>
+        public static readonly string VERSION = typeof(DoosuRuleset).Assembly.GetName().Version!.ToString(3);
+
         public override string Description => "doosu!";
 
         // osu! stores settings, key bindings and scores under this name: never change it.

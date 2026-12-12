@@ -92,7 +92,7 @@ namespace osu.Game.Rulesets.Doosu.Configuration
         }
 
         [BackgroundDependencyLoader]
-        private void load()
+        private void load(OverlayColourProvider colours)
         {
             var config = (DoosuRulesetConfigManager)Config;
 
@@ -225,6 +225,19 @@ namespace osu.Game.Rulesets.Doosu.Configuration
                         RelativeSizeAxes = Axes.X,
                         AutoSizeAxes = Axes.Y,
                         Margin = new MarginPadding { Left = 2, Vertical = 4 },
+                    },
+                },
+                new Container
+                {
+                    RelativeSizeAxes = Axes.X,
+                    AutoSizeAxes = Axes.Y,
+                    Padding = SettingsPanel.CONTENT_PADDING,
+                    Child = new OsuSpriteText
+                    {
+                        Text = $"doosu! v{DoosuRuleset.VERSION}",
+                        Font = OsuFont.Torus.With(size: 12),
+                        Colour = colours.Foreground1,
+                        Margin = new MarginPadding { Left = 2, Bottom = 4 },
                     },
                 },
             };
