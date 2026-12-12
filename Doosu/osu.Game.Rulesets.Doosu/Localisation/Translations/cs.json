@@ -92,7 +92,7 @@
   "ModFastMonsters": "Příšery a jejich střely jsou rychlejší (-fast z Doomu). Nightmare! to už má.",
   "ModRespawn": "Zabité příšery po chvíli ožijí (-respawn z Doomu). Nightmare! to už má.",
   "ModPistolStart": "Každý level začíná jen s pistolí. Uložená hra si přesto pamatuje, co sebereš.",
-  "ModSuddenDeath": "První utrpěné zranění mapu nesplní.",
+  "ModSuddenDeath": "Při prvním utrpěném zranění mapa selže.",
   "ModPerfect": "Dojdi k východu se všemi zabitími, předměty a tajemstvími, jinak mapa selže.",
   "ModDifficultyAdjust": "Hraj na zvolené obtížnosti Doomu bez ohledu na počet hvězd. Každý stupeň pod obtížností mapy dává skóre ×0,8.",
   "SkillSetting": "Obtížnost",

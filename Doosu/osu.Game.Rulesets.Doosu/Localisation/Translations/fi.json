@@ -93,7 +93,7 @@
   "ModRespawn": "Tapetut hirviöt heräävät henkiin hetken päästä (Doomin -respawn). Nightmare!-tasolla tämä on jo.",
   "ModPistolStart": "Jokainen taso alkaa pelkällä pistoolilla. Tallennus säilyttää silti, mitä keräät.",
   "ModSuddenDeath": "Ensimmäinen saamasi vahinko hylkää mapin.",
-  "ModPerfect": "Pääse uloskäynnille kaikkien tappojen, esineiden ja salaisuuksien kanssa, tai kartta epäonnistuu.",
+  "ModPerfect": "Pääse uloskäynnille kaikkien tappojen, esineiden ja salaisuuksien kanssa, tai map hylätään.",
   "ModDifficultyAdjust": "Pelaa valitsemallasi Doomin vaikeustasolla tähtiluokituksesta riippumatta. Jokainen taso mapin omaa vaikeustasoa alempana antaa pisteet ×0,8.",
   "SkillSetting": "Vaikeustaso",
   "RunningSpeed": "Juoksunopeus",

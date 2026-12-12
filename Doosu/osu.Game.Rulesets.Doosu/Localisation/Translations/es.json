@@ -109,7 +109,7 @@
   "ModInfiniteAmmo": "Tu munición nunca se agota. No cuenta para los récords personales.",
   "ModAllWeapons": "Tienes todas las armas. No cuenta para los récords personales.",
   "ModTurbo": "Corres el doble de rápido. No cuenta para los récords personales.",
-  "ModUnload": "Mantén disparar y tu arma dispara muy rápido, pero cada disparo gasta el triple de munición. No cuenta para los récords personales.",
+  "ModUnload": "Mantén pulsado el disparo y tu arma dispara muy rápido, pero cada disparo gasta el triple de munición. No cuenta para los récords personales.",
   "NextWeapon": "Arma siguiente",
   "PreviousWeapon": "Arma anterior"
 }
