@@ -59,6 +59,8 @@ W **Ustawienia > doosu!**:
 
 doosu! mówi w każdym języku, w którym mówi osu!.
 
+doosu! daje znać, gdy wyjdzie nowa wersja; możesz to wyłączyć w **Ustawienia > doosu!**.
+
 <p align="center"><img src="../settings.jpg" alt="Ustawienia doosu! w osu!: dane gry i sześć slotów zapisu, obok grupy Dźwięk, Sterowanie i obraz oraz Wsparcie" width="700"></p>
 
 ## Sterowanie

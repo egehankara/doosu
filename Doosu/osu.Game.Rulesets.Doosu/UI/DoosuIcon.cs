@@ -22,7 +22,8 @@ namespace osu.Game.Rulesets.Doosu.UI
     /// <summary>
     /// The ruleset's icon. It also gets game data: osu! tells a ruleset nothing when it is picked, but the toolbar always
     /// shows this icon, so it sees doosu! being picked (or already picked when osu! starts). If there is no WAD, it starts
-    /// downloading Freedoom and shows <see cref="FreedoomDialog"/> to say so.
+    /// downloading Freedoom and shows <see cref="FreedoomDialog"/> to say so. As osu! starts, it also starts
+    /// <see cref="UpdateCheck"/>.
     /// </summary>
     public partial class DoosuIcon : CompositeDrawable
     {
@@ -81,8 +82,12 @@ namespace osu.Game.Rulesets.Doosu.UI
             if (!checkedMouse)
             {
                 checkedMouse = true;
-                DoosuGameState.Set(storage, configCache?.GetConfigFor(new DoosuRuleset()) as DoosuRulesetConfigManager);
+                var config = configCache?.GetConfigFor(new DoosuRuleset()) as DoosuRulesetConfigManager;
+                DoosuGameState.Set(storage, config);
                 RelativeModeGuard.RestoreIfLeftOn(storage, host);
+
+                if (config?.Get<bool>(DoosuRulesetSetting.CheckForUpdates) != false)
+                    UpdateCheck.Start(notifications, host);
             }
 
             ruleset?.BindValueChanged(r => picked(r.NewValue?.ShortName), true);

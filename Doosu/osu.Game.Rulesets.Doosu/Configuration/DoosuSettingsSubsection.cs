@@ -203,6 +203,12 @@ namespace osu.Game.Rulesets.Doosu.Configuration
                     Current = config.GetBindable<DoosuAspectRatio>(DoosuRulesetSetting.AspectRatio),
                 }),
                 header(DoosuStrings.SectionSupport),
+                new SettingsItemV2(new FormCheckBox
+                {
+                    Caption = DoosuStrings.CheckForUpdates,
+                    HintText = DoosuStrings.CheckForUpdatesHint,
+                    Current = config.GetBindable<bool>(DoosuRulesetSetting.CheckForUpdates),
+                }),
                 new SettingsButtonV2
                 {
                     Text = DoosuStrings.ReportBug,

@@ -59,6 +59,8 @@ Unter **Einstellungen > doosu!**:
 
 doosu! spricht jede Sprache, die osu! spricht.
 
+doosu! sagt dir Bescheid, wenn eine neue Version erscheint; das lässt sich unter **Einstellungen > doosu!** abschalten.
+
 <p align="center"><img src="../settings.jpg" alt="Die doosu!-Einstellungen in osu!: Spieldaten und sechs Speicherplätze, daneben die Gruppen Ton, Steuerung und Anzeige sowie Support" width="700"></p>
 
 ## Steuerung

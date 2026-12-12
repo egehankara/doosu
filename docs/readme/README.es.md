@@ -59,6 +59,8 @@ En **Ajustes > doosu!**:
 
 doosu! habla todos los idiomas de osu!.
 
+doosu! te avisa cuando sale una versión nueva; puedes desactivarlo en **Ajustes > doosu!**.
+
 <p align="center"><img src="../settings.jpg" alt="Los ajustes de doosu! en osu!: datos del juego y seis ranuras de guardado, junto a los grupos Sonido, Controles y pantalla, y Soporte" width="700"></p>
 
 ## Controles

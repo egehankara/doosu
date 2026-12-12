@@ -65,6 +65,8 @@ Under **Settings > doosu!**:
 
 doosu! speaks every language osu! does.
 
+doosu! tells you when a new version is out; you can turn that off under **Settings > doosu!**.
+
 <p align="center"><img src="docs/settings.jpg" alt="The doosu! settings in osu!: the game data and six save slots, beside the Sound, Controls and display, and Support groups" width="700"></p>
 
 ## Controls

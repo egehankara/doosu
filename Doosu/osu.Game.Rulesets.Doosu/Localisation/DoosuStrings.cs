@@ -125,6 +125,8 @@ namespace osu.Game.Rulesets.Doosu.Localisation
         public static LocalisableString SectionSound => get(nameof(SectionSound));
         public static LocalisableString SectionControls => get(nameof(SectionControls));
         public static LocalisableString SectionSupport => get(nameof(SectionSupport));
+        public static LocalisableString CheckForUpdates => get(nameof(CheckForUpdates));
+        public static LocalisableString CheckForUpdatesHint => get(nameof(CheckForUpdatesHint));
         public static LocalisableString BestAccuracy => get(nameof(BestAccuracy));
         public static LocalisableString BestTime => get(nameof(BestTime));
         public static LocalisableString FirstFinish => get(nameof(FirstFinish));
@@ -142,6 +144,7 @@ namespace osu.Game.Rulesets.Doosu.Localisation
         public static LocalisableString Downloading => get(nameof(Downloading));
         public static LocalisableString DownloadDone => get(nameof(DownloadDone));
         public static LocalisableString DownloadFailed(string error) => get(nameof(DownloadFailed), error);
+        public static LocalisableString NewVersion(string version) => get(nameof(NewVersion), version);
 
         // On the playfield
         public static LocalisableString NoGameData(string folder) => get(nameof(NoGameData), folder);

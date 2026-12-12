@@ -59,6 +59,8 @@
 
 doosu! 支持 osu! 的所有语言。
 
+doosu! 会在新版本发布时提醒你；可以在 **设置 > doosu!** 中关闭。
+
 <p align="center"><img src="../settings.jpg" alt="osu! 中的 doosu! 设置：游戏数据和六个存档位，旁边是声音、操作与显示、支持三组" width="700"></p>
 
 ## 操作

@@ -28,6 +28,9 @@ namespace osu.Game.Rulesets.Doosu.Configuration
 
         /// <summary>The shape Doom's picture is shown in.</summary>
         AspectRatio,
+
+        /// <summary>Whether to ask GitHub, once per run of osu!, if a newer doosu! is out.</summary>
+        CheckForUpdates,
     }
 
     public enum DoosuAspectRatio
@@ -80,6 +83,7 @@ namespace osu.Game.Rulesets.Doosu.Configuration
             SetDefault(DoosuRulesetSetting.ViewSize, 7, 0, 9);
             SetDefault(DoosuRulesetSetting.Brightness, 2, 0, 10);
             SetDefault(DoosuRulesetSetting.AspectRatio, DoosuAspectRatio.Fill);
+            SetDefault(DoosuRulesetSetting.CheckForUpdates, true);
         }
     }
 }

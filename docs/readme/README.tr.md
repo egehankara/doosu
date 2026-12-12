@@ -59,6 +59,8 @@ Güncellemek için `.dll` dosyasını yenisiyle değiştir; kaldırmak için sil
 
 doosu!, osu!'nun konuştuğu her dili konuşur.
 
+doosu! yeni bir sürüm çıktığında haber verir; bunu **Ayarlar > doosu!** altından kapatabilirsin.
+
 <p align="center"><img src="../settings.jpg" alt="osu!'da doosu! ayarları: oyun verisi ve altı kayıt slotu, yanında Ses, Kontrol ve görünüm ve Destek grupları" width="700"></p>
 
 ## Kontroller

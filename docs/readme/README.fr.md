@@ -59,6 +59,8 @@ Dans **Paramètres > doosu!** :
 
 doosu! parle toutes les langues d'osu!.
 
+doosu! te prévient quand une nouvelle version sort ; tu peux le désactiver dans **Paramètres > doosu!**.
+
 <p align="center"><img src="../settings.jpg" alt="Les paramètres de doosu! dans osu! : données de jeu et six emplacements de sauvegarde, à côté des groupes Son, Contrôles et affichage, et Assistance" width="700"></p>
 
 ## Contrôles

@@ -59,6 +59,8 @@
 
 doosu!는 osu!가 지원하는 모든 언어를 지원합니다.
 
+새 버전이 나오면 doosu!가 알려 줍니다. **설정 > doosu!** 에서 끌 수 있습니다.
+
 <p align="center"><img src="../settings.jpg" alt="osu!의 doosu! 설정: 게임 데이터와 6개의 저장 슬롯, 옆에 소리, 조작과 화면, 지원 그룹" width="700"></p>
 
 ## 조작
