@@ -44,7 +44,7 @@ Güncellemek için `.dll` dosyasını yenisiyle değiştir; kaldırmak için sil
 
 ## Modlar
 
-**Zorlaştıranlar:** Fast Monsters (×1,12), Respawn (×1,06), Pistol Start (her seviye yalnızca tabancayla başlar), Sudden Death (ilk hasarda başarısız). Double Time ve Nightcore (Doom şarkıyla aynı hızda koşar, 1,5×'te ×1,12). Perfect (tüm kill, item ve secret'lar olmadan çıkışa varmak başarısız sayılır). **Dönüştürenler:** Difficulty Adjust (Doom zorluğunu kendin seç; haritanın kendi zorluğunun altındaki her kademe puanı ×0,8 yapar). **Kolaylaştıranlar:** No Fail (ölünce seviye baştan başlar), No Monsters (×0,1). **Hileler:** God Mode, Infinite Ammo, All Weapons. **Eğlence:** Mirror (sağ-sol ters), Moonwalk (ileri-geri ters), Drunk (bakış sallanır), Turbo (iki kat hızlı koşu), Unload. Turbo, Drunk ve Unload'ın ayarları var: koşu hızı, sallanma gücü ve hızı, atış başına mermi. No Fail, No Monsters, hile ya da eğlence modlarıyla alınan skorlar kişisel rekorlara sayılmaz. Nightmare!'da Fast Monsters ve Respawn zaten var.
+<img src="../mods.jpg" alt="doosu! Modlar" width="100%">
 
 ## Ayarlar
 
