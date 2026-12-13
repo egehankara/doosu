@@ -30,12 +30,10 @@ Pour mettre à jour, remplace le `.dll` ; pour retirer doosu!, supprime-le. Tes 
 
 ## Comment on joue
 
-- 🗺️ **Une map, un niveau.** La chanson tourne en boucle jusqu'à ce que tu atteignes la sortie.
-- 💾 **Ta partie continue** de map en map : armes, munitions, santé et armure, dans six emplacements de sauvegarde.
-- ❤️ **La santé de Doom est ta santé.** Si tu meurs, tu échoues la map.
-- ⭐ **Les étoiles fixent la difficulté,** de *I'm Too Young to Die* (Easy) à *Nightmare!* (6.5★ et plus).
-- 🎵 **Les hitsounds de la chanson jouent** par-dessus les effets sonores de Doom, ou passe à la musique de Doom.
-- 📖 **Les fins d'épisode racontent leur histoire** avant les résultats.
+- **Chaque beatmap est un niveau de Doom.** La chanson joue, en boucle, jusqu'à ce que tu trouves la sortie.
+- **Maps plus dures, Doom plus dur.** Les étoiles choisissent la difficulté, de *I'm Too Young to Die* à *Nightmare!* (6.5★ et plus).
+- **Aucune note à rater.** Tu n'échoues que si Doom te tue.
+- **Ta partie continue** sur la map suivante : armes, munitions, santé et armure, dans six emplacements de sauvegarde.
 
 ## Score
 

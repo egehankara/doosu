@@ -30,12 +30,10 @@ Para actualizar, reemplaza el `.dll`; para quitar doosu!, bórralo. Tus partidas
 
 ## Cómo se juega
 
-- 🗺️ **Un mapa, un nivel.** La canción se repite hasta que llegas a la salida.
-- 💾 **Tu partida continúa** de mapa en mapa: armas, munición, salud y armadura, en seis ranuras de guardado.
-- ❤️ **La salud de Doom es tu salud.** Si mueres, fallas el mapa.
-- ⭐ **Las estrellas fijan la dificultad,** de *I'm Too Young to Die* (Easy) a *Nightmare!* (6.5★ o más).
-- 🎵 **Los hitsounds de la canción suenan** sobre los efectos de Doom, o cambia a la música del propio Doom.
-- 📖 **Los finales de episodio cuentan su historia** antes de los resultados.
+- **Cada beatmap es un nivel de Doom.** La canción suena, y se repite, hasta que encuentras la salida.
+- **Mapas más difíciles, Doom más difícil.** Las estrellas eligen la dificultad, de *I'm Too Young to Die* a *Nightmare!* (6.5★ o más).
+- **No hay notas que fallar.** Solo fallas si Doom te mata.
+- **Tu partida continúa** en el siguiente mapa: armas, munición, salud y armadura, en seis ranuras de guardado.
 
 ## Puntuación
 

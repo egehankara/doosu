@@ -36,12 +36,10 @@ To update, replace the `.dll`; to remove doosu!, delete it. Your saved games are
 
 ## How it plays
 
-- 🗺️ **One map, one level.** The song loops until you reach the exit.
-- 💾 **Your game carries on** from map to map: weapons, ammo, health and armour, in six save slots.
-- ❤️ **Doom's health is your health.** Die and you fail the map.
-- ⭐ **Star rating sets the skill,** from *I'm Too Young to Die* (Easy) to *Nightmare!* (6.5★ and up).
-- 🎵 **The song's hitsounds play** over Doom's sound effects, or switch to Doom's own music.
-- 📖 **Episode endings tell their story** before the results.
+- **Every beatmap is a Doom level.** The song plays, and loops, until you find the exit.
+- **Harder maps, harder Doom.** Star rating picks the skill, from *I'm Too Young to Die* to *Nightmare!* (6.5★ and up).
+- **No notes to miss.** You only fail if Doom kills you.
+- **Your run carries on** to the next map: weapons, ammo, health and armour, kept in six save slots.
 
 ## Score
 

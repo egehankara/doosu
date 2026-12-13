@@ -30,12 +30,10 @@ Aby zaktualizować, podmień plik `.dll`; aby usunąć doosu!, skasuj go. Zapisy
 
 ## Jak się gra
 
-- 🗺️ **Jedna mapa, jeden poziom.** Piosenka się zapętla, aż dotrzesz do wyjścia.
-- 💾 **Gra toczy się dalej** z mapy na mapę: broń, amunicja, zdrowie i pancerz, w sześciu slotach zapisu.
-- ❤️ **Zdrowie w Doomie to twoje zdrowie.** Zginiesz — oblewasz mapę.
-- ⭐ **Gwiazdki ustawiają poziom trudności,** od *I'm Too Young to Die* (Easy) do *Nightmare!* (6.5★ i więcej).
-- 🎵 **Hitsoundy piosenki grają** na dźwiękach Dooma, albo przełącz na muzykę samego Dooma.
-- 📖 **Zakończenia epizodów opowiadają swoją historię** przed wynikami.
+- **Każda beatmapa to poziom Dooma.** Piosenka gra, w pętli, aż znajdziesz wyjście.
+- **Trudniejsze mapy, trudniejszy Doom.** Gwiazdki wybierają poziom trudności, od *I'm Too Young to Die* do *Nightmare!* (6.5★ i więcej).
+- **Nie ma nut do spudłowania.** Oblewasz tylko wtedy, gdy Doom cię zabije.
+- **Gra toczy się dalej** na następnej mapie: broń, amunicja, zdrowie i pancerz, w sześciu slotach zapisu.
 
 ## Wynik
 

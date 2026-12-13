@@ -30,12 +30,10 @@ Zum Aktualisieren ersetzt du die `.dll`, zum Entfernen löschst du sie. Deine Sp
 
 ## So spielt es sich
 
-- 🗺️ **Eine Map, ein Level.** Der Song läuft in Schleife, bis du den Ausgang erreichst.
-- 💾 **Dein Spiel geht weiter** von Map zu Map: Waffen, Munition, Gesundheit und Rüstung, in sechs Speicherplätzen.
-- ❤️ **Dooms Gesundheit ist deine Gesundheit.** Stirbst du, ist die Map verloren.
-- ⭐ **Die Sternbewertung bestimmt den Schwierigkeitsgrad,** von *I'm Too Young to Die* (Easy) bis *Nightmare!* (ab 6.5★).
-- 🎵 **Die Hitsounds des Songs spielen** über Dooms Soundeffekten, oder wechsle zu Dooms eigener Musik.
-- 📖 **Episodenenden erzählen ihre Geschichte** vor den Ergebnissen.
+- **Jede Beatmap ist ein Doom-Level.** Der Song läuft, auch in Schleife, bis du den Ausgang findest.
+- **Schwerere Maps, schwereres Doom.** Die Sternbewertung wählt den Schwierigkeitsgrad, von *I'm Too Young to Die* bis *Nightmare!* (ab 6.5★).
+- **Keine Noten zu verfehlen.** Du scheiterst nur, wenn Doom dich tötet.
+- **Dein Spiel geht weiter** auf der nächsten Map: Waffen, Munition, Gesundheit und Rüstung, in sechs Speicherplätzen.
 
 ## Punktzahl
 

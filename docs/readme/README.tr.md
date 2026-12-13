@@ -30,12 +30,10 @@ Güncellemek için `.dll` dosyasını yenisiyle değiştir; kaldırmak için sil
 
 ## Nasıl oynanır
 
-- 🗺️ **Bir map, bir bölüm.** Sen çıkışa varana kadar şarkı başa sarıp çalar.
-- 💾 **Oyunun map'ten map'e devam eder:** silahlar, cephane, can ve zırh, altı kayıt slotunda.
-- ❤️ **Doom'daki canın, senin canın.** Ölürsen map'i kaybedersin.
-- ⭐ **Yıldız sayısı zorluğu belirler:** *I'm Too Young to Die* (Easy) ile *Nightmare!* (6.5★ ve üstü) arasında.
-- 🎵 **Şarkının hitsound'ları** Doom'un ses efektlerinin üstünde çalar; istersen Doom'un kendi müziğine geçebilirsin.
-- 📖 **Bölüm sonları hikâyesini anlatır,** sonuç ekranından önce.
+- **Her beatmap bir Doom bölümü.** Sen çıkışı bulana kadar şarkı çalar, bitince başa sarar.
+- **Map zorlaştıkça Doom da zorlaşır.** Yıldız sayısı zorluğu seçer: *I'm Too Young to Die* ile *Nightmare!* (6.5★ ve üstü) arasında.
+- **Kaçıracak nota yok.** Yalnızca Doom seni öldürürse fail olursun.
+- **Oyunun sonraki map'te devam eder:** silahlar, cephane, can ve zırh, altı kayıt slotunda saklanır.
 
 ## Skor
 
