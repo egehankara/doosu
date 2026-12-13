@@ -15,7 +15,7 @@
 
 <p align="center">
   <img src="../gameplay.webp" alt="doosu! dans osu!lazer : un niveau de Doom, avec le score et la précision d'osu! par-dessus">
-  <br><sub>Mod utilisé : Unload</sub>
+  <br><sub>Mods used: Unload, Infinite Ammo, All Weapons</sub>
 </p>
 
 ## Installation

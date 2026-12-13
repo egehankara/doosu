@@ -15,7 +15,7 @@
 
 <p align="center">
   <img src="../gameplay.webp" alt="osu!lazer 中的 doosu!：Doom 的一个关卡，上面叠着 osu! 的分数和准确率">
-  <br><sub>使用的模组：Unload</sub>
+  <br><sub>Mods used: Unload, Infinite Ammo, All Weapons</sub>
 </p>
 
 ## 安装

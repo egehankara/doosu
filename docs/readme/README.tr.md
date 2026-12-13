@@ -15,7 +15,7 @@
 
 <p align="center">
   <img src="../gameplay.webp" alt="osu!lazer'da doosu!: bir Doom bölümü, üstünde osu!'nun skoru ve isabet oranı">
-  <br><sub>Kullanılan mod: Unload</sub>
+  <br><sub>Mods used: Unload, Infinite Ammo, All Weapons</sub>
 </p>
 
 ## Kurulum

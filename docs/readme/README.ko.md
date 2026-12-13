@@ -15,7 +15,7 @@
 
 <p align="center">
   <img src="../gameplay.webp" alt="osu!lazer의 doosu!: Doom 레벨 위에 osu!의 점수와 정확도가 표시된 모습">
-  <br><sub>사용한 모드: Unload</sub>
+  <br><sub>Mods used: Unload, Infinite Ammo, All Weapons</sub>
 </p>
 
 ## 설치

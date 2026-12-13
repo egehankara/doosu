@@ -15,7 +15,7 @@
 
 <p align="center">
   <img src="../gameplay.webp" alt="doosu! no osu!lazer: uma fase de Doom, com a pontuação e a precisão do osu! por cima">
-  <br><sub>Mod usado: Unload</sub>
+  <br><sub>Mods used: Unload, Infinite Ammo, All Weapons</sub>
 </p>
 
 ## Instalação
