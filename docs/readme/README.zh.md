@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="../gameplay.jpg" alt="osu!lazer 中的 doosu!：Doom 的一个关卡，上面叠着 osu! 的分数和准确率">
+  <img src="../gameplay.webp" alt="osu!lazer 中的 doosu!：Doom 的一个关卡，上面叠着 osu! 的分数和准确率">
 </p>
 
 ## 安装

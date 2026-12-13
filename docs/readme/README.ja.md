@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="../gameplay.jpg" alt="osu!lazer で動く doosu!：Doom のステージに osu! のスコアと精度が重なっている">
+  <img src="../gameplay.webp" alt="osu!lazer で動く doosu!：Doom のステージに osu! のスコアと精度が重なっている">
 </p>
 
 ## インストール
