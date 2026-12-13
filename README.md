@@ -39,7 +39,7 @@ To update, replace the `.dll`; to remove doosu!, delete it. Your saved games are
 - **Every beatmap is a Doom level.** The song plays, and loops, until you find the exit.
 - **Harder maps, harder Doom.** Star rating picks the skill, from *I'm Too Young to Die* to *Nightmare!* (6.5★ and up).
 - **No notes to miss.** You only fail if Doom kills you.
-- **Your run carries on** to the next map: weapons, ammo, health and armour, kept in six save slots.
+- **Your run carries on** to the next map: weapons, ammo, health and armour, kept in six save slots. Finishing a level saves it; dying or leaving the map does not.
 
 ## Score
 

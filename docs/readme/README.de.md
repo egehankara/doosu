@@ -33,7 +33,7 @@ Zum Aktualisieren ersetzt du die `.dll`, zum Entfernen löschst du sie. Deine Sp
 - **Jede Beatmap ist ein Doom-Level.** Der Song läuft, auch in Schleife, bis du den Ausgang findest.
 - **Schwerere Maps, schwereres Doom.** Die Sternbewertung wählt den Schwierigkeitsgrad, von *I'm Too Young to Die* bis *Nightmare!* (ab 6.5★).
 - **Keine Noten zu verfehlen.** Du scheiterst nur, wenn Doom dich tötet.
-- **Dein Spiel geht weiter** auf der nächsten Map: Waffen, Munition, Gesundheit und Rüstung, in sechs Speicherplätzen.
+- **Dein Spiel geht weiter** auf der nächsten Map: Waffen, Munition, Gesundheit und Rüstung, in sechs Speicherplätzen. Ein beendetes Level wird gespeichert; Sterben oder Verlassen der Map nicht.
 
 ## Punktzahl
 

@@ -33,7 +33,7 @@ Güncellemek için `.dll` dosyasını yenisiyle değiştir; kaldırmak için sil
 - **Her beatmap bir Doom bölümü.** Sen çıkışı bulana kadar şarkı çalar, bitince başa sarar.
 - **Map zorlaştıkça Doom da zorlaşır.** Yıldız sayısı zorluğu seçer: *I'm Too Young to Die* ile *Nightmare!* (6.5★ ve üstü) arasında.
 - **Kaçıracak nota yok.** Yalnızca Doom seni öldürürse fail olursun.
-- **Oyunun sonraki map'te devam eder:** silahlar, cephane, can ve zırh, altı kayıt slotunda saklanır.
+- **Oyunun sonraki map'te devam eder:** silahlar, cephane, can ve zırh, altı kayıt slotunda saklanır. Bölümü bitirince kaydedilir; ölünce ya da map'ten çıkınca kaydedilmez.
 
 ## Skor
 

@@ -33,7 +33,7 @@ Pour mettre à jour, remplace le `.dll` ; pour retirer doosu!, supprime-le. Tes 
 - **Chaque beatmap est un niveau de Doom.** La chanson joue, en boucle, jusqu'à ce que tu trouves la sortie.
 - **Maps plus dures, Doom plus dur.** Les étoiles choisissent la difficulté, de *I'm Too Young to Die* à *Nightmare!* (6.5★ et plus).
 - **Aucune note à rater.** Tu n'échoues que si Doom te tue.
-- **Ta partie continue** sur la map suivante : armes, munitions, santé et armure, dans six emplacements de sauvegarde.
+- **Ta partie continue** sur la map suivante : armes, munitions, santé et armure, dans six emplacements de sauvegarde. Finir un niveau le sauvegarde ; mourir ou quitter la map, non.
 
 ## Score
 

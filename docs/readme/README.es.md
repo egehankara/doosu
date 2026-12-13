@@ -33,7 +33,7 @@ Para actualizar, reemplaza el `.dll`; para quitar doosu!, bórralo. Tus partidas
 - **Cada beatmap es un nivel de Doom.** La canción suena, y se repite, hasta que encuentras la salida.
 - **Mapas más difíciles, Doom más difícil.** Las estrellas eligen la dificultad, de *I'm Too Young to Die* a *Nightmare!* (6.5★ o más).
 - **No hay notas que fallar.** Solo fallas si Doom te mata.
-- **Tu partida continúa** en el siguiente mapa: armas, munición, salud y armadura, en seis ranuras de guardado.
+- **Tu partida continúa** en el siguiente mapa: armas, munición, salud y armadura, en seis ranuras de guardado. Terminar un nivel lo guarda; morir o salir del mapa, no.
 
 ## Puntuación
 

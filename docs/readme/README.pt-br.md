@@ -33,7 +33,7 @@ Para atualizar, substitua o `.dll`; para remover o doosu!, apague-o. Seus jogos 
 - **Cada beatmap é uma fase de Doom.** A música toca, e se repete, até você achar a saída.
 - **Mapas mais difíceis, Doom mais difícil.** As estrelas escolhem a dificuldade, de *I'm Too Young to Die* a *Nightmare!* (6.5★ ou mais).
 - **Não há notas para errar.** Você só falha se o Doom te matar.
-- **Seu jogo continua** no próximo mapa: armas, munição, vida e armadura, em seis espaços de salvamento.
+- **Seu jogo continua** no próximo mapa: armas, munição, vida e armadura, em seis espaços de salvamento. Terminar uma fase salva o jogo; morrer ou sair do mapa, não.
 
 ## Pontuação
 

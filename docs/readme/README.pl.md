@@ -33,7 +33,7 @@ Aby zaktualizować, podmień plik `.dll`; aby usunąć doosu!, skasuj go. Zapisy
 - **Każda beatmapa to poziom Dooma.** Piosenka gra, w pętli, aż znajdziesz wyjście.
 - **Trudniejsze mapy, trudniejszy Doom.** Gwiazdki wybierają poziom trudności, od *I'm Too Young to Die* do *Nightmare!* (6.5★ i więcej).
 - **Nie ma nut do spudłowania.** Oblewasz tylko wtedy, gdy Doom cię zabije.
-- **Gra toczy się dalej** na następnej mapie: broń, amunicja, zdrowie i pancerz, w sześciu slotach zapisu.
+- **Gra toczy się dalej** na następnej mapie: broń, amunicja, zdrowie i pancerz, w sześciu slotach zapisu. Ukończenie poziomu go zapisuje; śmierć albo wyjście z mapy nie.
 
 ## Wynik
 
