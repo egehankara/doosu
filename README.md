@@ -21,6 +21,7 @@
 
 <p align="center">
   <img src="docs/gameplay.webp" alt="doosu! in osu!lazer: a Doom level, with osu!'s score and accuracy over it">
+  <br><sub>Mod used: Unload</sub>
 </p>
 
 ## Install

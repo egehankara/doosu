@@ -15,6 +15,7 @@
 
 <p align="center">
   <img src="../gameplay.webp" alt="osu!lazer で動く doosu!：Doom のステージに osu! のスコアと精度が重なっている">
+  <br><sub>使用Mod：Unload</sub>
 </p>
 
 ## インストール

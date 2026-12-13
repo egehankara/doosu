@@ -15,6 +15,7 @@
 
 <p align="center">
   <img src="../gameplay.webp" alt="doosu! in osu!lazer: ein Doom-Level, darüber osu!s Punktzahl und Genauigkeit">
+  <br><sub>Verwendeter Mod: Unload</sub>
 </p>
 
 ## Installation

@@ -15,6 +15,7 @@
 
 <p align="center">
   <img src="../gameplay.webp" alt="doosu! w osu!lazer: poziom Dooma, a nad nim wynik i celność z osu!">
+  <br><sub>Użyty mod: Unload</sub>
 </p>
 
 ## Instalacja
